@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Omaha: Black History Map</title>
+<meta name="description" content="Scroll through the places that shaped Black history in North Omaha, or explore them on a full interactive map.">
+<link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/dark/main.css">
+<script src="https://js.arcgis.com/4.34/"></script>
+<style>
+  html, body { height: 100%; margin: 0; background: #171717; color: #FAF8F6; font: 16px/1.5 system-ui, sans-serif; }
+  #map { position: fixed; inset: 0; }
+  #tint { position: fixed; inset: 0; pointer-events: none; background: #ededed; mix-blend-mode: color-burn; }
+  #markers { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+
+  /* 3. Pulsing markers */
+  .marker { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0;
+            border: 0; background: none; cursor: pointer; pointer-events: auto; transition: opacity .6s; }
+  .marker::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--c); }
+  .marker::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 2px solid var(--c);
+                   animation: pulse 1.8s ease-out infinite; }
+  .marker.off { opacity: 0; pointer-events: none; }
+  .marker.selected::before, .marker.selected::after { visibility: hidden; }
+  .marker .name { position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); padding: 6px 12px; border-radius: 6px;
+                  background: #171717; color: #FAF8F6; font: 15px/1.25 system-ui, sans-serif; white-space: nowrap; opacity: 0;
+                  transition: opacity .2s; pointer-events: none; }
+  .marker:hover .name, .marker:focus-visible .name { opacity: 1; }
+  .marker:hover { z-index: 2; }
+  .marker.area .name { opacity: 1; padding: 8px 16px; font: 20px/1.2 Georgia, "Times New Roman", serif; pointer-events: auto; }
+  .marker:focus-visible { outline: 2px solid #FFFFFF; border-radius: 50%; }
+  @keyframes pulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+
+  /* 6. Layer button and panel */
+  #layersButton { position: fixed; left: 24px; top: 24px; width: 50px; height: 50px; padding: 12px; border: 0;
+                  border-radius: 50%; background: #FAF8F6; color: #171717; cursor: pointer; z-index: 1; }
+  #layers { width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-sizing: border-box;
+            padding: 40px 44px; border: 0; border-radius: 40px; background: #171717; color: #FAF8F6;
+            overflow-y: auto; scrollbar-color: #666666 transparent; }
+  #layers[open] { animation: appear .35s ease; }
+  #layers::backdrop { background: #171717a6; animation: dim .35s ease; }
+  @keyframes appear { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes dim { from { opacity: 0; } }
+  #layers header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; }
+  #layers h2 { margin: 0; font: 400 40px/1.1 Georgia, "Times New Roman", serif; }
+  #layers header button { width: 54px; height: 54px; flex: none; border: 0; border-radius: 50%; background: #282828;
+                          color: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+  #layers section + section { border-top: 1px solid #FAF8F659; margin-top: 20px; padding-top: 20px; }
+  #layers h3, #layers label { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+  #layers h3 { margin-bottom: 20px; }
+  #layers .row { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center; }
+  #layers .row + .row { margin-top: 22px; }
+  #layers label { cursor: pointer; }
+  #layers p { margin: 0; font-size: 15px; color: #DADAD6; }
+  #layers input { appearance: none; position: relative; width: 52px; height: 30px; margin: 0; border-radius: 99px;
+                  background: #666666; cursor: pointer; transition: background .25s; }
+  #layers input::before { content: ""; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px;
+                          border-radius: 50%; background: #171717; transition: transform .25s; }
+  #layers input:checked { background: var(--c); }
+  #layers input:checked::before { transform: translateX(22px); }
+  #layersButton:focus-visible, #layers :focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+  @media (max-width: 760px) { #layers { padding: 28px 24px; border-radius: 28px; } #layers h2 { font-size: 32px; } }
+
+  /* 5. Sliding panel */
+  #panel { position: fixed; border-radius: 16px; right: 16px; top: 16px; width: min(440px, calc(100vw - 32px)); max-height: calc(100% - 64px);
+           box-sizing: border-box; overflow-y: auto; padding: 28px 32px; background: #FAF8F6; color: #171717;
+           z-index: 2; visibility: hidden; transform: translateX(110%); transition: transform .5s ease, visibility .5s; }
+  #panel.open { transform: none; visibility: visible; }
+  #panel h2 { margin: 0; padding: 6px 56px 18px 0; border-bottom: 1px solid #C7003B; font-size: 18px;
+              letter-spacing: .08em; text-transform: uppercase; }
+  #panel .lead { font-weight: 600; margin: 18px 0; }
+  #panel img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #DADAD6; }
+  #panel .caption { margin: 10px 0 18px; font-size: 14px; }
+  #panel .caption strong { display: block; }
+  #panel a { color: #276391; }
+  #panel dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0; padding: 16px 0;
+              border: solid #17171733; border-width: 1px 0; font-size: 15px; }
+  #panel dt { font-weight: 600; }
+  #panel dd { margin: 0; }
+  #panel .links { margin: 0; font-size: 14px; }
+  #panel .follow { margin: 0 0 22px; padding: 12px 22px; border: 0; border-radius: 24px; background: #00734D; color: #FAF8F6;
+                   font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer; }
+  #panel .follow::before { content: "\25B6\FE0E"; margin-right: 10px; font-size: 12px; }
+  #panel .follow:hover { background: #282828; }
+  #panel [hidden] { display: none; }
+
+  /* No frame around the map after a mouse click; keyboard users still get it */
+  .esri-view-surface:focus:not(:focus-visible)::after { outline: none !important; }
+
+  /* 6. Tour controls */
+  #tour { position: fixed; left: 24px; right: 24px; bottom: 34px; width: fit-content; margin: auto; padding: 8px 8px 8px 22px;
+          display: flex; align-items: center; gap: 6px; border-radius: 32px; background: #171717f2; color: #FAF8F6; z-index: 3; }
+  #tour[hidden], #tour [hidden] { display: none; }
+  #tour p { margin: 0 16px 0 0; min-width: 130px; font: 15px/1.3 system-ui, sans-serif; }
+  #tour small, #tour strong { display: block; font-size: 15px; }
+  #tour small { font-size: 12px; color: #DADAD6; }
+  #tour button { min-width: 44px; height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #282828; color: inherit;
+                 font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
+  #tour button:hover { background: #666666; }
+  #tour button:disabled { opacity: .4; cursor: default; }
+  #tour [data-do="next"] { background: #00E887; color: #171717; }
+  #tour [data-do="next"]:hover { background: #76F9BA; }
+  #tour [data-do="end"] { padding: 0; background: none; font-size: 22px; font-weight: 400; }
+  #tour button:focus-visible { outline: 2px solid #F9FF35; outline-offset: 2px; }
+  #panel button:focus-visible { outline: 2px solid #276391; outline-offset: 2px; }
+  @media (min-width: 1100px) { body.touring #tour { right: 480px; } }
+  @media (max-width: 760px) {
+    #tour { left: 12px; right: 12px; top: 84px; bottom: auto; width: auto; margin: 0; padding: 8px 6px 8px 16px; }
+    #tour p { flex: 1; min-width: 0; margin: 0; }
+    #tour strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #tour button { padding: 0 12px; }
+  }
+  #panel > button:first-child { position: absolute; right: 28px; top: 24px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+                  background: #DADAD6; color: #171717; font-size: 24px; line-height: 1; cursor: pointer; }
+  @media (max-width: 760px) {
+    #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 55%; border-radius: 16px 16px 0 0;
+             transform: translateY(110%); }
+  }
+
+  /* 10. Scrolling story */
+  #story { display: none; }
+  .story #story { display: block; position: relative; z-index: 1; pointer-events: none; }
+  .story #map { pointer-events: none; }  /* so the wheel scrolls the page, not the map */
+  .story #layersButton, .story #panel, .story #tour, .story .esri-ui-corner { display: none; }
+  #story section { box-sizing: border-box; padding-left: 40px; margin-bottom: 100vh; }
+  #story section:first-child { min-height: 100vh; margin-bottom: 40vh; display: flex; align-items: center; }
+  #story section:last-child { min-height: 100vh; margin-bottom: 0; display: flex; align-items: center; }
+  #story .card { box-sizing: border-box; width: min(400px, 36vw); padding: 28px 30px; border-radius: 16px; pointer-events: auto;
+                 background: #FAF8F6; color: #171717; }
+  #story .card.rides { position: sticky; top: 15vh; }
+  #story h1, #story h2 { margin: 0; font: 400 28px/1.15 Georgia, "Times New Roman", serif; }
+  #story h1 { font-size: 42px; }
+  #story h1, #story h2 { padding-bottom: 18px; border-bottom: 1px solid #C7003B; }
+  #story .stop { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; font-size: 14px; color: #666666; }
+  #story .stop::before { content: ""; width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--c);
+                         box-shadow: 0 0 0 3px #171717; margin: 0 3px; }
+  #story .lead { font-weight: 600; margin: 18px 0; }
+  #story figure { margin: 0 0 18px; }
+  #story img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #DADAD6; }
+  #story figcaption { margin-top: 8px; font-size: 13px; }
+  #story figcaption a { color: #276391; }
+  #story .card > p { margin: 0 0 14px; }
+  #story .card > p.lead { margin: 18px 0; }
+  #story button, #fullMap, #backToStory { border: 0; border-radius: 24px; padding: 14px 22px; background: #00734D; color: #FAF8F6;
+                 font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer; }
+  #story button { margin-top: 6px; }
+  #story button:hover { background: #282828; }
+  #story button + button { margin-left: 8px; background: #DADAD6; color: #171717; }
+  #story button + button:hover { background: #BAD6C0; }
+  #story :focus-visible { outline: 2px solid #276391; outline-offset: 2px; }
+  #fullMap { display: none; position: fixed; right: 24px; top: 24px; z-index: 2; background: #FAF8F6; color: #171717; }
+  .story #fullMap { display: block; }
+  #backToStory { position: fixed; left: 90px; top: 27px; z-index: 1; background: #FAF8F6; color: #171717; }
+  .story #backToStory { display: none; }
+  #fullMap:hover, #backToStory:hover { background: #BAD6C0; }
+  #fullMap:focus-visible, #backToStory:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+  @media (max-width: 760px) { /* the map stays on top and the cards pass below it */
+    .story #map, .story #tint, .story #markers { z-index: 1; bottom: auto; height: 50vh; height: 50svh; }
+    .story #map { box-shadow: 0 1px 0 #666666; }
+    .story #story { z-index: 0; padding-top: 50vh; }
+    #story section { padding: 0 12px; margin-bottom: 45vh; }
+    #story section:first-child, #story section:last-child { min-height: 50vh; margin-bottom: 25vh; align-items: flex-start; padding-top: 12px; }
+    #story section:last-child { margin-bottom: 0; }
+    #story .card { width: 100%; padding: 22px; }
+    #story .card.rides { top: calc(50vh + 12px); }
+    #story h1 { font-size: 32px; }
+    #fullMap { right: 12px; top: 12px; padding: 12px 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marker::after { animation: none; }
+    .marker, .marker .name, #panel, #layers input, #layers input::before { transition: none; }
+    #layers[open], #layers::backdrop { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main id="story"></main>
+<button id="fullMap" type="button">Explore the full map</button>
+<div id="map"></div>
+<div id="tint"></div>
+<div id="markers"></div>
+<button id="layersButton" type="button" aria-label="Map layers" title="Map layers">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M2.5 12 12 17l9.5-5"/><path d="M2.5 16 12 21l9.5-5"/>
+  </svg>
+</button>
+<button id="backToStory" type="button">Back to the story</button>
+<div id="tour" role="group" aria-label="Path tour" hidden>
+  <p aria-live="polite"><small></small><strong></strong></p>
+  <button type="button" data-do="back">Back</button><button type="button" data-do="pause">Pause</button>
+  <button type="button" data-do="next">Next</button><button type="button" data-do="end" aria-label="End tour">&times;</button>
+</div>
+<dialog id="layers" aria-labelledby="layersTitle">
+  <header><h2 id="layersTitle">Map Layers</h2><button type="button" aria-label="Close">&times;</button></header>
+</dialog>
+<aside id="panel" aria-live="polite">
+  <button type="button" aria-label="Close">&times;</button><h2></h2><p class="lead"></p><button type="button" class="follow">Follow this path</button><div class="photo"></div><div class="body"></div><dl></dl><p class="links"></p>
+</aside>
+
+<script>
+/* ---------- EDIT THIS PART: sample data, replace with your own ---------- */
+// Photorealistic 3D (Google). Paste your Map Tiles API key between the quotes to get the switch in the
+// layer panel. Left empty, the switch is hidden. Anyone can read this key in the page source, so
+// restrict it to your website's address and to the Map Tiles API in Google Cloud.
+const GOOGLE_KEY = "AIzaSyBOw-X-bgSnzk65KrYO2UNYbMCXPm9aW14";
+const PHOTO_ZOOM = 16;    // the open place's buildings turn photorealistic from this zoom level
+const PHOTO_MARGIN = 1.5; // meters of imagery to keep around each building outline
+
+const HOME = { center: [-95.9545, 41.2830], zoom: 14.2, tilt: 0, heading: 0 }; // tilt 0 = straight down
+
+// Basemap colors, as they should look on screen
+const PALETTE = {
+  land: "#282828", water: "#171717", building: "#171717",
+  road: "#474747", highway: "#666666", rail: "#666666", // road, line: halfway between Dark Gray and Medium Gray
+  line: "#474747", label: "#DADAD6"
+};
+const ROAD_WIDTH = 1.3;                                // 1 = Esri's original width
+const HIDE = /Service|Pedestrian|Trail|4WD|Airport/;   // small lines left off the map
+// 3D buildings start to appear at the first zoom level and are solid at the second
+const BUILDINGS_ZOOM = [15.6, 16.3];
+const COLORS = { building: "#171717", selected: "#F9FF35", district: "#39FF14" };
+
+// The layer panel is built from this list, in this order.
+// "group" puts a heading above layers that share it. "on: false" starts a layer switched off.
+// "layer" is optional: a function returning any ArcGIS layer to fade with the switch.
+const LAYERS = [
+  { id: "district", label: "Districts", color: "#39FF14", on: true,
+    text: "Areas where a group of buildings tells one story." },
+  { id: "arts", label: "Arts & Music", color: "#FF681C", on: true, group: "Landmarks",
+    text: "Ballrooms, galleries and museums." },
+  { id: "rights", label: "Voices & Civil Rights", color: "#00D8FF", on: true, group: "Landmarks",
+    text: "The press, the organizers and the people who pushed for change." },
+  { id: "faith", label: "Faith", color: "#F0006D", on: true, group: "Landmarks",
+    text: "Congregations that anchored the community." },
+  { id: "street", label: "North 24th Street", color: "#FAF8F6", on: true, group: "Paths",
+    text: "The Street of Dreams, the main street of Black Omaha." },
+  { id: "trail", label: "North Omaha Trail", color: "#F0B632", on: true, group: "Paths",
+    text: "A two-mile walking and cycling trail to 24th and Lake." },
+  { id: "photo", label: "Photorealistic 3D", color: "#00E887", on: false, group: "View",
+    text: "The highlighted buildings in real 3D, from Google." }
+].filter(item => item.id !== "photo" || GOOGLE_KEY);
+
+// A building outline: box(west, south, east, north), or a list of [longitude, latitude] corners
+const box = (w, s, e, n) => [[w, s], [w, n], [e, n], [e, s]];
+
+// HOW TO ADD A PLACE
+//   center     where the point sits            category   a layer id from LAYERS
+//   zoom, heading   the camera when open        lead, body, facts, links   the pop-up text
+//   buildings  outlines to light up: { height in meters, outline }. One, several or none
+//   radius     meters. Draws the circled area and a name label (for districts)
+//   nearby     true = the point only appears once the map is zoomed in (avoids crowding)
+//   tour       for the place of a path: the stops of its guided tour, in travel order. [] = no stops, just follow the path
+//   photo      { src, caption, credit, page }. Or use commons(file, caption, author, license)
+const commons = (file, caption, author, license) => ({
+  src: "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=960",
+  page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file.replaceAll(" ", "_")),
+  caption, credit: `${author}, ${license}, via Wikimedia Commons`
+});
+const SURVEY = " North 24 and Lake Streets Historic District Douglas Co NE.jpg";
+
+const PLACES = [
+  { slug: "24th-and-lake", name: "24th & Lake Historic District", label: "24th & Lake", category: "district",
+    center: [-95.94690, 41.28065], radius: 225, zoom: 16.5, heading: 335,
+    lead: "The business and cultural heart of Black Omaha. People who lived and worked here called it the Street of Dreams.",
+    photo: commons("Blue Lion 2425 N 24th St" + SURVEY, "The Blue Lion building at 24th and Lake", "SharonPapierdreams", "CC BY-SA 4.0"),
+    body: ["Much of the district went up in two waves: the boom of the 1880s, and the rebuilding after the Easter Sunday tornado of 1913.",
+           "By the 1910s it was a center for Black professionals, shops and fraternal lodges. Doctors, lawyers, grocers and undertakers shared the street with theaters and music clubs.",
+           "The highlighted buildings are 15 of the 38 in the National Register district, chosen because they could be matched by address."],
+    facts: { "Where": "N. 24th St from Ohio St to Patrick Ave, and Lake St from 22nd to 26th", "Listed": "National Register, 2016", "Buildings": "38 in the district" },
+    links: [["National Park Service", "https://www.nps.gov/places/north-24th-and-lake-streets-historic-district.htm"],
+            ["Tour by North Omaha History", "https://northomahahistory.com/2020/05/06/a-tour-of-the-24th-lake-historic-district/"]],
+    buildings: [
+      { height: 9, outline: box(-95.946914, 41.279529, -95.946440, 41.279657) },  // Jewell Building, 2221 N 24th
+      { height: 5, outline: box(-95.947360, 41.279730, -95.947135, 41.279816) },  // Omaha Star, 2216 N 24th
+      { height: 5, outline: box(-95.946897, 41.278924, -95.946688, 41.279003) },  // Skeet's BBQ, 2201 N 24th
+      { height: 5, outline: box(-95.946924, 41.279074, -95.946556, 41.279149) },  // Post Office Station A, 2205 N 24th
+      { height: 6, outline: box(-95.947325, 41.280315, -95.947140, 41.280428) },  // Terrell Drugs, 2306 N 24th
+      { height: 6, outline: box(-95.947381, 41.280436, -95.947190, 41.280534) },  // Lewis Mortuary, 2310 N 24th
+      { height: 6, outline: box(-95.947328, 41.280583, -95.947145, 41.280647) },  // Jones and Chiles, 2314 N 24th
+      { height: 4, outline: [[-95.946918, 41.280521], [-95.946850, 41.280582], [-95.946735, 41.280510], [-95.946804, 41.280448]] }, // White Rose gas station, 2323 N 24th
+      { height: 8, outline: [[-95.946916, 41.280714], [-95.946913, 41.280887], [-95.946692, 41.280886], [-95.946693, 41.280858],
+                             [-95.946569, 41.280857], [-95.946568, 41.280872], [-95.946436, 41.280871], [-95.946438, 41.280713]] }, // Carey Block, 2401 N 24th
+      { height: 9, outline: box(-95.946907, 41.281084, -95.946509, 41.281449) },  // Blue Lion, 2423 N 24th
+      { height: 5, outline: box(-95.946426, 41.281197, -95.946308, 41.281444) },  // Allen's Showcase, 2229 Lake
+      { height: 10, outline: [[-95.945684, 41.281194], [-95.945683, 41.281337], [-95.945766, 41.281337],
+                              [-95.945766, 41.281419], [-95.945579, 41.281419], [-95.945579, 41.281194]] }, // Webster Exchange, 2213 Lake
+      { height: 6, outline: box(-95.947796, 41.281605, -95.947723, 41.281720) },  // Wet Wash laundry, 2414 Lake
+      { height: 8, outline: box(-95.948016, 41.281603, -95.947864, 41.281963) },  // Elks Hall, 2420 Lake
+      { height: 7, outline: box(-95.947414, 41.282233, -95.947136, 41.282352) }   // Ideal Hotel, 2522 N 24th
+    ] },
+
+  { slug: "highlander", name: "Highlander", label: "Highlander", category: "district",
+    center: [-95.95665, 41.27780], radius: 190, zoom: 16.6, heading: 25,
+    lead: "A new mixed-income neighborhood on the land where the Pleasantview Homes public housing once stood.",
+    body: ["Pleasantview's 300 units came down in 2009, which opened up 23 acres on both sides of North 30th Street.",
+           "The nonprofit Seventy Five North has led the rebuilding. Its plan joins mixed-income homes with a cradle-to-college school pipeline and community health.",
+           "The hub is the Highlander Accelerator, about 65,000 square feet of event space, food businesses, classrooms and offices, finished in 2018."],
+    facts: { "Where": "N. 30th St between Parker and Patrick", "Led by": "Seventy Five North", "Size": "23 acres" },
+    links: [["Seventy Five North", "https://othello-meadows.squarespace.com/about"],
+            ["Alley Poyner Macchietto Architecture", "https://www.alleypoyner.com/design/highlander"]],
+    buildings: [
+      { height: 12, outline: box(-95.957059, 41.278471, -95.956776, 41.278977) },
+      { height: 9, outline: box(-95.957562, 41.278810, -95.957061, 41.278969) },
+      { height: 10, outline: box(-95.957287, 41.278040, -95.956757, 41.278181) },
+      { height: 7, outline: box(-95.957006, 41.277506, -95.956780, 41.277987) },
+      { height: 7, outline: box(-95.957254, 41.277500, -95.957057, 41.277972) },
+      { height: 10, outline: [[-95.956815, 41.276625], [-95.957453, 41.276624], [-95.957487, 41.276654], [-95.957487, 41.276793],
+                              [-95.957031, 41.276793], [-95.957050, 41.276874], [-95.957050, 41.277284], [-95.956825, 41.277284]] },
+      { height: 10, outline: [[-95.956128, 41.277229], [-95.956255, 41.277235], [-95.956358, 41.277269], [-95.956370, 41.277140],
+                              [-95.956353, 41.276980], [-95.956229, 41.276969], [-95.956125, 41.276973]] },
+      { height: 7, outline: box(-95.955152, 41.276987, -95.955008, 41.277276) },
+      { height: 7, outline: box(-95.955478, 41.277179, -95.955284, 41.277288) },
+      { height: 7, outline: box(-95.955688, 41.277175, -95.955494, 41.277281) },
+      { height: 7, outline: box(-95.955847, 41.277179, -95.955706, 41.277284) },
+      { height: 7, outline: box(-95.958068, 41.276617, -95.957880, 41.276887) },
+      { height: 7, outline: box(-95.958119, 41.276978, -95.957931, 41.277249) }
+    ] },
+
+  { slug: "jewell-building", name: "Jewell Building & Great Plains Black History Museum", label: "Jewell Building", category: "arts",
+    center: [-95.94668, 41.27959], nearby: true, zoom: 17.6, heading: 320,
+    lead: "Upstairs was the Dreamland Ballroom, where the biggest names in jazz played. Today the building is home to the Great Plains Black History Museum.",
+    photo: commons("Jewell building (Omaha) from W 1.JPG", "The Jewell Building from 24th Street, 2012", "Ammodramus", "CC0"),
+    body: ["The Jewells, a prominent Black family, had it built in 1923 at the corner of 24th and Grant.",
+           "Louis Armstrong, Nat King Cole, Dizzy Gillespie and Ray Charles all performed in the ballroom, which stayed busy into the 1960s.",
+           "The museum was opened in 1976 by community leader Bertha Calloway in the Webster Telephone Exchange, a few blocks away, and later moved here."],
+    facts: { "Address": "2221 N. 24th St", "Built": "1923", "Listed": "National Register, 1983" },
+    links: [["Museum website", "https://gpblackhistorymuseum.org/"],
+            ["TrailLink history", "https://www.traillink.com/historic-places/great-plains-black-history-museum"]],
+    buildings: [{ height: 9, outline: box(-95.946914, 41.279529, -95.946440, 41.279657) }] },
+
+  { slug: "union-for-contemporary-art", name: "The Union for Contemporary Art", label: "The Union", category: "arts",
+    center: [-95.94671, 41.28127], nearby: true, zoom: 17.5, heading: 40,
+    lead: "Galleries, studios and a theater in the restored Blue Lion building on the corner of 24th and Lake.",
+    photo: commons("Lion Products 2423 N 24th St" + SURVEY, "The former Lion Products building, now The Union", "SharonPapierdreams", "CC BY-SA 4.0"),
+    body: ["Brigitte McQueen founded The Union in 2011 for artists who saw the arts as vital to the city. It moved here in January 2017.",
+           "The building has been stores, offices and clubs for more than a century. From 1948 to 1963 it held McGill's Blue Room.",
+           "The Union has also renovated the F.J. Carey Block next door, at 2401 North 24th, as the Shirley Tyree Theater."],
+    facts: { "Address": "2423 N. 24th St", "Reopened": "January 2017" },
+    links: [["The Union", "https://www.u-ca.org/about/northomaha"],
+            ["History of the Blue Lion", "https://northomahahistory.com/2018/02/28/a-history-of-the-blue-lion-center/"]],
+    buildings: [{ height: 9, outline: box(-95.946907, 41.281084, -95.946509, 41.281449) }] },
+
+  { slug: "omaha-star", name: "The Omaha Star", label: "Omaha Star", category: "rights",
+    center: [-95.94725, 41.27977], nearby: true, zoom: 17.8, heading: 30,
+    lead: "Home of Omaha's Black newspaper, co-founded by Mildred Brown and led by women ever since.",
+    photo: commons("NE Corner view of Omaha Star Building.jpg", "The Omaha Star from 24th and Grant", "Dolph72", "public domain"),
+    body: ["The first issue came out on July 9, 1938. Five thousand copies sold for ten cents each.",
+           "Brown ran the paper until her death in 1989. She used it to push employers to hire Black workers, and backed boycotts of those who would not.",
+           "In the early 1950s the De Porres Club, one of Omaha's first civil rights groups, held its meetings in this building."],
+    facts: { "Address": "2216 N. 24th St", "Built": "1923", "Listed": "National Register, 2007" },
+    links: [["History Nebraska", "https://history.nebraska.gov/mildred-brown-and-the-de-porres-club-collective-activism-in-omaha/"],
+            ["National Trust for Historic Preservation", "https://savingplaces.org/stories/87-years-of-black-womens-leadership-the-omaha-star-newspaper"]],
+    buildings: [{ height: 5, outline: box(-95.947360, 41.279730, -95.947135, 41.279816) }] },
+
+  { slug: "webster-exchange", name: "Webster Telephone Exchange", label: "Webster Exchange", category: "rights",
+    center: [-95.94566, 41.28131], nearby: true, zoom: 17.6, heading: 330,
+    lead: "A telephone building that became a relief center, a community center and the first home of the Great Plains Black History Museum.",
+    photo: commons("Omaha, Great Plains Black Museum, from NW 1.jpg", "The building before the 2026 fire", "Ammodramus", "CC0"),
+    body: ["It opened in June 1907. After the 1913 tornado, recovery work for the neighborhood was run from here.",
+           "In 1933 it was given to the Omaha Urban League, which used it as a community center. In 1976 Bertha Calloway opened the museum inside.",
+           "A fire damaged the building in late November 2026. It had been vacant and in poor repair for years, and its future is not settled."],
+    facts: { "Address": "2213 Lake St", "Opened": "1907", "Listed": "National Register, 1977", "Status": "Vacant, fire damaged" },
+    links: [["WOWT report, December 2026", "https://www.wowt.com/2026/12/01/fire-damages-historic-webster-building-north-omaha/?outputType=amp"],
+            ["North Omaha History", "https://northomahahistory.com/2020/06/05/a-history-of-the-webster-telephone-exchange-building"]],
+    buildings: [{ height: 10, outline: [[-95.945684, 41.281194], [-95.945683, 41.281337], [-95.945766, 41.281337],
+                                        [-95.945766, 41.281419], [-95.945579, 41.281419], [-95.945579, 41.281194]] }] },
+
+  { slug: "malcolm-x", name: "Malcolm X Birth Site", label: "Malcolm X Birth Site", category: "rights",
+    center: [-95.96425, 41.29102], zoom: 17.1, heading: 30,
+    lead: "Malcolm Little was born in Omaha on May 19, 1925. His family's home stood on this land.",
+    photo: commons("Malcolm X House Site Omaha 3.jpg", "The birth site park", "Ammodramus", "CC0"),
+    body: ["His father was a Baptist minister. The Ku Klux Klan harassed the family, and they left for Milwaukee while Malcolm was small.",
+           "The house was torn down in 1970, and no photograph of it is known. A year later Rowena Moore founded the Malcolm X Memorial Foundation to protect the site.",
+           "Visitors now find a park, a historical marker and a visitor center, the highlighted building."],
+    facts: { "Address": "3448 Evans St", "Listed": "National Register and Omaha Landmark", "Run by": "Malcolm X Memorial Foundation" },
+    links: [["National Park Service", "https://www.nps.gov/places/malcolm-x-house-site.htm"]],
+    buildings: [{ height: 5, outline: [[-95.964486, 41.291042], [-95.964487, 41.291100], [-95.964503, 41.291231], [-95.964386, 41.291232],
+                                       [-95.964386, 41.291200], [-95.964222, 41.291201], [-95.964221, 41.291101], [-95.964384, 41.291100], [-95.964383, 41.291043]] }] },
+
+  { slug: "hope-lutheran", name: "Hope Lutheran Church", label: "Hope Lutheran", category: "rights",
+    center: [-95.95627, 41.28398], zoom: 17.5, heading: 40,
+    lead: "A meeting place for the 4CL, a civil rights group active across Omaha in the 1960s.",
+    body: ["The Citizens' Coordinating Committee for Civil Liberties, or 4CL, fought for fair jobs, schools and housing. Many of its meetings were held here.",
+           "Reverend Rockefeller F. Jenkins, who led the church for three decades, helped guide the group and marched in its demonstrations.",
+           "A Danish congregation built the church in 1913. Hope Lutheran, the first African American Missouri Synod congregation in Nebraska, has met here since Easter 1946."],
+    facts: { "Address": "2721 N. 30th St", "Built": "1913", "Listed": "National Register", "Visits": "Exterior only" },
+    links: [["National Park Service", "https://www.nps.gov/places/hope-lutheran-church.htm"]],
+    buildings: [{ height: 11, outline: [[-95.956402, 41.283964], [-95.956375, 41.283964], [-95.956375, 41.283935], [-95.956177, 41.283933], [-95.956177, 41.283956],
+                                        [-95.956143, 41.283967], [-95.956143, 41.283989], [-95.956176, 41.284027], [-95.956366, 41.284029], [-95.956401, 41.284005]] }] },
+
+  { slug: "zion-baptist", name: "Zion Baptist Church", label: "Zion Baptist", category: "faith",
+    center: [-95.94576, 41.27947], nearby: true, zoom: 17.6, heading: 325,
+    lead: "Omaha's largest Black congregation by 1900, in a building by the city's first African American architect.",
+    body: ["The congregation was founded in 1884. The tornado of Easter Sunday 1913 destroyed its first church.",
+           "Clarence \"Cap\" Wigington, who grew up in Omaha, designed the new one in 1915. It was finished in sections over several years.",
+           "Members were active in Omaha's civil rights movement in the 1960s."],
+    facts: { "Address": "2215 Grant St", "Founded": "1884", "Architect": "Clarence W. Wigington" },
+    links: [["North Omaha History", "https://northomahahistory.com/2016/12/21/zion-baptist-church/"],
+            ["Clio", "https://theclio.com/entry/164499"]],
+    buildings: [{ height: 12, outline: [[-95.945883, 41.279613], [-95.945617, 41.279614], [-95.945616, 41.279356], [-95.945665, 41.279345], [-95.945827, 41.279344],
+                                        [-95.945827, 41.279334], [-95.945906, 41.279334], [-95.945906, 41.279427], [-95.945883, 41.279427]] }] },
+
+  { slug: "st-johns-ame", name: "St. John's AME Church", label: "St. John's AME", category: "faith",
+    center: [-95.94529, 41.28089], nearby: true, zoom: 17.5, heading: 320,
+    lead: "The oldest Black church in Nebraska, founded in 1865, two years before statehood.",
+    photo: commons("StjohnsAMEomaha.JPG", "St. John's AME Church", "Freechild", "public domain"),
+    body: ["It began with five members. The present building is the congregation's third.",
+           "Architect Frederick S. Stott drew it in the Prairie School style, which is rare in Nebraska. Work began in 1921, and the last rooms were finished in 1956."],
+    facts: { "Address": "2402 N. 22nd St", "Founded": "1865", "Listed": "National Register, 1980" },
+    links: [["BlackPast", "https://blackpast.org/aaw/st-john-african-methodist-episcopal-church-omaha-nebraska-1865"],
+            ["SAH Archipedia", "https://sah-archipedia.org/node/16151"]],
+    buildings: [{ height: 11, outline: [[-95.945093, 41.280735], [-95.945208, 41.280719], [-95.945327, 41.280720], [-95.945385, 41.280731], [-95.945382, 41.280942],
+                                        [-95.945492, 41.280943], [-95.945491, 41.281045], [-95.945325, 41.281068], [-95.945206, 41.281067], [-95.945089, 41.281043]] }] },
+
+  { slug: "north-24th-street", name: "North 24th Street", label: "North 24th Street", category: "street",
+    center: [-95.94700, 41.28750], zoom: 14.6, heading: 0, tilt: 45,
+    tour: ["jewell-building", "omaha-star", "union-for-contemporary-art", "24th-and-lake"],
+    lead: "Jewish immigrants called it the Miracle Mile. Black Omahans called it the Street of Dreams.",
+    photo: commons("Jones and Chiles 2314 N 24th St" + SURVEY, "The Jones and Chiles building, 2314 North 24th", "SharonPapierdreams", "CC BY-SA 4.0"),
+    body: ["The Near North Side begins as you cross Cuming Street, and 24th and Lake is its heart.",
+           "From the 1920s to the early 1960s the street was a corridor of shops, churches and jazz clubs, with a streetcar line.",
+           "Native Omaha Days, the homecoming held every other year since the 1970s, brings people back to 24th Street from across the country."],
+    facts: { "Shown here": "Cuming St north to about Ames Ave" },
+    links: [["North Omaha History", "https://northomahahistory.com/2013/10/27/a-history-of-omahas-north-24th-street/"],
+            ["History of Native Omaha Days", "https://northomahahistory.com/2022/08/01/a-history-of-native-omaha-days/"]] },
+
+  { slug: "north-omaha-trail", name: "North Omaha Trail", label: "North Omaha Trail", category: "trail",
+    center: [-95.95187, 41.28930], zoom: 14.7, heading: 0, tilt: 45, tour: [],
+    lead: "A two-mile path from the 30th and Ames transit center to 24th and Lake, shaped by the art and history of the neighborhoods it crosses.",
+    body: ["The trail runs beside the North Freeway, U.S. 75, whose construction cut through the community.",
+           "The nonprofit Spark CDI leads the project. Local Black and Indigenous artists are invited to tell the area's story along the way.",
+           "The first phase is open. The next is planned to continue from 24th and Ohio to downtown."],
+    facts: { "Length": "About 2 miles", "Ends": "30th & Ames, and 24th & Lake", "Led by": "Spark CDI" },
+    links: [["Omaha Daily Record", "https://omahadailyrecord.com/node/191511"],
+            ["KMTV on the next phase", "https://www.3newsnow.com/north-omaha/north-omaha-trail-project-moves-forward-with-community-input"]] }
+];
+
+// Moving dashed paths. "layer" is the switch that shows or hides the path.
+// Dashes travel in the order of the [longitude, latitude] points.
+const PATHS = [
+  { layer: "street", color: "#FAF8F6", points: [
+    [-95.94702, 41.26790], [-95.94703, 41.27303], [-95.94691, 41.27383], [-95.94714, 41.27672], [-95.94702, 41.28150],
+    [-95.94698, 41.29142], [-95.94697, 41.29700]] },
+  { layer: "trail", color: "#F0B632", points: [
+    [-95.95888, 41.29584], [-95.95713, 41.29586], [-95.95633, 41.29587], [-95.95600, 41.29591], [-95.95278, 41.29590], [-95.95277, 41.29555],
+    [-95.95282, 41.29492], [-95.95298, 41.29454], [-95.95303, 41.29419], [-95.95292, 41.29370], [-95.95289, 41.29339], [-95.95296, 41.29290],
+    [-95.95290, 41.29280], [-95.95178, 41.29277], [-95.95167, 41.29259], [-95.95185, 41.29236], [-95.95187, 41.29046], [-95.95187, 41.28991],
+    [-95.95170, 41.28961], [-95.95128, 41.28934], [-95.95126, 41.28901], [-95.95145, 41.28882], [-95.95174, 41.28871], [-95.95185, 41.28848],
+    [-95.95188, 41.28700], [-95.95180, 41.28660], [-95.95156, 41.28641], [-95.95118, 41.28630], [-95.95107, 41.28609], [-95.95110, 41.28574],
+    [-95.95125, 41.28568], [-95.95156, 41.28580], [-95.95182, 41.28578], [-95.95187, 41.28531], [-95.95187, 41.28395], [-95.95176, 41.28379],
+    [-95.95122, 41.28376], [-95.95058, 41.28379], [-95.94995, 41.28378], [-95.94989, 41.28371], [-95.94998, 41.28354], [-95.94998, 41.28232],
+    [-95.94988, 41.28228], [-95.94957, 41.28235], [-95.94782, 41.28236], [-95.94717, 41.28238]] }
+];
+const DASH = { length: 11, spacing: 50, seconds: 1.07 }; // length and spacing in meters
+const NEARBY_ZOOM = 15.2; // places marked "nearby" appear from this zoom level
+
+// THE SCROLLING STORY: which places it visits, in this order. The cards are filled from PLACES above.
+//   { place }                a stop: the camera flies there while the reader scrolls to its card
+//   { place, ride: true }    for a path: scrolling carries the camera along it.  until = the place to stop at (or the path's end)
+const STORY = {
+  title: "North Omaha: Black History Map",
+  intro: "Scroll down to travel through North Omaha, up the street Black Omahans called the Street of Dreams and out to the places around it.",
+  stops: [
+    { place: "north-24th-street", ride: true, until: "24th-and-lake" },
+    { place: "24th-and-lake" },
+    { place: "jewell-building" },
+    { place: "omaha-star" },
+    { place: "union-for-contemporary-art" },
+    { place: "st-johns-ame" },
+    { place: "hope-lutheran" },
+    { place: "malcolm-x" },
+    { place: "north-omaha-trail", ride: true }
+  ],
+  endTitle: "Keep exploring",
+  end: "Open the full map to visit every place, switch layers on and off, and follow the paths at your own pace."
+};
+/* ------------------------------------------------------------------------ */
+
+/* 10a. The story's cards. Built before the map loads, so they can be read right away */
+const inStory = () => location.hash.length < 2; // no place in the web address = the story
+const storySteps = (() => {
+  const story = document.getElementById("story");
+  const add = (parent, tag, text = "", className = "") => {
+    const el = Object.assign(document.createElement(tag), { textContent: text, className });
+    parent.append(el);
+    return el;
+  };
+  const card = () => { const section = add(story, "section"); return { section, card: add(section, "div", "", "card") }; };
+  const openMap = (el, text, address) => { add(el, "button", text).onclick = () => { location.hash = address; }; };
+
+  const intro = card();
+  add(intro.card, "h1", STORY.title);
+  add(intro.card, "p", STORY.intro, "lead");
+  const stops = STORY.stops.map(stop => ({ ...stop, place: PLACES.find(p => p.slug === stop.place) })).filter(s => s.place);
+  const steps = stops.map((stop, i) => {
+    const step = { ...stop, ...card() }, p = stop.place, el = step.card, layer = LAYERS.find(l => l.id === p.category);
+    add(el, "p", `${i + 1} of ${stops.length} · ${layer.group === "Paths" ? "Path" : layer.label}`, "stop").style.setProperty("--c", layer.color);
+    add(el, "h2", p.name);
+    add(el, "p", p.lead, "lead");
+    if (p.photo) {
+      const figure = add(el, "figure"), image = add(figure, "img"), caption = add(figure, "figcaption", p.photo.caption + ". Photo: ");
+      Object.assign(image, { alt: p.photo.caption, loading: "lazy", src: p.photo.src });
+      image.onerror = () => figure.remove(); // no gap if the photo cannot load
+      Object.assign(add(caption, "a", p.photo.credit), { href: p.photo.page || p.photo.src, target: "_blank", rel: "noopener" });
+    }
+    for (const text of p.body) add(el, "p", text);
+    openMap(el, "Open on the full map", p.slug);
+    return step;
+  });
+  const end = card();
+  add(end.card, "h2", STORY.endTitle);
+  add(end.card, "p", STORY.end, "lead");
+  openMap(end.card, "Explore the full map", "explore");
+  add(end.card, "button", "Back to top").onclick = () => scrollTo({ top: 0 });
+  document.getElementById("fullMap").onclick = () => { location.hash = "explore"; };
+  document.getElementById("backToStory").onclick = () => { location.hash = ""; };
+  document.body.classList.toggle("story", inStory());
+  return [intro, ...steps, end];
+})();
+
+require([
+  "esri/Map", "esri/views/SceneView", "esri/layers/SceneLayer",
+  "esri/request", "esri/Basemap", "esri/layers/VectorTileLayer",
+  "esri/layers/IntegratedMesh3DTilesLayer", "esri/layers/GraphicsLayer", "esri/Graphic", "esri/layers/support/SceneFilter",
+  "esri/Camera", "esri/views/3d/webgl", "esri/views/3d/webgl/RenderNode",
+  "esri/geometry/Point", "esri/geometry/Polyline", "esri/geometry/Polygon",
+  "esri/geometry/support/webMercatorUtils", "esri/geometry/geometryEngine", "esri/core/reactiveUtils"
+], async (Map, SceneView, SceneLayer, esriRequest, Basemap, VectorTileLayer,
+          IntegratedMesh3DTilesLayer, GraphicsLayer, Graphic, SceneFilter, Camera, webgl, RenderNode, Point, Polyline, Polygon, webMercatorUtils, geometryEngine, reactiveUtils) => {
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scaleAt = zoom => 295828763.8 / 2 ** zoom; // the same distance on any basemap
+  const wgs84 = { wkid: 4326 };
+  let tour = null; // the path tour in progress
+  const story = { on: false, ride: null }; // the scrolling story; ride = the path it is travelling
+
+  // Free 3D buildings from OpenStreetMap, all painted dark
+  const paint = color => ({ type: "mesh-3d", symbolLayers: [
+    { type: "fill", material: { color, colorMixMode: "replace" } }
+  ] });
+  const buildings = new SceneLayer({
+    portalItem: { id: "ca0470dbbddb4db28bad74ed39949e25" },
+    popupEnabled: false,
+    visible: false, // shown by zoom level
+    renderer: { type: "simple", symbol: paint(COLORS.building) }
+  });
+
+  // The buildings of the open place, drawn from their own outlines in a light color.
+  // The dark building underneath is hidden, so the two never overlap.
+  const highlight = new GraphicsLayer({ visible: false, elevationInfo: { mode: "relative-to-ground" } });
+
+  const ringArea = r => r.reduce((sum, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return sum + x * b - a * y; }, 0);
+  const polygon = corners => {
+    const ring = ringArea(corners) > 0 ? [...corners].reverse() : corners; // ArcGIS wants clockwise
+    return new Polygon({ rings: [[...ring, ring[0]]], spatialReference: wgs84 });
+  };
+  const resize = (corners, factor) => {
+    const mid = [0, 1].map(n => corners.reduce((sum, c) => sum + c[n], 0) / corners.length);
+    return corners.map(c => c.map((v, n) => mid[n] + (v - mid[n]) * factor));
+  };
+  let photoOn = false; // are the lit buildings showing as Google imagery?
+  let lit = null;      // the place whose buildings are lit
+  function lightUp(place) {
+    lit = place;
+    highlight.removeAll();
+    const list = place?.buildings || [];
+    const color = place?.radius ? COLORS.district : COLORS.selected;
+    if (!photoOn) highlight.addMany(list.map(b => new Graphic({
+      geometry: polygon(b.outline),
+      symbol: { type: "polygon-3d", symbolLayers: [{ type: "extrude", size: b.height, material: { color } }] }
+    })));
+    buildings.filter = list.length ? new SceneFilter({
+      spatialRelationship: "disjoint", // 0.6: stay clear of neighbors that share a wall
+      geometries: list.map(b => webMercatorUtils.geographicToWebMercator(polygon(resize(b.outline, 0.6))))
+    }) : null;
+  }
+
+  // Esri "Human Geography Dark" basemap, repainted with the PALETTE above
+  // ArcGIS's 3D light lifts dark colors. The #tint layer darkens them again, and this
+  // works out which color to send so that the one in PALETTE is what you see.
+  const toMap = hex => "#" + [1, 3, 5].map(i => {
+    const wanted = parseInt(hex.slice(i, i + 2), 16);
+    const lit = 255 - (255 - wanted) * 237 / 255;
+    const sent = Math.max(lit ** 2.5 - 20 ** 2.5, 0) ** 0.4;
+    return Math.round(sent).toString(16).padStart(2, "0");
+  }).join("");
+  const widen = w => typeof w === "number" ? w * ROAD_WIDTH
+    : { ...w, stops: w.stops.map(([z, n]) => [z, n * ROAD_WIDTH]) };
+
+  function colorFor(layer, property) {
+    if (property.startsWith("text-halo")) return PALETTE.land;
+    if (property.startsWith("text") || property.startsWith("icon")) return PALETTE.label;
+    const id = layer.id;
+    if (/^(Marine|Water)/.test(id)) return PALETTE.water;
+    if (/^(background|Land)/.test(id)) return PALETTE.land;
+    if (/^Building/.test(id)) return PALETTE.building;
+    if (/^(Railroad|Ferry)/.test(id)) return PALETTE.rail;
+    if (/^Road.*(Freeway|Highway)/.test(id)) return PALETTE.highway;
+    if (/^(Road|Trail)/.test(id)) return PALETTE.road;
+    return PALETTE.line;
+  }
+  async function tiles(id) {
+    try {
+      const url = `https://www.arcgis.com/sharing/rest/content/items/${id}/resources/styles/root.json`;
+      const style = (await esriRequest(url, { responseType: "json" })).data;
+      style.layers = style.layers.filter(l => l.type === "symbol" || !HIDE.test(l.id));
+      for (const layer of style.layers) {
+        const paint = layer.paint || {};
+        for (const property of Object.keys(paint))
+          if (property.endsWith("-color")) paint[property] = toMap(colorFor(layer, property));
+        if (/^Road/.test(layer.id) && paint["line-width"]) paint["line-width"] = widen(paint["line-width"]);
+      }
+      return new VectorTileLayer({ style });
+    } catch (e) {
+      console.warn("Using Esri's original basemap colors", e);
+      return new VectorTileLayer({ portalItem: { id } });
+    }
+  }
+  const [land, detail, labels] = await Promise.all([
+    tiles("d7397603e9274052808839b70812be50"),  // land and sea
+    tiles("1ddbb25aa29c4811aaadd94de469856a"),  // roads, water, outlines
+    tiles("4a3922d6d15f405d8c2b7a448a7fbad2")   // names
+  ]);
+  const basemap = new Basemap({
+    title: "Human Geography Dark, recolored", baseLayers: [land, detail], referenceLayers: [labels]
+  });
+
+  const map = new Map({ basemap, ground: "world-elevation", layers: [buildings, highlight] });
+  map.ground.surfaceColor = toMap(PALETTE.land);
+  const view = new SceneView({
+    container: "map", map, center: HOME.center, scale: scaleAt(12),
+    environment: {
+      atmosphereEnabled: false, starsEnabled: false,      // no blue sky haze over the map
+      background: { type: "color", color: toMap(PALETTE.land) },
+      lighting: { type: "virtual" }                       // neutral light, not blue daylight
+    }
+  });
+  view.ui.move(["zoom", "navigation-toggle", "compass"], "bottom-left");
+
+  /* 1. Camera flight */
+  function fly({ zoom, ...target }, duration) {
+    return view.goTo({ ...target, scale: scaleAt(zoom) }, { animate: !calm, duration, easing: "in-out-cubic" })
+      .catch(e => { if (e.name !== "AbortError") console.error(e); }); // user moved the map: fine
+  }
+
+  /* 2. Fade a layer in or out */
+  const fades = new WeakMap();
+  function fade(layer, on, ms = 600) {
+    cancelAnimationFrame(fades.get(layer));
+    const from = layer.visible ? layer.opacity : 0, to = on ? 1 : 0, start = performance.now();
+    layer.opacity = from;
+    layer.visible = true;
+    (function step() {
+      const p = calm ? 1 : Math.min((performance.now() - start) / ms, 1);
+      layer.opacity = from + (to - from) * p;
+      if (p < 1) fades.set(layer, requestAnimationFrame(step));
+      else layer.visible = on;
+    })();
+  }
+
+  /* 4. The paths: a glowing line with moving dashes, drawn inside the 3D scene so buildings hide it */
+  const routes = PATHS.map(path => {
+    const k = Math.cos(path.points[0][1] * Math.PI / 180) * 111320; // meters per degree of longitude
+    const pts = [], dist = [];
+    path.points.forEach((b, i) => { // a point every 15 meters, so the line follows the hills
+      const a = path.points[i - 1] || b, length = Math.hypot((b[0] - a[0]) * k, (b[1] - a[1]) * 111320);
+      const n = Math.max(Math.ceil(length / 15), 1);
+      for (let j = i ? 1 : n; j <= n; j++) {
+        const p = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n, 0], q = pts[pts.length - 1];
+        dist.push(q ? dist[dist.length - 1] + Math.hypot((p[0] - q[0]) * k, (p[1] - q[1]) * 111320) : 0);
+        pts.push(p);
+      }
+    });
+    for (let pass = 0; pass < 3; pass++) { // round the corners a little
+      const old = pts.map(p => [...p]);
+      for (let i = 1; i < pts.length - 1; i++)
+        for (const j of [0, 1]) pts[i][j] = (old[i - 1][j] + 2 * old[i][j] + old[i + 1][j]) / 4;
+    }
+    const place = PLACES.find(p => p.category === path.layer);
+    return { ...path, k, pts, dist, total: dist[dist.length - 1], place, alpha: 0, strength: 1, screen: [] };
+  });
+
+  // The point [longitude, latitude, height] at a distance along a route
+  function along({ pts, dist, total }, d) {
+    d = Math.min(Math.max(d, 0), total);
+    let lo = 0, hi = dist.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (dist[mid] <= d) lo = mid; else hi = mid; }
+    const t = (d - dist[lo]) / (dist[hi] - dist[lo] || 1);
+    return pts[lo].map((v, i) => v + (pts[hi][i] - v) * t);
+  }
+
+  let hovered = null; // the route under the mouse
+  const PathLines = RenderNode.createSubclass({
+    consumes: { required: ["opaque-color"] },
+    produces: "opaque-color",
+    initialize() {
+      for (const r of routes) {
+        this.place(r);
+        map.ground.queryElevation(new Polyline({ paths: [r.pts.map(p => p.slice(0, 2))], spatialReference: wgs84 }))
+          .then(({ geometry, noDataValue }) => {
+            geometry.paths[0].forEach((p, i) => { r.pts[i][2] = p[2] === noDataValue ? 0 : p[2] || 0; });
+            this.place(r);
+            this.requestRender();
+          }).catch(() => {});
+      }
+    },
+    place(r) { // from longitude and latitude to the scene's own coordinates
+      r.xyz = new Float64Array(r.pts.length * 3);
+      webgl.toRenderCoordinates(view, r.pts.flatMap(p => [p[0], p[1], p[2] + 1]), 0, wgs84, r.xyz, 0, r.pts.length);
+    },
+    destroy() { if (this.program) this.gl.deleteProgram(this.program); },
+    setup(gl) {
+      const shader = (type, source) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, source); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+        return s;
+      };
+      const program = this.program = gl.createProgram();
+      gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
+        in vec4 position; in vec2 info; out vec2 v;
+        void main() { v = info; gl_Position = position; }`));
+      // v.x = meters along the path, v.y = pixels from its middle
+      gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
+        precision highp float;
+        in vec2 v; out vec4 result;
+        uniform vec3 color; uniform float alpha, px, step_, dash, shift, reach, half_;
+        void main() {
+          float side = abs(v.y), soft = px;
+          float glow = pow(max(1.0 - side / half_, 0.0), 2.0) * 0.34;
+          float core = (1.0 - smoothstep(1.0 * px - soft * .5, 1.0 * px + soft * .5, side)) * 0.42;
+          float along = mod(v.x - shift, step_), w = max(fwidth(v.x), .001);
+          float on = smoothstep(0.0, w, along) * (1.0 - smoothstep(dash, dash + w, along));
+          float dashes = on * (1.0 - smoothstep(2.0 * px - soft * .5, 2.0 * px + soft * .5, side));
+          float a = max(max(glow, core), dashes);
+          if (v.x > reach) a *= 0.22;           // the part a tour has not reached yet
+          result = vec4(color, a * alpha);
+        }`));
+      gl.linkProgram(program);
+      this.at = name => gl.getUniformLocation(program, name);
+      this.buffer = gl.createBuffer();
+      this.array = gl.createVertexArray();
+      gl.bindVertexArray(this.array);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+      const position = gl.getAttribLocation(program, "position"), info = gl.getAttribLocation(program, "info");
+      gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 4, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(info); gl.vertexAttribPointer(info, 2, gl.FLOAT, false, 24, 16);
+      gl.bindVertexArray(null);
+    },
+    // Project the route to the screen and build a ribbon of constant width around it
+    ribbon(r, m, eye, w, h, half) {
+      const at = (x, y, z) => [0, 1, 2, 3].map(i => m[i] * x + m[i + 4] * y + m[i + 8] * z + m[i + 12]);
+      const near = 5, out = [], parts = [[]];
+      r.screen = [];
+      let before = null;
+      const add = (p, d) => { // p is in clip coordinates; keep the depth a little closer, clear of the ground
+        parts[parts.length - 1].push({ p, d, x: p[0] / p[3] * w / 2, y: p[1] / p[3] * h / 2 });
+      };
+      for (let i = 0; i < r.dist.length; i++) {
+        const X = r.xyz[i * 3], Y = r.xyz[i * 3 + 1], Z = r.xyz[i * 3 + 2];
+        const ex = eye[0] - X, ey = eye[1] - Y, ez = eye[2] - Z, far = Math.hypot(ex, ey, ez), s = Math.min((3 + far * 0.008) / far, .5);
+        const p = at(X, Y, Z), lifted = at(X + ex * s, Y + ey * s, Z + ez * s);
+        p[2] = lifted[2] / lifted[3] * p[3];
+        const now = { p, d: r.dist[i] };
+        const cut = (a, b) => { // where the line passes behind the camera
+          const t = (near - a.p[3]) / (b.p[3] - a.p[3]);
+          add(a.p.map((v, j) => v + (b.p[j] - v) * t), a.d + (b.d - a.d) * t);
+        };
+        if (before && before.p[3] < near && p[3] >= near) { parts.push([]); cut(before, now); }
+        if (p[3] >= near) add(p, now.d);
+        else if (before && before.p[3] >= near) cut(before, now);
+        before = now;
+      }
+      for (const part of parts) {
+        const line = []; // points closer together than the glow is wide would make tight bends look spiky
+        part.forEach((q, i) => {
+          const last = line[line.length - 1], gap = last ? Math.hypot(q.x - last.x, q.y - last.y) : Infinity;
+          if (gap >= half * 1.1) line.push(q);
+          else if (i === part.length - 1) line.length > 1 ? line.splice(-1, 1, q) : line.push(q);
+        });
+        if (line.length < 2) continue;
+        r.screen.push(line.map(q => [(q.x + w / 2) / w, (h / 2 - q.y) / h]));
+        const first = out.length / 6;
+        line.forEach((q, i) => {
+          const a = line[i - 1] || q, b = line[i + 1] || q;
+          const unit = (p1, p2) => { const l = Math.hypot(p2.x - p1.x, p2.y - p1.y); return l ? [(p2.x - p1.x) / l, (p2.y - p1.y) / l] : null; };
+          const u = unit(a, q) || unit(q, b), v = unit(q, b) || u;
+          let tx = u[0] + v[0], ty = u[1] + v[1]; const l = Math.hypot(tx, ty);
+          if (l < 0.1) [tx, ty] = u; else { tx /= l; ty /= l; }
+          const wide = half / Math.max(tx * u[0] + ty * u[1], 0.6);
+          for (const side of [-1, 1]) {
+            const vertex = [q.p[0] - ty * wide * side * 2 / w * q.p[3], q.p[1] + tx * wide * side * 2 / h * q.p[3], q.p[2], q.p[3], q.d, half * side];
+            if (!i && side < 0 && first) out.push(...out.slice(-6), ...vertex); // join the parts of one strip
+            out.push(...vertex);
+          }
+        });
+      }
+      return new Float32Array(out);
+    },
+    render() {
+      const gl = this.gl, now = performance.now();
+      this.resetWebGLState();
+      const target = this.bindRenderTarget();
+      if (!this.program) this.setup(gl);
+      const camera = this.camera, V = camera.viewMatrix, P = camera.projectionMatrix, m = [];
+      for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++)
+        m[c * 4 + i] = P[i] * V[c * 4] + P[i + 4] * V[c * 4 + 1] + P[i + 8] * V[c * 4 + 2] + P[i + 12] * V[c * 4 + 3];
+      const [, , w, h] = gl.getParameter(gl.VIEWPORT), px = w / view.width; // px = one screen pixel
+      const scale = 2 ** Math.min(Math.max(15 - Math.round(zoomNow()), -2), 4); // dashes grow as you zoom out
+      const ease = calm ? 1 : 1 - Math.exp(-(now - (this.last || now)) / 180);
+      this.last = now;
+      const focus = tour?.route || routes.find(r => r.place && r.place === current);
+
+      gl.useProgram(this.program);
+      gl.bindVertexArray(this.array);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
+      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+      gl.disable(gl.CULL_FACE);
+      let visible = false;
+      for (const r of routes) {
+        r.alpha += ((shown[r.layer] || (story.on && r === focus) ? 1 : 0) - r.alpha) * ease;                          // fade with its switch
+        r.strength += ((focus && focus !== r ? 0.3 : 1) - r.strength) * ease;            // dim the other path
+        r.width = (r.width || 9) + ((r === focus || r === hovered ? 12 : 8) - (r.width || 9)) * ease; // widen the glow
+        if (r.alpha < 0.01) { r.screen = []; continue; }
+        visible = true;
+        const data = this.ribbon(r, m, camera.eye, w, h, r.width * px);
+        if (!data.length) continue;
+        const step = r.total / Math.max(Math.round(r.total / (DASH.spacing * scale)), 1);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+        gl.uniform3fv(this.at("color"), [1, 3, 5].map(i => parseInt(r.color.slice(i, i + 2), 16) / 255));
+        gl.uniform1f(this.at("alpha"), r.alpha * r.strength);
+        gl.uniform1f(this.at("px"), px);
+        gl.uniform1f(this.at("half_"), r.width * px);
+        gl.uniform1f(this.at("step_"), step);
+        gl.uniform1f(this.at("dash"), DASH.length * scale);
+        gl.uniform1f(this.at("shift"), calm ? 0 : (now / 1000 / DASH.seconds % 1) * step);
+        gl.uniform1f(this.at("reach"), tour?.route === r ? tour.d + 120 : story.ride?.route === r ? story.ride.d + 120 : 1e9);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, data.length / 6);
+      }
+      gl.bindVertexArray(null);
+      gl.depthMask(true);
+      this.resetWebGLState();
+      if (visible && !calm) setTimeout(() => this.requestRender(), 25);
+      return target;
+    }
+  });
+
+  // The whole line can be clicked, not only its point
+  function routeAt({ x, y }) {
+    let best = null, nearest = 12; // pixels
+    for (const r of routes) for (const line of r.screen) for (let i = 1; i < line.length; i++) {
+      const [ax, ay] = [line[i - 1][0] * view.width, line[i - 1][1] * view.height];
+      const [bx, by] = [line[i][0] * view.width - ax, line[i][1] * view.height - ay];
+      const t = Math.min(Math.max(((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1), 0), 1);
+      const d = Math.hypot(ax + bx * t - x, ay + by * t - y);
+      if (d < nearest) { nearest = d; best = r; }
+    }
+    return best;
+  }
+  view.on("click", e => { const r = routeAt(e); if (r?.place) selectPlace(r.place); });
+  view.on("pointer-move", e => {
+    const r = e.pointerType === "mouse" ? routeAt(e) : null;
+    if (r !== hovered) { hovered = r; view.container.style.cursor = r ? "pointer" : ""; }
+  });
+
+  /* 3. HTML markers that follow the map; the pulse itself is CSS */
+  for (const p of PLACES) {
+    p.point = new Point({ longitude: p.center[0], latitude: p.center[1], z: 0 });
+    p.el = document.createElement("button");
+    p.el.className = "marker";
+    p.el.append(Object.assign(document.createElement("span"), { className: "name", textContent: p.label || p.name }));
+    if (p.radius) { // a district: circled area on the ground, with its name always showing
+      p.el.classList.add("area");
+      const [x, y] = p.center, k = Math.cos(y * Math.PI / 180), color = LAYERS.find(l => l.id === p.category).color;
+      const ring = Array.from({ length: 72 }, (_, i) => {
+        const a = i / 72 * 2 * Math.PI;
+        return [x + p.radius * Math.cos(a) / (111320 * k), y + p.radius * Math.sin(a) / 111320];
+      });
+      p.areaShape = polygon(ring);
+      p.area = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" }, graphics: [new Graphic({
+        geometry: p.areaShape,
+        symbol: { type: "simple-fill", color: color + "3d", outline: { color: color + "80", width: 1 } }
+      })] });
+      map.add(p.area);
+    }
+    p.el.setAttribute("aria-label", p.name);
+    p.el.style.setProperty("--c", LAYERS.find(l => l.id === p.category).color);
+    p.el.onclick = () => selectPlace(p);
+    document.getElementById("markers").append(p.el);
+  }
+  function placeMarkers() {
+    for (const p of PLACES) {
+      const s = view.toScreen(p.point);
+      const tooEarly = p.nearby && zoomNow() < NEARBY_ZOOM && p !== current;
+      p.el.style.display = s && !tooEarly ? "" : "none";
+      if (s) p.el.style.transform = `translate(${s.x}px, ${s.y}px)`;
+    }
+  }
+
+  /* 5. Open a place: zoom and tilt in, color its building, show the panel.
+        Close it: return to the flat top-down view. */
+  const panel = document.getElementById("panel");
+  let current = null, flying = null;
+
+  const followButton = panel.querySelector(".follow");
+  followButton.onclick = () => startTour(current);
+  const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+  function showInfo(p) {
+    const $ = c => panel.querySelector(c);
+    $("h2").textContent = p.name;
+    $(".lead").textContent = p.lead;
+    $(".body").replaceChildren(...p.body.map(t => make("p", t)));
+    $(".photo").replaceChildren();
+    if (p.photo) {
+      const caption = make("p", ""), credit = make("a", p.photo.credit);
+      caption.className = "caption";
+      if (p.photo.page) Object.assign(credit, { href: p.photo.page, target: "_blank", rel: "noopener" });
+      caption.append(make("strong", p.photo.caption), "Photo: ", credit);
+      const image = Object.assign(new Image(), { alt: p.photo.caption, src: p.photo.src });
+      image.onerror = () => $(".photo").replaceChildren(); // no gap if the photo cannot load
+      $(".photo").append(image, caption);
+    }
+    $("dl").replaceChildren(...Object.entries(p.facts || {}).flatMap(([name, value]) => [make("dt", name), make("dd", value)]));
+    $("dl").hidden = !p.facts;
+    $(".links").replaceChildren(...(p.links || []).flatMap(([name, href], i) => [i ? " · " : "Learn more: ",
+      Object.assign(make("a", name), { href, target: "_blank", rel: "noopener" })]));
+    followButton.hidden = !p.tour || !!tour;
+    panel.scrollTop = 0;
+    panel.classList.add("open");
+  }
+
+  // Aim slightly to one side, so the building is not hidden behind the panel
+  function besidePanel(p) {
+    const lat = p.center[1] * Math.PI / 180, h = p.heading * Math.PI / 180;
+    const metersPerPixel = 156543 * Math.cos(lat) / 2 ** p.zoom;
+    const phone = innerWidth <= 760;
+    const right = phone ? 0 : panel.offsetWidth / 2 * metersPerPixel;
+    const back = phone ? innerHeight * 0.4 * metersPerPixel : 0;
+    const east = right * Math.cos(h) - back * Math.sin(h), north = -right * Math.sin(h) - back * Math.cos(h);
+    return [p.center[0] + east / (111320 * Math.cos(lat)), p.center[1] + north / 111320];
+  }
+
+  const markSelected = () => PLACES.forEach(q => q.el.classList.toggle("selected", q === current));
+
+  function openPlace(p) {
+    current = p;
+    markSelected();
+    showInfo(p);
+    lightUp(p);
+    const flight = flying = {}; // Google's imagery waits until the camera has arrived
+    updatePhoto();
+    // The buildings appear by themselves as the camera zooms in (see showBuildings)
+    return fly({ center: besidePanel(p), zoom: p.zoom, tilt: p.tilt ?? 60, heading: p.heading }, 3500)
+      .then(() => { if (flying === flight) { flying = null; updatePhoto(); } });
+  }
+
+  function leavePlace() {
+    current = flying = null;
+    markSelected();
+    panel.classList.remove("open");
+    updatePhoto();
+    if (!highlight.visible) lightUp(null);
+  }
+  function closePlace() {
+    leavePlace();
+    return fly(HOME, 3000);
+  }
+
+  // The web address decides what is open, so links and the Back button work
+  const fromAddress = () => PLACES.find(p => p.slug === location.hash.slice(1));
+  function selectPlace(p) {
+    const step = story.on && storySteps.find(s => s.place === p);
+    if (step) return scrollTo({ top: step.from + 1 }); // a point on the story's map: go to its card
+    if (location.hash === "#" + p.slug) { endTour(); openPlace(p); }
+    else location.hash = p.slug;
+  }
+  addEventListener("hashchange", () => {
+    if (inStory()) return enterStory();
+    leaveStory();
+    endTour();
+    const p = fromAddress();
+    p ? openPlace(p) : closePlace();
+  });
+  panel.querySelector("button").onclick = () => { location.hash = "explore"; };
+  addEventListener("keydown", e => { if (e.key === "Escape" && !story.on && (current || tour) && !dialog.open) location.hash = "explore"; });
+
+  /* 6. Layer panel */
+  const dialog = document.getElementById("layers");
+  const shown = {}; // which layers are switched on
+
+  function setLayer(item, on) {
+    shown[item.id] = on;
+    for (const p of PLACES.filter(p => p.category === item.id)) {
+      p.el.classList.toggle("off", !on);
+      p.el.tabIndex = on ? 0 : -1;
+      if (p.area) fade(p.area, on);
+      if (!on && p === current) location.hash = "explore"; // close a place whose layer is hidden
+    }
+    if (item.arcgisLayer) fade(item.arcgisLayer, on);
+  }
+
+  let section, lastGroup;
+  for (const item of LAYERS) {
+    if (!section || !item.group || item.group !== lastGroup) {
+      section = document.createElement("section");
+      if (item.group) section.append(Object.assign(document.createElement("h3"), { textContent: item.group }));
+      dialog.append(section);
+    }
+    lastGroup = item.group;
+    if (item.layer) {
+      item.arcgisLayer = item.layer();
+      item.arcgisLayer.visible = item.on;
+      map.add(item.arcgisLayer);
+    }
+    const id = "layer-" + item.id;
+    const row = Object.assign(document.createElement("div"), { className: "row" });
+    const label = Object.assign(document.createElement("label"), { textContent: item.label, htmlFor: id });
+    const box = Object.assign(document.createElement("input"), { type: "checkbox", id, checked: item.on });
+    const text = Object.assign(document.createElement("p"), { textContent: item.text, id: id + "-text" });
+    box.setAttribute("role", "switch");
+    box.setAttribute("aria-describedby", text.id);
+    box.style.setProperty("--c", item.color);
+    box.onchange = () => { setLayer(item, box.checked); updatePhoto(); };
+    row.append(label, box, text);
+    section.append(row);
+    setLayer(item, item.on);
+  }
+  document.getElementById("layersButton").onclick = () => dialog.showModal();
+  dialog.querySelector("header button").onclick = () => dialog.close();
+  dialog.onclick = e => { // a click on the dark area outside also closes it
+    const b = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) dialog.close();
+  };
+
+  /* 7. The zoom level alone decides whether the 3D buildings show,
+        whether you scroll in yourself or a click flies you there */
+  const zoomNow = () => Math.log2(295828763.8 / view.scale);
+  function showBuildings() {
+    const [from, to] = BUILDINGS_ZOOM;
+    const amount = Math.min(Math.max((zoomNow() - from) / (to - from), 0), 1);
+    if (amount !== buildings.opacity) buildings.opacity = highlight.opacity = amount;
+    buildings.visible = amount > 0;
+    if (highlight.visible !== amount > 0) {
+      highlight.visible = amount > 0;
+      if (!amount && !current) lightUp(null); // forget the last selection
+    }
+  }
+
+  /* 8. Google's photorealistic tiles, masked to the buildings of the open place.
+        They load the first time a place is open with the switch on (Google bills per load, not per tile).
+        The colored shapes stay until the imagery is ready, so nothing blinks.
+        ArcGIS adds the Google Maps name and data credits to the bottom line. */
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const GOOGLE_TILES = "https://tile.googleapis.com/v1/3dtiles/root.json";
+  let photo = null, photoPlace = null, photoRun = 0, photoError = "";
+  function photoStatus(text) { // the line under the switch
+    const line = document.getElementById("layer-photo-text");
+    if (!line) return;
+    line.textContent = text || photoError || (!shown.photo ? LAYERS.find(l => l.id === "photo").text
+      : photoOn ? "Showing Google's 3D imagery." : photoPlace ? "Loading Google's 3D imagery…"
+      : "On. Open a place to see its buildings.");
+  }
+  // Google's own explanation. Shown on your computer only; website visitors get a short message.
+  async function whyNot() {
+    const local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+    if (!local) return "Google's 3D imagery could not load.";
+    const hint = location.protocol === "file:" ? " (This page was opened as a file. Open it through http://localhost instead.)" : "";
+    try {
+      const answer = await fetch(GOOGLE_TILES + "?key=" + encodeURIComponent(GOOGLE_KEY));
+      if (answer.ok) return "Google accepts the key, but ArcGIS could not read the tiles. Turn the switch on again." + hint;
+      const { error } = await answer.json().catch(() => ({}));
+      return `Google says (${answer.status}): ${error?.message || "no reason given"}` + hint;
+    } catch {
+      return "The request never reached Google. An ad blocker, firewall or VPN may be blocking tile.googleapis.com." + hint;
+    }
+  }
+  const photoMask = place => geometryEngine.geodesicBuffer(place.buildings.map(b => polygon(b.outline)), PHOTO_MARGIN, "meters", true)[0];
+
+  // The district circles are painted on the ground and everything on it, so leave gaps for the imagery
+  function openCircles(mask) {
+    for (const p of PLACES) if (p.area) {
+      const k = Math.cos(p.center[1] * Math.PI / 180);
+      const inside = ([x, y]) => Math.hypot((x - p.center[0]) * k, y - p.center[1]) * 111320 < p.radius * 0.98;
+      const gaps = (mask?.rings || []).filter(ring => ringArea(ring) < 0 && ring.every(inside)).map(ring => [...ring].reverse());
+      p.area.graphics.getItemAt(0).geometry = new Polygon({ rings: [...p.areaShape.rings, ...gaps], spatialReference: wgs84 });
+    }
+  }
+
+  // "high" draws at the screen's full resolution, smooths edges and leaves more memory for detailed tiles.
+  // Phones and tablets keep Esri's lighter default.
+  const normalQuality = view.qualityProfile, touch = matchMedia("(pointer: coarse)").matches;
+
+  // Loading comes in bursts, so wait until it has started and then been quiet for a second
+  async function settled(tiles, stop) {
+    const start = performance.now();
+    let started = false, busyAt = start;
+    while (!stop()) {
+      const now = performance.now();
+      if (tiles.updating) { started = true; busyAt = now; }
+      if (now - busyAt > (started ? 1000 : 6000) || now - start > 25000) return;
+      await wait(100);
+    }
+  }
+
+  async function updatePhoto() {
+    if (shown.photo) photoError = "";
+    const quality = shown.photo && !touch ? "high" : normalQuality;
+    if (view.qualityProfile !== quality) view.qualityProfile = quality;
+    const close = zoomNow() >= PHOTO_ZOOM - (photoPlace ? 0.3 : 0);
+    let want = shown.photo && !story.on && close && current?.buildings?.length ? current : null;
+    if (flying || (want !== photoPlace && !view.stationary)) want = null; // wait for the camera to arrive
+    if (want === photoPlace) return photoStatus();
+
+    const run = ++photoRun, stale = () => run !== photoRun; // stale: another place was opened meanwhile
+    photoPlace = want;
+    if (photo) photo.visible = false;
+    if (photoOn) { // back to the colored shapes
+      photoOn = false;
+      lightUp(current || lit);
+      openCircles(null);
+    }
+    photoStatus();
+    if (!want) return;
+    try {
+      if (!photo) {
+        photo = new IntegratedMesh3DTilesLayer({ url: GOOGLE_TILES, customParameters: { key: GOOGLE_KEY }, visible: false });
+        await photo.load();
+        map.add(photo);
+      } else await photo.load();
+      if (stale()) return;
+      const mask = photoMask(want);
+      photo.modifications = [{ geometry: mask, type: "mask" }];
+      photo.visible = true;
+      const tiles = await view.whenLayerView(photo);
+      await settled(tiles, stale);
+      if (stale()) return;
+      photoOn = true;
+      lightUp(want);
+      openCircles(mask);
+    } catch (e) {
+      if (stale()) return;
+      console.error("Google 3D tiles did not load. Check the key, its website restriction, billing and the Map Tiles API.", e);
+      photo = photoPlace = null;
+      document.getElementById("layer-photo").checked = shown.photo = false;
+      photoError = await whyNot();
+    }
+    photoStatus();
+  }
+
+  /* 9. "Follow this path": glide along a route and stop at the places in its "tour" list */
+  const bar = document.getElementById("tour"), button = name => bar.querySelector(`[data-do="${name}"]`);
+  const TOUR = { distance: 650, tilt: 66, speed: 85, corner: 160 }; // camera meters away, degrees, meters per second, corner smoothing
+
+  // How far along a route a place is
+  const nearestOn = (route, p) => route.pts.reduce((best, q, i) => {
+    const d = Math.hypot((q[0] - p.center[0]) * route.k, (q[1] - p.center[1]) * 111320);
+    return d < best[0] ? [d, route.dist[i]] : best;
+  }, [Infinity, 0])[1];
+
+  function startTour(place) {
+    const route = routes.find(r => r.place === place);
+    const stops = (place.tour || []).map(slug => PLACES.find(p => p.slug === slug)).filter(Boolean);
+    tour = { place, route, stops, at: stops.map(p => nearestOn(route, p)), i: 0, d: 0, run: 0, state: "" };
+    travel(0);
+    button("pause").focus({ preventScroll: true });
+  }
+  function endTour() {
+    if (!tour) return;
+    tour = null;
+    bar.hidden = true;
+    document.body.classList.remove("touring");
+  }
+
+  // Where the camera is when it follows the route at distance d
+  function follow(route, d) { return cameraAt(poseOn(route, d)); }
+  // A pose: the point looked at, the camera's distance from it in meters, tilt and heading in degrees
+  function cameraAt({ lon, lat, z, distance, tilt, heading }) {
+    const t = tilt * Math.PI / 180, h = heading * Math.PI / 180, back = distance * Math.sin(t), k = Math.cos(lat * Math.PI / 180) * 111320;
+    return new Camera({
+      position: { longitude: lon - Math.sin(h) * back / k, latitude: lat - Math.cos(h) * back / 111320, z: z + distance * Math.cos(t) },
+      heading, tilt
+    });
+  }
+  function poseOn(route, d) {
+    const steady = at => { // averaged over a stretch of the route, so corners turn gently
+      const sum = [0, 0, 0], n = 12;
+      for (let i = 0; i <= n; i++) along(route, at + (i / n * 2 - 1) * TOUR.corner).forEach((v, j) => { sum[j] += v / (n + 1); });
+      return sum;
+    };
+    const p = steady(d), from = steady(Math.min(d, route.total - 80)), to = steady(Math.min(d, route.total - 80) + 80);
+    const heading = Math.atan2((to[0] - from[0]) * route.k, (to[1] - from[1]) * 111320);
+    return { lon: p[0], lat: p[1], z: p[2], distance: TOUR.distance, tilt: TOUR.tilt, heading: heading * 180 / Math.PI };
+  }
+
+  function drawBar() {
+    const { stops, i, state, place } = tour, stop = stops[i], moving = state === "moving";
+    bar.hidden = false;
+    document.body.classList.add("touring");
+    bar.querySelector("small").textContent = stop ? `Stop ${i + 1} of ${stops.length}` : place.name;
+    bar.querySelector("strong").textContent = stop ? stop.label || stop.name : "To the end of the path";
+    button("back").disabled = !stops.length || (i === 0 && state !== "stopped");
+    button("pause").hidden = state === "stopped";
+    button("pause").textContent = moving ? "Pause" : "Continue";
+    button("next").textContent = state !== "stopped" ? "Skip" : i === stops.length - 1 ? "Finish" : "Next";
+  }
+
+  // Go to stop i, or to the end of the path after the last stop
+  async function travel(i) {
+    const t = tour, run = ++t.run, active = () => tour === t && t.run === run;
+    Object.assign(t, { i, state: "moving" });
+    const end = i < t.stops.length ? t.at[i] : t.route.total;
+    if (end - t.d > 300 && !calm) {
+      leavePlace();
+      history.replaceState(null, "", "#" + t.place.slug);
+      if (t.stops[i]) lightUp(t.stops[i]); // the next building lights up ahead
+      drawBar();
+      await view.goTo(follow(t.route, t.d), { duration: 2500, easing: "in-out-cubic" }).catch(() => {});
+      if (!active()) return;
+      const from = t.d, seconds = Math.max((end - from) / TOUR.speed, 5), start = performance.now();
+      while (active()) {
+        const p = Math.min((performance.now() - start) / 1000 / seconds, 1);
+        t.d = from + (end - from) * (p - Math.sin(2 * Math.PI * p) / (2 * Math.PI) * 0.8); // gentle start and stop
+        view.camera = follow(t.route, t.d);
+        if (p === 1) break;
+        await new Promise(requestAnimationFrame);
+      }
+      if (!active()) return;
+    }
+    arrive(i);
+  }
+  function arrive(i) {
+    const t = tour, place = t.stops[i] || t.place;
+    t.run++;
+    Object.assign(t, { i, state: "stopped", d: i < t.stops.length ? t.at[i] : t.route.total });
+    history.replaceState(null, "", "#" + place.slug);
+    if (place === t.place) endTour(); else drawBar();
+    openPlace(place);
+  }
+  function pauseTour() {
+    if (tour?.state !== "moving") return;
+    tour.run++;
+    tour.state = "paused";
+    if (!view.interacting) view.goTo(view.camera.clone(), { animate: false }).catch(() => {}); // stop a flight in progress
+    drawBar();
+  }
+  button("pause").onclick = () => tour.state === "moving" ? pauseTour() : travel(tour.i);
+  button("next").onclick = () => tour.state === "stopped" ? travel(tour.i + 1) : arrive(tour.i);
+  button("back").onclick = () => {
+    if (tour.i > 0) arrive(tour.i - 1);
+    else { tour.d = 0; travel(0); } // back to the start of the path
+  };
+  button("end").onclick = () => { location.hash = "explore"; };
+  reactiveUtils.watch(() => view.interacting, on => { if (on) pauseTour(); }); // moving the map yourself pauses the tour
+
+  /* 10b. The scrolling story: the scroll position alone decides where the camera is.
+          While a card is on screen the camera rests at its place; between two cards it travels. */
+  let ground = 0; // height of the land, for points whose own height is not known yet
+  const phone = () => innerWidth <= 760;
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // Where on the page each card takes over ("from") and lets go ("to")
+  function measureStory() {
+    for (const step of storySteps) {
+      if (step.ride && !step.route) {
+        step.route = routes.find(r => r.place === step.place);
+        const stop = PLACES.find(p => p.slug === step.until);
+        if (step.route) step.length = stop ? nearestOn(step.route, stop) : step.route.total;
+      }
+      if (step.route && !calm) { // the card stays put while the page scrolls along the path
+        step.card.classList.add("rides");
+        step.section.style.height = step.card.offsetHeight + Math.min(Math.max(step.length * 0.9, innerHeight * 1.5), innerHeight * 3.5) + "px";
+        const top = innerHeight * (phone() ? 0.5 : 0) + 12; // a tall card is cut off at the top, not at the bottom
+        step.card.style.top = step.card.offsetHeight > innerHeight - top - 12 ? innerHeight - step.card.offsetHeight - 12 + "px" : "";
+      }
+    }
+    const [enter, leave] = phone() ? [0.85, 0.6] : [0.6, 0.35]; // parts of the window height
+    for (const step of storySteps) {
+      const box = step.section.getBoundingClientRect(), top = box.top + scrollY;
+      step.from = Math.max(top - innerHeight * enter, 0);
+      step.to = Math.max(top + box.height - innerHeight * leave, step.from + 1);
+    }
+    storySteps[0].from = 0;
+  }
+
+  // The camera's pose for a step; "part" is how much of a ride is done, 0 to 1
+  function poseFor(step, part) {
+    if (step.route && !calm) return poseOn(step.route, step.length * part);
+    const place = step.place || HOME, zoom = place.zoom - (phone() && !step.place ? 0.8 : 0);
+    const diagonal = Math.hypot(view.width, view.height);
+    return { lon: place.center[0], lat: place.center[1], z: place.point?.z || ground, tilt: place.tilt ?? 60, heading: place.heading,
+             distance: scaleAt(zoom) * 0.0002646 * diagonal / (2 * Math.tan(view.camera.fov * Math.PI / 360)) };
+  }
+  // Halfway between two poses. Long trips rise, so that both ends come into view
+  function between(a, b, t) {
+    t = t * t * (3 - 2 * t);
+    const k = Math.cos(a.lat * Math.PI / 180) * 111320, trip = Math.hypot((b.lon - a.lon) * k, (b.lat - a.lat) * 111320);
+    const rise = Math.max(Math.log(trip * 1.1 / Math.max(a.distance, b.distance)), 0) * 4 * t * (1 - t);
+    const turn = ((b.heading - a.heading) % 360 + 540) % 360 - 180; // the short way round
+    return { lon: mix(a.lon, b.lon, t), lat: mix(a.lat, b.lat, t), z: mix(a.z, b.z, t), tilt: mix(a.tilt, b.tilt, t), heading: a.heading + turn * t,
+             distance: Math.exp(mix(Math.log(a.distance), Math.log(b.distance), t) + rise) };
+  }
+
+  // Everything the map shows at one scroll position
+  function storyAt(y) {
+    let i = storySteps.findLastIndex(s => y >= s.from);
+    if (i < 0) i = 0;
+    const step = storySteps[i], next = storySteps[i + 1];
+    const part = Math.min((y - step.from) / (step.to - step.from), 1);
+    const gone = next && y > step.to ? (y - step.to) / Math.max(next.from - step.to, 1) : 0;
+    let pose = poseFor(step, part);
+    if (gone && !calm) pose = between(pose, poseFor(next, 0), Math.min(gone, 1));
+    if (!phone()) { // aim to the left, so the place is not hidden behind the card
+      const shift = storySteps[0].card.getBoundingClientRect().right / 2, h = pose.heading * Math.PI / 180;
+      const meters = shift * pose.distance * 2 * Math.tan(view.camera.fov * Math.PI / 360) / Math.hypot(view.width, view.height);
+      pose.lon -= meters * Math.cos(h) / (111320 * Math.cos(pose.lat * Math.PI / 180));
+      pose.lat += meters * Math.sin(h) / 111320;
+    }
+    // Halfway through a trip the next place lights up
+    const shownStep = gone > 0.5 && !calm ? next : step;
+    return { i, step: shownStep, camera: cameraAt(pose),
+             ride: shownStep.route && !calm ? { route: shownStep.route, d: shownStep === step ? step.length * part : 0 } : null };
+  }
+  function showStep(step) {
+    if (story.step === step) return;
+    story.step = step;
+    current = step.place || null;
+    markSelected();
+    lightUp(current);
+    placeMarkers();
+  }
+
+  async function storyFlight(duration) { // for jumps: fly there instead of racing past every place
+    const flight = story.flight = {}, target = scrollY, now = storyAt(target);
+    story.ride = now.ride;
+    showStep(now.step);
+    await view.goTo(now.camera, { animate: !calm, duration, easing: "in-out-cubic" }).catch(() => {});
+    if (story.flight !== flight) return;
+    story.flight = null;
+    story.y = target;
+    story.drawn = null;
+  }
+  function storyFrame(time) {
+    if (!story.on) return;
+    requestAnimationFrame(storyFrame);
+    const seconds = Math.min((time - (story.time || time)) / 1000, 0.1);
+    story.time = time;
+    if (story.flight) return;
+    if (Math.abs(scrollY - story.y) > innerHeight * 2) return void storyFlight(2500);
+    story.y = calm ? scrollY : mix(story.y, scrollY, 1 - Math.exp(-seconds / 0.16)); // smooths the steps of a mouse wheel
+    if (Math.abs(scrollY - story.y) < 0.5) story.y = scrollY;
+    if (story.y === story.drawn) return;
+    story.drawn = story.y;
+    const now = storyAt(story.y);
+    story.ride = now.ride;
+    showStep(now.step);
+    if (!calm || now.i !== story.rested) view.camera = now.camera;
+    story.rested = now.i;
+  }
+  function enterStory(duration = 2500) {
+    if (story.on) return;
+    endTour();
+    leavePlace();
+    dialog.close();
+    Object.assign(story, { on: true, step: null, time: 0, rested: -1 });
+    document.body.classList.add("story");
+    if (story.left != null) scrollTo({ top: story.left, behavior: "instant" }); // back to where the reader was
+    measureStory();
+    updatePhoto();
+    storyFlight(duration);
+    requestAnimationFrame(storyFrame);
+  }
+  function leaveStory() {
+    if (!story.on) return;
+    story.left = scrollY;
+    Object.assign(story, { on: false, ride: null, flight: null });
+    document.body.classList.remove("story");
+  }
+  const remeasure = () => { if (story.on) { measureStory(); story.drawn = null; } };
+  addEventListener("resize", remeasure);
+  new ResizeObserver(remeasure).observe(document.getElementById("story"));
+  reactiveUtils.watch(() => [view.width, view.height], remeasure);
+
+  /* Start */
+  await view.when();
+  reactiveUtils.watch(() => view.scale, showBuildings, { initial: true });
+  reactiveUtils.watch(() => [view.scale, view.stationary], updatePhoto);
+  reactiveUtils.watch(() => [view.camera, view.width, view.height], placeMarkers, { initial: true });
+  // Put markers at ground height so they stay in place when the map tilts
+  const heights = PLACES.map(p => map.ground.queryElevation(p.point)
+    .then(r => { p.point = r.geometry; ground ||= p.point.z || 0; placeMarkers(); })
+    .catch(() => {}));
+  new PathLines({ view });
+  const first = fromAddress();
+  if (first) await openPlace(first);
+  else if (!inStory()) await fly(HOME, 4000);
+  else {
+    await Promise.race([Promise.all(heights), wait(3000)]); // the camera needs to know how high the land is
+    if (inStory()) enterStory(4000);
+  }
+});
+</script>
+</body>
+</html>
