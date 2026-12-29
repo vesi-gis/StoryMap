@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Omaha: Black History Map</title>
-<meta name="description" content="Scroll through the places that shaped Black history in North Omaha, or explore them on a full interactive map.">
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/dark/main.css">
 <script src="https://js.arcgis.com/4.34/"></script>
 <style>
@@ -27,6 +26,7 @@
   .marker:hover .name, .marker:focus-visible .name { opacity: 1; }
   .marker:hover { z-index: 2; }
   .marker.area .name { opacity: 1; padding: 8px 16px; font: 20px/1.2 Georgia, "Times New Roman", serif; pointer-events: auto; }
+  .far .marker.area:not(:hover, :focus-visible) .name { opacity: 0; pointer-events: none; }
   .marker:focus-visible { outline: 2px solid #FFFFFF; border-radius: 50%; }
   @keyframes pulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 
@@ -166,6 +166,70 @@
     #fullMap { right: 12px; top: 12px; padding: 12px 16px; }
   }
 
+  /* 11. Key for the redlining grades, with its own switch so it also works in the story */
+  #gradeKey { position: fixed; right: 24px; bottom: 40px; z-index: 1; box-sizing: border-box; width: 230px; padding: 14px 18px;
+              border-radius: 16px; background: #171717f2; color: #FAF8F6; font-size: 14px; line-height: 1.3; }
+  #gradeKey label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; cursor: pointer; }
+  #gradeKey input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: #00E887; cursor: pointer; }
+  #gradeKey input:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+  #gradeKey ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+  #gradeKey li { display: flex; align-items: center; gap: 10px; }
+  #gradeKey i { box-sizing: border-box; width: 24px; height: 16px; flex: none; border: 2px solid var(--c); border-radius: 3px;
+                background: color-mix(in srgb, var(--c) 50%, #282828); }
+  #gradeKey i.lines { background: repeating-linear-gradient(135deg, var(--c) 0 1.5px, #171717 1.5px 5px); }
+  #gradeKey.off ul { display: none; }
+  @media (min-width: 1100px) { #panel.open ~ #gradeKey { right: 480px; } }
+  @media (max-width: 1099px) { #panel.open ~ #gradeKey { display: none; } }
+  body.touring #gradeKey { display: none; }
+  .story #gradeKey { display: block !important; right: 24px !important; z-index: 2; }
+  @media (max-width: 760px) { /* one short row: letters only */
+    #gradeKey { right: 12px; width: auto; padding: 8px 12px; font-size: 13px; }
+    #gradeKey ul { display: flex; gap: 10px; margin-top: 6px; }
+    #gradeKey li { gap: 5px; }
+    #gradeKey i { width: 16px; height: 12px; }
+    #gradeKey li span { display: none; }
+    .story #gradeKey { right: 12px !important; bottom: auto; top: calc(50vh - 74px); top: calc(50svh - 74px); }
+    .story #gradeKey.off { top: calc(50vh - 48px); top: calc(50svh - 48px); }
+  }
+
+  /* 12. Then and now: an old map and today's imagery with a slider between them */
+  #compare { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; margin: 0; padding: 0;
+             border: 0; overflow: hidden; background: #171717; color: #FAF8F6; }
+  #compare[open] { display: flex; flex-direction: column; }
+  #compare header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px; }
+  #compare h2 { margin: 0 auto 0 0; font: 400 26px/1.2 Georgia, "Times New Roman", serif; }
+  #compare label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  #compare select { max-width: 260px; height: 40px; padding: 0 10px; border: 1px solid #666666; border-radius: 8px; background: #282828;
+                    color: inherit; font: 15px system-ui, sans-serif; }
+  #compare .years { display: flex; padding: 3px; border-radius: 22px; background: #282828; }
+  #compare .years button { min-width: 64px; height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: none; color: inherit;
+                           font: 600 15px/1 system-ui, sans-serif; cursor: pointer; }
+  #compare .years button[aria-pressed="true"] { background: #00E887; color: #171717; }
+  #compare .years button:disabled { opacity: .4; cursor: default; }
+  #compare .close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #282828; color: inherit; font-size: 26px;
+                    line-height: 1; cursor: pointer; }
+  #compare .close:hover, #compare .years button:not([aria-pressed="true"], :disabled):hover { background: #666666; }
+  #compare .stage { position: relative; flex: 1; min-height: 0; }
+  #compareMap { position: absolute; inset: 0; }
+  #compare .side { position: absolute; bottom: 40px; margin: 0; padding: 8px 14px; border-radius: 8px; background: #171717f2;
+                   font-size: 15px; font-weight: 600; pointer-events: none; }
+  #compare .then { left: 20px; } #compare .now { right: 20px; }
+  #compare .now span { font-weight: 400; }
+  #compare .note { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 8px;
+                   background: #171717f2; font-size: 14px; }
+  #compare .note:empty { display: none; }
+  #compare :focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  #panel .compare { margin: 0 0 22px; padding: 12px 22px; border: 0; border-radius: 24px; background: #276391; color: #FAF8F6;
+                    font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer; }
+  #panel .compare:hover { background: #282828; }
+  @media (max-width: 760px) {
+    #compare header { padding: 10px 12px; gap: 8px 12px; }
+    #compare h2 { font-size: 20px; }
+    #compare h2 { order: -2; flex: 1 1 calc(100% - 60px); margin: 0; } #compare .close { order: -1; }
+    #compare label span, #compare .now span { display: none; }
+    #compare label { flex: 1 1 0; min-width: 0; } #compare select { width: 100%; max-width: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .marker::after { animation: none; }
     .marker, .marker .name, #panel, #layers input, #layers input::before { transition: none; }
@@ -194,8 +258,18 @@
   <header><h2 id="layersTitle">Map Layers</h2><button type="button" aria-label="Close">&times;</button></header>
 </dialog>
 <aside id="panel" aria-live="polite">
-  <button type="button" aria-label="Close">&times;</button><h2></h2><p class="lead"></p><button type="button" class="follow">Follow this path</button><div class="photo"></div><div class="body"></div><dl></dl><p class="links"></p>
+  <button type="button" aria-label="Close">&times;</button><h2></h2><p class="lead"></p><button type="button" class="follow">Follow this path</button><button type="button" class="compare">Compare then and now</button><div class="photo"></div><div class="body"></div><dl></dl><p class="links"></p>
 </aside>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <header>
+    <h2 id="compareTitle">Then and now</h2>
+    <label><span>Place</span><select aria-label="Place"></select></label>
+    <div class="years" role="group" aria-label="Year of the old map"></div>
+    <button type="button" class="close" aria-label="Close">&times;</button>
+  </header>
+  <div class="stage"><div id="compareMap"></div><p class="side then"></p><p class="side now">Today<span></span></p><p class="note" role="status"></p></div>
+</dialog>
+<div id="gradeKey" role="group" aria-label="Redlining grades"></div>
 
 <script>
 /* ---------- EDIT THIS PART: sample data, replace with your own ---------- */
@@ -220,6 +294,36 @@ const HIDE = /Service|Pedestrian|Trail|4WD|Airport/;   // small lines left off t
 const BUILDINGS_ZOOM = [15.6, 16.3];
 const COLORS = { building: "#171717", selected: "#F9FF35", district: "#39FF14" };
 
+// Live ArcGIS Online layers. Changes to their data show up here by themselves.
+const ARCGIS = "https://services7.arcgis.com/vZ9DNc0ekivgDqhT/arcgis/rest/services/";
+const BOUNDARY = { url: ARCGIS + "Project_Boundary_AHORC/FeatureServer/0", nameField: "name", color: "#FFFFFF", width: 2.5 };
+// The standard HOLC grade colors, the same as in the layer's own "fill" field.
+// "category" is the value in the layer; "opacity" is the see-through fill, 0 to 1.
+const HOLC = { url: ARCGIS + "Omaha_HOLC_full/FeatureServer/0", opacity: 0.5, grades: [
+  { category: "Best", grade: "A", color: "#76A865" },
+  { category: "Still Desirable", grade: "B", color: "#7CB5BD" },
+  { category: "Definitely Declining", grade: "C", color: "#FFFF00" },
+  { category: "Hazardous", grade: "D", color: "#D9838D" },
+  { category: "Business", grade: "", color: "#DADAD6", lines: true } // black on the original map, which would vanish on this dark one
+] };
+
+// "Compare then and now": old maps against today's satellite imagery.
+//   year     the label on the slider             places   the places this map covers. They get the button
+//   detail   use this map's tiles from this zoom level up, also when zoomed further out.
+//            The 1901 map has sheets missing below level 18, among them 24th & Lake.
+const TILES = "https://tiles.arcgis.com/tiles/vZ9DNc0ekivgDqhT/arcgis/rest/services/";
+const OLD_MAPS = [
+  { year: "1890", url: TILES + "NorthOmaha_18901/MapServer",
+    places: ["24th-and-lake", "jewell-building", "union-for-contemporary-art", "omaha-star", "webster-exchange", "zion-baptist",
+             "st-johns-ame", "north-24th-street"] },
+  { year: "1901", url: TILES + "NorthOmaha_1901/MapServer", detail: 18,
+    places: ["24th-and-lake", "highlander", "jewell-building", "union-for-contemporary-art", "omaha-star", "webster-exchange", "zion-baptist",
+             "st-johns-ame", "north-24th-street", "north-omaha-trail"] }
+];
+const COMPARE_TODAY = "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"; // Esri's satellite imagery
+const COMPARE_OUTLINE = "#F0006D"; // today's buildings, drawn over both sides
+const oldMapsOf = place => OLD_MAPS.filter(m => m.places.includes(place?.slug));
+
 // The layer panel is built from this list, in this order.
 // "group" puts a heading above layers that share it. "on: false" starts a layer switched off.
 // "layer" is optional: a function returning any ArcGIS layer to fade with the switch.
@@ -236,6 +340,10 @@ const LAYERS = [
     text: "The Street of Dreams, the main street of Black Omaha." },
   { id: "trail", label: "North Omaha Trail", color: "#F0B632", on: true, group: "Paths",
     text: "A two-mile walking and cycling trail to 24th and Lake." },
+  { id: "boundary", label: "Project Boundary", color: "#FFFFFF", on: true, group: "Areas",
+    text: "North Omaha, South Omaha and Council Bluffs." },
+  { id: "holc", label: "Redlining Map", color: "#D9838D", on: true, group: "Areas",
+    text: "How the Home Owners' Loan Corporation (HOLC) graded neighborhoods in the 1930s, from A, best, to D, hazardous." },
   { id: "photo", label: "Photorealistic 3D", color: "#00E887", on: false, group: "View",
     text: "The highlighted buildings in real 3D, from Google." }
 ].filter(item => item.id !== "photo" || GOOGLE_KEY);
@@ -460,6 +568,8 @@ const NEARBY_ZOOM = 15.2; // places marked "nearby" appear from this zoom level
 const STORY = {
   title: "North Omaha: Black History Map",
   intro: "Scroll down to travel through North Omaha, up the street Black Omahans called the Street of Dreams and out to the places around it.",
+  // Where the story opens: far enough out to see all three project areas. Remove this line to open on HOME.
+  start: { center: [-95.923, 41.262], zoom: 11.9, tilt: 0, heading: 0 },
   stops: [
     { place: "north-24th-street", ride: true, until: "24th-and-lake" },
     { place: "24th-and-lake" },
@@ -505,6 +615,7 @@ const storySteps = (() => {
     }
     for (const text of p.body) add(el, "p", text);
     openMap(el, "Open on the full map", p.slug);
+    if (oldMapsOf(p).length) add(el, "button", "Then and now").onclick = () => dispatchEvent(new CustomEvent("compare", { detail: p }));
     return step;
   });
   const end = card();
@@ -520,12 +631,14 @@ const storySteps = (() => {
 
 require([
   "esri/Map", "esri/views/SceneView", "esri/layers/SceneLayer",
-  "esri/request", "esri/Basemap", "esri/layers/VectorTileLayer",
+  "esri/request", "esri/Basemap", "esri/layers/VectorTileLayer", "esri/layers/FeatureLayer",
+  "esri/views/MapView", "esri/widgets/Swipe", "esri/layers/BaseTileLayer", "esri/layers/TileLayer",
   "esri/layers/IntegratedMesh3DTilesLayer", "esri/layers/GraphicsLayer", "esri/Graphic", "esri/layers/support/SceneFilter",
   "esri/Camera", "esri/views/3d/webgl", "esri/views/3d/webgl/RenderNode",
   "esri/geometry/Point", "esri/geometry/Polyline", "esri/geometry/Polygon",
   "esri/geometry/support/webMercatorUtils", "esri/geometry/geometryEngine", "esri/core/reactiveUtils"
-], async (Map, SceneView, SceneLayer, esriRequest, Basemap, VectorTileLayer,
+], async (Map, SceneView, SceneLayer, esriRequest, Basemap, VectorTileLayer, FeatureLayer,
+          MapView, Swipe, BaseTileLayer, TileLayer,
           IntegratedMesh3DTilesLayer, GraphicsLayer, Graphic, SceneFilter, Camera, webgl, RenderNode, Point, Polyline, Polygon, webMercatorUtils, geometryEngine, reactiveUtils) => {
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -636,6 +749,36 @@ require([
     }
   });
   view.ui.move(["zoom", "navigation-toggle", "compass"], "bottom-left");
+
+  /* 11. The project boundary and the redlining map, painted on the ground */
+  const seeThrough = (hex, alpha) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).concat(alpha);
+  const words = (expression, color, size, more = {}) => ({
+    labelExpressionInfo: { expression }, ...more,
+    symbol: { type: "label-3d", symbolLayers: [{ type: "text", size, material: { color },
+      halo: { color: "#171717", size: 1.5 }, font: { family: "Noto Sans", weight: "bold" } }] }
+  });
+  const areaLayers = {
+    boundary: () => new FeatureLayer({
+      url: BOUNDARY.url, outFields: [BOUNDARY.nameField], popupEnabled: false, elevationInfo: { mode: "on-the-ground" },
+      renderer: { type: "simple", symbol: { type: "polygon-3d", symbolLayers: [{
+        type: "fill", material: { color: [0, 0, 0, 0] },
+        outline: { color: BOUNDARY.color, size: BOUNDARY.width, pattern: { type: "style", style: "dash" } }
+      }] } },
+      labelingInfo: [words(`$feature["${BOUNDARY.nameField}"]`, BOUNDARY.color, 17, { maxScale: scaleAt(14) })]
+    }),
+    holc: () => new FeatureLayer({
+      url: HOLC.url, outFields: ["category", "grade"], popupEnabled: false, elevationInfo: { mode: "on-the-ground" },
+      renderer: { type: "unique-value", field: "category", uniqueValueInfos: HOLC.grades.map(g => ({
+        value: g.category, symbol: { type: "polygon-3d", symbolLayers: [{
+          type: "fill", material: { color: seeThrough(g.color, HOLC.opacity) },
+          ...(g.lines && { pattern: { type: "style", style: "backward-diagonal" } }),
+          outline: { color: seeThrough(g.color, 0.9), size: 1 }
+        }] }
+      })) },
+      labelingInfo: [words("$feature.grade", "#FAF8F6", 12, { minScale: scaleAt(12.6) })]
+    })
+  };
+  for (const item of LAYERS) item.layer ||= areaLayers[item.id];
 
   /* 1. Camera flight */
   function fly({ zoom, ...target }, duration) {
@@ -890,6 +1033,7 @@ require([
     document.getElementById("markers").append(p.el);
   }
   function placeMarkers() {
+    document.getElementById("markers").classList.toggle("far", zoomNow() < 13); // too crowded for the district names
     for (const p of PLACES) {
       const s = view.toScreen(p.point);
       const tooEarly = p.nearby && zoomNow() < NEARBY_ZOOM && p !== current;
@@ -927,6 +1071,7 @@ require([
     $(".links").replaceChildren(...(p.links || []).flatMap(([name, href], i) => [i ? " · " : "Learn more: ",
       Object.assign(make("a", name), { href, target: "_blank", rel: "noopener" })]));
     followButton.hidden = !p.tour || !!tour;
+    $(".compare").hidden = !oldMapsOf(p).length;
     panel.scrollTop = 0;
     panel.classList.add("open");
   }
@@ -984,7 +1129,7 @@ require([
     p ? openPlace(p) : closePlace();
   });
   panel.querySelector("button").onclick = () => { location.hash = "explore"; };
-  addEventListener("keydown", e => { if (e.key === "Escape" && !story.on && (current || tour) && !dialog.open) location.hash = "explore"; });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !story.on && (current || tour) && !dialog.open && !compare.open) location.hash = "explore"; });
 
   /* 6. Layer panel */
   const dialog = document.getElementById("layers");
@@ -998,7 +1143,37 @@ require([
       if (p.area) fade(p.area, on);
       if (!on && p === current) location.hash = "explore"; // close a place whose layer is hidden
     }
-    if (item.arcgisLayer) fade(item.arcgisLayer, on);
+    if (item.id === "holc") showGrades();
+    else if (item.arcgisLayer) fade(item.arcgisLayer, on);
+  }
+  // The grades would also be painted over Google's imagery, so they step aside while it shows
+  function showGrades() {
+    const layer = LAYERS.find(l => l.id === "holc")?.arcgisLayer, on = !!shown.holc && !photoOn;
+    if (layer && layer.wanted !== on) fade(layer, layer.wanted = on);
+    gradeKey.classList.toggle("off", !on);
+    for (const p of PLACES) if (p.area) { // no green fill over the grades: it would read as grade A
+      const color = LAYERS.find(l => l.id === p.category).color;
+      p.area.graphics.getItemAt(0).symbol = { type: "simple-fill", color: color + (on ? "00" : "3d"),
+        outline: { color: color + (on ? "ff" : "80"), width: on ? 2 : 1 } };
+    }
+    for (const box of document.querySelectorAll("#layer-holc, #gradeKey input")) box.checked = !!shown.holc;
+  }
+  const gradeKey = document.getElementById("gradeKey");
+  {
+    const label = document.createElement("label"), list = document.createElement("ul");
+    const box = Object.assign(document.createElement("input"), { type: "checkbox" });
+    box.onchange = () => setLayer(LAYERS.find(l => l.id === "holc"), box.checked);
+    label.append("Redlining grades", box);
+    for (const g of HOLC.grades) {
+      const row = document.createElement("li"), swatch = document.createElement("i");
+      swatch.style.setProperty("--c", g.color);
+      swatch.classList.toggle("lines", !!g.lines);
+      row.title = g.category;
+      row.append(swatch, g.grade, Object.assign(document.createElement("span"), { textContent: g.category }));
+      list.append(row);
+    }
+    gradeKey.append(label, list);
+    gradeKey.hidden = !LAYERS.some(l => l.id === "holc");
   }
 
   let section, lastGroup;
@@ -1012,7 +1187,7 @@ require([
     if (item.layer) {
       item.arcgisLayer = item.layer();
       item.arcgisLayer.visible = item.on;
-      map.add(item.arcgisLayer);
+      map.add(item.arcgisLayer, 0); // under the districts; the last one in the list lies lowest
     }
     const id = "layer-" + item.id;
     const row = Object.assign(document.createElement("div"), { className: "row" });
@@ -1033,6 +1208,84 @@ require([
     const b = dialog.getBoundingClientRect();
     if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) dialog.close();
   };
+
+  /* 12. Then and now. A flat map of its own, made when it opens and removed when it closes */
+  const compare = document.getElementById("compare"), $c = q => compare.querySelector(q);
+  const OldMap = BaseTileLayer.createSubclass({
+    properties: { source: null, detail: null },
+    getTileUrl(level, row, col) { return `${this.source}/tile/${level}/${row}/${col}`; },
+    async fetchTile(level, row, col, options) {
+      const size = this.tileInfo.size[0], canvas = Object.assign(document.createElement("canvas"), { width: size, height: size });
+      const n = 2 ** Math.max((this.detail || 0) - level, 0), from = level + Math.log2(n), part = size / n; // n x n finer tiles fill this one
+      const context = canvas.getContext("2d"), jobs = [];
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+        jobs.push(esriRequest(this.getTileUrl(from, row * n + y, col * n + x), { responseType: "image", signal: options?.signal })
+          .then(({ data }) => context.drawImage(data, x * part, y * part, part, part), () => {})); // outside the old map: leave it empty
+      await Promise.all(jobs);
+      return canvas;
+    }
+  });
+  let duel = null; // { view, swipe, place, map }
+  function closeCompare() {
+    if (!duel) return;
+    const { view: flat } = duel;
+    duel = null;
+    flat.destroy();
+    document.getElementById("compareMap").replaceChildren();
+    if (compare.open) compare.close();
+  }
+  function showOldMap(old) {
+    const layer = new OldMap({ source: old.url, detail: old.detail, title: old.year });
+    if (duel.layer) duel.view.map.remove(duel.layer);
+    duel.swipe.leadingLayers.removeAll();
+    duel.view.map.add(layer, 0);
+    duel.swipe.leadingLayers.add(layer);
+    Object.assign(duel, { layer, old });
+    $c(".then").textContent = old.year;
+    for (const b of compare.querySelectorAll(".years button")) b.setAttribute("aria-pressed", b.textContent === old.year);
+  }
+  function showComparePlace(place, move) {
+    const choices = oldMapsOf(place), { view: flat, outlines } = duel;
+    $c("select").value = place.slug;
+    $c(".years").replaceChildren(...OLD_MAPS.map(m => {
+      const b = Object.assign(document.createElement("button"), { type: "button", textContent: m.year, disabled: !choices.includes(m) });
+      if (b.disabled) b.title = "This map does not cover the place";
+      b.onclick = () => showOldMap(m);
+      return b;
+    }));
+    showOldMap(choices.includes(duel.old) ? duel.old : choices[0]);
+    $c(".now span").textContent = place.buildings ? " · pink outlines: buildings highlighted on the map" : "";
+    outlines.removeAll();
+    outlines.addMany((place.buildings || []).map(b => new Graphic({ geometry: polygon(b.outline),
+      symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: COMPARE_OUTLINE, width: 2 } } })));
+    if (move) flat.goTo({ center: place.center, zoom: compareZoom(place) }, { animate: !calm }).catch(() => {});
+  }
+  const compareZoom = place => place.radius || !place.buildings ? 17 : 19;
+  function openCompare(place) {
+    if (duel || !oldMapsOf(place).length) return;
+    pauseTour();
+    compare.showModal();
+    const outlines = new GraphicsLayer({ title: "Buildings today" });
+    const flat = new MapView({
+      container: "compareMap", map: new Map({ basemap: new Basemap({ baseLayers: [new TileLayer({ url: COMPARE_TODAY })] }), layers: [outlines] }), center: place.center, zoom: compareZoom(place),
+      constraints: { minZoom: 16, maxZoom: 21, rotationEnabled: false }, popupEnabled: false
+    });
+    const swipe = new Swipe({ view: flat, position: 50 });
+    flat.ui.add(swipe);
+    duel = { view: flat, swipe, outlines };
+    showComparePlace(place, false);
+    const mine = duel;
+    $c(".note").textContent = "Loading the maps…";
+    flat.when(() => reactiveUtils.whenOnce(() => !flat.updating)).then(() => { if (duel === mine) $c(".note").textContent = ""; },
+      () => { if (duel === mine) $c(".note").textContent = "The maps could not load."; });
+  }
+  $c("select").append(...PLACES.filter(p => oldMapsOf(p).length).map(p => new Option(p.name, p.slug)));
+  $c("select").onchange = e => showComparePlace(PLACES.find(p => p.slug === e.target.value), true);
+  $c(".close").onclick = closeCompare;
+  compare.addEventListener("close", closeCompare); // also the Escape key
+  panel.querySelector(".compare").onclick = () => openCompare(current);
+  addEventListener("compare", e => openCompare(e.detail));
+  addEventListener("hashchange", closeCompare); // the Back button
 
   /* 7. The zoom level alone decides whether the 3D buildings show,
         whether you scroll in yourself or a click flies you there */
@@ -1118,6 +1371,7 @@ require([
     if (photo) photo.visible = false;
     if (photoOn) { // back to the colored shapes
       photoOn = false;
+      showGrades();
       lightUp(current || lit);
       openCircles(null);
     }
@@ -1137,6 +1391,7 @@ require([
       await settled(tiles, stale);
       if (stale()) return;
       photoOn = true;
+      showGrades();
       lightUp(want);
       openCircles(mask);
     } catch (e) {
@@ -1287,7 +1542,7 @@ require([
   // The camera's pose for a step; "part" is how much of a ride is done, 0 to 1
   function poseFor(step, part) {
     if (step.route && !calm) return poseOn(step.route, step.length * part);
-    const place = step.place || HOME, zoom = place.zoom - (phone() && !step.place ? 0.8 : 0);
+    const place = step.place || (step === storySteps[0] && STORY.start) || HOME, zoom = place.zoom - (phone() && !step.place ? (place === STORY.start ? 1.4 : 0.8) : 0);
     const diagonal = Math.hypot(view.width, view.height);
     return { lon: place.center[0], lat: place.center[1], z: place.point?.z || ground, tilt: place.tilt ?? 60, heading: place.heading,
              distance: scaleAt(zoom) * 0.0002646 * diagonal / (2 * Math.tan(view.camera.fov * Math.PI / 360)) };
