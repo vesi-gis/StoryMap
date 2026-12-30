@@ -232,79 +232,79 @@
   }
 
   /* 13. People over time: census areas on a flat map, with charts beside it */
-  #people { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; margin: 0; padding: 0;
+  :is(#people, #shapes) { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; margin: 0; padding: 0;
             border: 0; overflow: hidden; background: #171717; color: #FAF8F6; }
-  #people[open] { display: grid; grid-template: auto 1fr / 1fr min(480px, 44vw); }
-  #people header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px; }
-  #people h2 { margin: 0 auto 0 0; font: 400 26px/1.2 Georgia, "Times New Roman", serif; }
-  #people header label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-  #people select { max-width: 260px; height: 40px; padding: 0 10px; border: 1px solid #666666; border-radius: 8px; background: #282828;
+  :is(#people, #shapes)[open] { display: grid; grid-template: auto 1fr / 1fr min(480px, 44vw); }
+  :is(#people, #shapes) header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px; }
+  :is(#people, #shapes) h2 { margin: 0 auto 0 0; font: 400 26px/1.2 Georgia, "Times New Roman", serif; }
+  :is(#people, #shapes) header label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  :is(#people, #shapes) select { max-width: 260px; height: 40px; padding: 0 10px; border: 1px solid #666666; border-radius: 8px; background: #282828;
                    color: inherit; font: 15px system-ui, sans-serif; }
-  #people .close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #282828; color: inherit; font-size: 26px;
+  :is(#people, #shapes) .close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #282828; color: inherit; font-size: 26px;
                    line-height: 1; cursor: pointer; }
-  #people .close:hover { background: #666666; }
-  #people .stage { position: relative; min-height: 0; }
-  #peopleMap { position: absolute; inset: 0; }
-  #people .years { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; padding: 3px; border-radius: 22px; background: #171717f2; }
-  #people .years button { height: 36px; padding: 0 11px; border: 0; border-radius: 18px; background: none; color: inherit;
+  :is(#people, #shapes) .close:hover { background: #666666; }
+  :is(#people, #shapes) .stage { position: relative; min-height: 0; }
+  #peopleMap, #shapesMap { position: absolute; inset: 0; }
+  :is(#people, #shapes) .years { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; padding: 3px; border-radius: 22px; background: #171717f2; }
+  :is(#people, #shapes) .years button { height: 36px; padding: 0 11px; border: 0; border-radius: 18px; background: none; color: inherit;
                           font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
-  #people .years button:hover { background: #666666; }
-  #people .years button[aria-pressed="true"] { background: #00E887; color: #171717; }
-  #people .mapKey { position: absolute; right: 16px; top: 16px; margin: 0; padding: 12px 14px; border-radius: 12px; background: #171717f2; font-size: 13px; }
-  #people .mapKey div { display: flex; margin-top: 8px; }
-  #people .mapKey span { width: 44px; text-align: center; white-space: nowrap; font-size: 12px; color: #DADAD6; }
-  #people .mapKey span::before { content: ""; display: block; height: 10px; margin: 0 1px 4px; background: var(--c); }
-  #people .side { overflow-y: auto; padding: 8px 28px 32px; scrollbar-color: #666666 transparent; }
-  #people h3 { margin: 0; font: 400 24px/1.2 Georgia, "Times New Roman", serif; }
-  #people h4 { margin: 30px 0 4px; font-size: 15px; font-weight: 600; }
-  #people .sub, #people .notes { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #DADAD6; }
-  #people .now { margin: 18px 0 0; font-size: 17px; line-height: 1.4; }
-  #people .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 4px; font-size: 13px; }
-  #people .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--c); }
-  #people svg { display: block; width: 100%; height: auto; overflow: visible; }
-  #people svg text { fill: #DADAD6; font: 12px system-ui, sans-serif; }
-  #people svg .strong { fill: #FAF8F6; font-weight: 600; }
-  #people svg .band { fill: transparent; }
-  #people svg [data-year] { cursor: pointer; outline-offset: -2px; }
-  #people svg [data-year]:hover .band, #people svg [data-year]:focus-visible .band { fill: #FAF8F614; }
-  #people .tip { position: fixed; z-index: 1; max-width: 240px; padding: 10px 12px; border-radius: 8px; background: #FAF8F6; color: #171717;
+  :is(#people, #shapes) .years button:hover { background: #666666; }
+  :is(#people, #shapes) .years button[aria-pressed="true"] { background: #00E887; color: #171717; }
+  :is(#people, #shapes) .mapKey { position: absolute; right: 16px; top: 16px; margin: 0; padding: 12px 14px; border-radius: 12px; background: #171717f2; font-size: 13px; }
+  :is(#people, #shapes) .mapKey div { display: flex; margin-top: 8px; }
+  :is(#people, #shapes) .mapKey span { width: 44px; text-align: center; white-space: nowrap; font-size: 12px; color: #DADAD6; }
+  :is(#people, #shapes) .mapKey span::before { content: ""; display: block; height: 10px; margin: 0 1px 4px; background: var(--c); }
+  :is(#people, #shapes) .side { overflow-y: auto; padding: 8px 28px 32px; scrollbar-color: #666666 transparent; }
+  :is(#people, #shapes) h3 { margin: 0; font: 400 24px/1.2 Georgia, "Times New Roman", serif; }
+  :is(#people, #shapes) h4 { margin: 30px 0 4px; font-size: 15px; font-weight: 600; }
+  :is(#people, #shapes) .sub, :is(#people, #shapes) .notes { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #DADAD6; }
+  :is(#people, #shapes) .now { margin: 18px 0 0; font-size: 17px; line-height: 1.4; }
+  :is(#people, #shapes) .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 4px; font-size: 13px; }
+  :is(#people, #shapes) .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--c); }
+  :is(#people, #shapes) svg { display: block; width: 100%; height: auto; overflow: visible; }
+  :is(#people, #shapes) svg text { fill: #DADAD6; font: 12px system-ui, sans-serif; }
+  :is(#people, #shapes) svg .strong { fill: #FAF8F6; font-weight: 600; }
+  :is(#people, #shapes) svg .band { fill: transparent; }
+  :is(#people, #shapes) svg [data-year] { cursor: pointer; outline-offset: -2px; }
+  :is(#people, #shapes) svg [data-year]:hover .band, :is(#people, #shapes) svg [data-year]:focus-visible .band { fill: #FAF8F614; }
+  :is(#people, #shapes) .tip { position: fixed; z-index: 1; max-width: 240px; padding: 10px 12px; border-radius: 8px; background: #FAF8F6; color: #171717;
                  font-size: 13px; line-height: 1.45; pointer-events: none; }
-  #people .tip[hidden] { display: none; }
-  #people .tip b { display: block; } #people .tip i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--c); }
-  #people details { margin-top: 22px; font-size: 13px; }
-  #people summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-  #people table { width: 100%; margin: 8px 0 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  #people th, #people td { padding: 4px 6px; border-bottom: 1px solid #666666; text-align: right; font-weight: 400; }
-  #people th:first-child { text-align: left; }
-  #people a { color: #78EFFF; }
-  #people :focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-  #panel .people { margin: 0 0 22px; padding: 12px 22px; border: 0; border-radius: 24px; background: #276391; color: #FAF8F6;
+  :is(#people, #shapes) .tip[hidden] { display: none; }
+  :is(#people, #shapes) .tip b { display: block; } :is(#people, #shapes) .tip i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--c); }
+  :is(#people, #shapes) details { margin-top: 22px; font-size: 13px; }
+  :is(#people, #shapes) summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  :is(#people, #shapes) table { width: 100%; margin: 8px 0 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  :is(#people, #shapes) th, :is(#people, #shapes) td { padding: 4px 6px; border-bottom: 1px solid #666666; text-align: right; font-weight: 400; }
+  :is(#people, #shapes) th:first-child { text-align: left; }
+  :is(#people, #shapes) a { color: #78EFFF; }
+  :is(#people, #shapes) :focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  #panel .people, #panel .shapes { margin: 0 0 22px; padding: 12px 22px; border: 0; border-radius: 24px; background: #276391; color: #FAF8F6;
                    font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer; }
-  #panel .people:hover { background: #282828; }
-  #panel .compare { margin-right: 8px; }
-  #panel .compare, #panel .people { margin-bottom: 10px; padding: 12px 18px; } #panel .photo { margin-top: 12px; }
+  #panel .people:hover, #panel .shapes:hover { background: #282828; }
+  #panel .compare, #panel .people { margin-right: 8px; }
+  #panel .compare, #panel .people, #panel .shapes { margin-bottom: 10px; padding: 12px 18px; } #panel .photo { margin-top: 12px; }
   #story button { margin-right: 8px; } #story button + button { margin-left: 0; }
   @media (max-width: 760px) {
-    #people[open] { grid-template: auto 46% 1fr / 1fr; }
-    #people header { padding: 10px 12px; gap: 8px 12px; }
-    #people h2 { font-size: 20px; flex: 1 1 calc(100% - 60px); margin: 0; order: -2; } #people .close { order: -1; }
-    #people header label { flex: 1; min-width: 0; } #people header label span { display: none; } #people select { width: 100%; max-width: none; }
-    #people .years { bottom: 26px; } #people .years button { padding: 0 6px; font-size: 13px; }
-    #people .mapKey { right: 8px; top: 8px; padding: 8px 10px; } #people .mapKey span { width: 36px; font-size: 11px; }
-    #people .side { padding: 16px 16px 32px; }
+    :is(#people, #shapes)[open] { grid-template: auto 46% 1fr / 1fr; }
+    :is(#people, #shapes) header { padding: 10px 12px; gap: 8px 12px; }
+    :is(#people, #shapes) h2 { font-size: 20px; flex: 1 1 calc(100% - 60px); margin: 0; order: -2; } :is(#people, #shapes) .close { order: -1; }
+    :is(#people, #shapes) header label { flex: 1; min-width: 0; } :is(#people, #shapes) header label span { display: none; } :is(#people, #shapes) select { width: 100%; max-width: none; }
+    :is(#people, #shapes) .years { bottom: 26px; } :is(#people, #shapes) .years button { padding: 0 6px; font-size: 13px; }
+    :is(#people, #shapes) .mapKey { right: 8px; top: 8px; padding: 8px 10px; } :is(#people, #shapes) .mapKey span { width: 36px; font-size: 11px; }
+    :is(#people, #shapes) .side { padding: 16px 16px 32px; }
   }
 
   /* 14. Little figures, play button, and the switch between the two history views */
-  #people .crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px 3px; margin: 10px 0 6px; }
-  #people .crowd svg { height: auto; color: #282828; fill: currentColor; }
-  #people .years .play { width: 36px; padding: 0; background: #F0B632; color: #171717; }
-  #people .years .play:hover { background: #F9FF35; }
-  #people svg.grow path { transform-origin: 0 180px; animation: grow .7s cubic-bezier(.2, .8, .3, 1.1) both; }
-  #people svg.grow g:nth-of-type(even) path { animation-delay: .08s; }
+  :is(#people, #shapes) .crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px 3px; margin: 10px 0 6px; }
+  :is(#people, #shapes) .crowd svg { height: auto; color: #282828; fill: currentColor; }
+  :is(#people, #shapes) .years .play { width: 36px; padding: 0; background: #F0B632; color: #171717; }
+  :is(#people, #shapes) .years .play:hover { background: #F9FF35; }
+  :is(#people, #shapes) svg.grow path { transform-origin: 0 180px; animation: grow .7s cubic-bezier(.2, .8, .3, 1.1) both; }
+  :is(#people, #shapes) svg.grow g:nth-of-type(even) path { animation-delay: .08s; }
   @keyframes grow { from { transform: scaleY(0); } }
-  #compare .swap, #people .swap { height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: #276391; color: #FAF8F6;
+  #compare .swap, :is(#people, #shapes) .swap { height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: #276391; color: #FAF8F6;
                                   font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
-  #compare .swap:hover, #people .swap:hover { background: #666666; }
+  #compare .swap:hover, :is(#people, #shapes) .swap:hover { background: #666666; }
 
   /* 15. Full map: go to a place, surprise me, places visited */
   #finder { position: fixed; left: 270px; top: 24px; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; width: 370px; box-sizing: border-box;
@@ -344,8 +344,44 @@
     #people .swap { padding: 0 12px; }
   }
 
+  /* 17. What shapes health: guess first, then the map lights up */
+  #shapes .topics { position: absolute; left: 12px; right: 12px; bottom: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; pointer-events: none; }
+  #shapes .topics button { height: 38px; padding: 0 14px; border: 2px solid var(--c); border-radius: 19px; background: #171717; color: #FAF8F6;
+                           font: 600 14px/1 system-ui, sans-serif; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+  #shapes .topics button:hover { background: #282828; }
+  #shapes .topics button.done::after { content: " \2713"; }
+  #shapes .topics button[aria-pressed="true"] { background: var(--c); color: #171717; }
+  #shapes .cover { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 8px; background: #171717f2;
+                   font-size: 14px; white-space: nowrap; pointer-events: none; }
+  #shapes .cover[hidden], #shapes .mapKey[hidden] { display: none; }
+  #shapes .mapKey { max-width: 236px; } #shapes .mapKey .name { display: block; width: auto; text-align: left; white-space: normal; font-size: 13px; color: inherit; } #shapes .mapKey .name::before { content: none; }
+  #shapes .ask { margin: 16px 0 4px; font-size: 19px; line-height: 1.35; }
+  #shapes .hundred { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px 4px; margin: 14px 0 10px; }
+  #shapes .hundred svg { width: 100%; height: auto; color: #282828; fill: currentColor; }
+  #shapes .guess { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+  #shapes .guess input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--c); cursor: pointer; }
+  #shapes .guess output { min-width: 52px; text-align: right; font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #shapes .do { height: 44px; margin: 0 8px 8px 0; padding: 0 20px; border: 0; border-radius: 22px; background: #F9FF35; color: #171717; font: 600 15px/1 system-ui, sans-serif; cursor: pointer; }
+  #shapes .do:hover { background: #39FF14; }
+  #shapes .do.quiet { background: #282828; color: #FAF8F6; } #shapes .do.quiet:hover { background: #666666; }
+  #shapes .result { margin: 12px 0 0; font-size: 17px; line-height: 1.45; } #shapes .result b { color: var(--c); font-size: 22px; }
+  #shapes .bar { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
+  #shapes .bar i { display: block; height: 18px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--c); transform-origin: 0 50%; animation: stretch .7s cubic-bezier(.2, .8, .3, 1.1) both; }
+  #shapes .bar span:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @keyframes stretch { from { transform: scaleX(0); } }
+  #layers .open-shapes, #finder .open-shapes { width: 100%; height: 40px; border: 0; border-radius: 20px; background: #276391; color: #FAF8F6; font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
+  #layers .open-shapes { margin: 0 0 14px; }
+  #layers .open-shapes:hover, #finder .open-shapes:hover { background: #666666; }
+  @media (max-width: 760px) {
+    #finder .open-shapes { display: none; }
+    #shapes .topics { flex-wrap: nowrap; justify-content: flex-start; left: 0; right: 0; bottom: 26px; padding: 2px 8px; overflow-x: auto; pointer-events: auto; scrollbar-width: none; }
+    #shapes .topics button { flex: none; height: 36px; padding: 0 12px; }
+    #shapes .swap { padding: 0 12px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    #people svg.grow path { animation: none; }
+    #shapes .bar i { animation: none; }
+    :is(#people, #shapes) svg.grow path { animation: none; }
     .marker::after { animation: none; }
     .marker, .marker .name, #panel, #layers input, #layers input::before { transition: none; }
     #layers[open], #layers::backdrop { animation: none; }
@@ -373,7 +409,7 @@
   <header><h2 id="layersTitle">Map Layers</h2><button type="button" aria-label="Close">&times;</button></header>
 </dialog>
 <aside id="panel" aria-live="polite">
-  <button type="button" aria-label="Close">&times;</button><h2></h2><p class="lead"></p><button type="button" class="follow">Follow this path</button><button type="button" class="compare">Then and now</button><button type="button" class="people">People over time</button><div class="photo"></div><div class="body"></div><dl></dl><p class="links"></p>
+  <button type="button" aria-label="Close">&times;</button><h2></h2><p class="lead"></p><button type="button" class="follow">Follow this path</button><button type="button" class="compare">Then and now</button><button type="button" class="people">People over time</button><button type="button" class="shapes">What shapes health</button><div class="photo"></div><div class="body"></div><dl></dl><p class="links"></p>
 </aside>
 <dialog id="compare" aria-labelledby="compareTitle">
   <header>
@@ -398,10 +434,25 @@
   <div class="side"></div>
   <div class="tip" hidden></div>
 </dialog>
+<dialog id="shapes" aria-labelledby="shapesTitle">
+  <header>
+    <h2 id="shapesTitle">What shapes health</h2>
+    <label><span>Place</span><select aria-label="Place"></select></label>
+    <button type="button" class="swap">People over time</button>
+    <button type="button" class="close" aria-label="Close">&times;</button>
+  </header>
+  <div class="stage"><div id="shapesMap"></div>
+    <div class="mapKey" hidden><span class="name"></span><div></div></div>
+    <p class="cover">Guess first to light up the map</p>
+    <div class="topics" role="group" aria-label="Topic"></div></div>
+  <div class="side"></div>
+  <div class="tip" hidden></div>
+</dialog>
 <nav id="rail" aria-label="Stops of the story"></nav>
 <div id="finder" role="group" aria-label="Find a place">
   <select aria-label="Go to a place"><option value="">Go to a place…</option></select><button type="button" class="surprise">Surprise me</button>
   <div class="seen"></div><p aria-live="polite"></p>
+  <button type="button" class="open-shapes">What shapes health here?</button>
 </div>
 <div id="gradeKey" role="group" aria-label="Redlining grades"></div>
 
@@ -471,6 +522,47 @@ const PLACE_TRACTS = {
   "webster-exchange": [12], "zion-baptist": [12], "st-johns-ame": [12], "highlander": [11, 52], "malcolm-x": [59], "hope-lutheran": [53],
   "north-24th-street": [7, 8, 10, 11, 12, 15], "north-omaha-trail": [7, 10]
 };
+// "What shapes health": social determinants of health today. U.S. Census Bureau, American Community Survey, 2020-2024.
+// Each topic: ask = the question, steps = where the map changes shade (in percent), why and link = the health note.
+const HP = "https://odphp.health.gov/healthypeople/priority-areas/social-determinants-health/literature-summaries/";
+const CDC = "https://www.cdc.gov/places/measure-definitions/";
+const TOPICS = [
+  { id: "money", label: "Money", color: "#F5FF91", unit: "people", ask: "live below the poverty line", steps: [5, 10, 20, 30],
+    why: "Living in poverty raises the risk of chronic illness, mental illness and earlier death.", link: HP + "poverty" },
+  { id: "work", label: "Work", color: "#FFAE70", unit: "people in the workforce", ask: "are out of work", steps: [2, 4, 7, 10],
+    why: "Being out of work is linked to depression, anxiety and physical pain.", link: HP + "employment" },
+  { id: "home", label: "Home costs", color: "#FF79B8", unit: "households", house: true, ask: "spend 30% or more of their income on housing", steps: [20, 30, 40, 50],
+    why: "When housing takes this much, little is left for food, medicine and doctor visits.", link: HP + "housing-instability" },
+  { id: "car", label: "Getting around", color: "#78EFFF", unit: "households", house: true, ask: "have no car", steps: [5, 10, 15, 25],
+    why: "Without reliable transportation, it is harder to get to the doctor regularly.", link: HP + "access-health-services" },
+  { id: "internet", label: "Internet", color: "#91A8FF", unit: "households", house: true, ask: "have no internet at home", steps: [3, 6, 10, 15],
+    why: "Online doctor visits, jobs and schoolwork all need a connection.", link: "https://www.cdc.gov/places/measure-definitions/non-medical-factors.html" },
+  { id: "school", label: "School", color: "#A6F96D", unit: "adults 25 and older", ask: "did not finish high school", steps: [5, 10, 20, 30],
+    why: "Adults who did not finish high school are more likely to report poor health.", link: HP + "high-school-graduation" },
+  { id: "insurance", label: "Insurance", color: "#76F9BA", unit: "people", ask: "have no health insurance", steps: [4, 8, 14, 22],
+    why: "Adults without insurance are less likely to get preventive care.", link: HP + "access-health-services" },
+  { id: "food", label: "Food", color: "#F0B632", unit: "adults", model: true, ask: "ran out of food and could not afford more", steps: [7, 12, 20, 30],
+    why: "Adults who cannot count on having enough food are at higher risk of chronic illness.", link: CDC + "health-related-social-needs.html" },
+  { id: "lonely", label: "Loneliness", color: "#FF748B", unit: "adults", model: true, ask: "feel lonely at least sometimes", steps: [28, 31, 34, 37],
+    why: "Loneliness is a common source of long-lasting stress.", link: CDC + "health-related-social-needs.html" },
+  { id: "mind", label: "Mental health", color: "#00E887", unit: "adults", model: true, ask: "had poor mental health on 14 or more of the last 30 days", steps: [12, 14, 16, 18],
+    why: "This many hard days can be a sign of lasting stress, depression or other emotional problems.", link: CDC + "health-status.html" },
+  { id: "asthma", label: "Asthma", color: "#00D8FF", unit: "adults", model: true, ask: "have asthma", steps: [9, 10, 11, 12],
+    why: "Asthma has no cure, so it needs steady medical care.", link: CDC + "health-outcomes.html" },
+  { id: "diabetes", label: "Diabetes", color: "#FF681C", unit: "adults", model: true, ask: "have been told they have diabetes", steps: [8, 10, 13, 16],
+    why: "Healthy food, exercise and regular care help prevent serious complications.", link: CDC + "health-outcomes.html" }
+];
+// Today's census tracts shown for each place: the ones it touches
+const PLACE_TODAY = {
+  "24th-and-lake": ["11", "12"], "jewell-building": ["11", "12"], "union-for-contemporary-art": ["11", "12"], "omaha-star": ["11", "12"],
+  "webster-exchange": ["12"], "zion-baptist": ["12"], "st-johns-ame": ["12"], "highlander": ["11", "52"], "malcolm-x": ["59.02"], "hope-lutheran": ["11", "53"],
+  "north-24th-street": ["7", "8", "11", "12"], "north-omaha-trail": ["7", "11"]
+};
+// For each topic, in the order above: [how many, out of how many, and the survey's margin of error for both].
+// Topics with "model" come from CDC PLACES. Their last two numbers are the lowest and highest likely percent
+const OMAHA_TODAY = [[64645,478709,3285,364],[11150,264681,839,2177],[64648,201698,2105,990],[15137,201698,943,990],[11761,201698,820,990],[30626,321617,1628,848],[44699,483227,2019,294],[55745,366742,13.6,17.0],[121392,366742,29.9,36.4],[53544,366742,13.2,16.0],[35207,366742,8.6,10.7],[37408,366742,9.2,11.3]];
+// Percent today in the areas the HOLC graded in the 1930s, Omaha only. Tract figures shared out by where residents live (2020 census blocks)
+const GRADES_TODAY = {"A": [13.4, 3.5, 30.6, 7.9, 6.2, 5.8, 7.0, 11.4, 32.7, 14.2, 9.4, 8.3], "B": [21.4, 6.1, 37.2, 10.3, 8.2, 16.5, 14.6, 22.6, 35.4, 16.7, 10.3, 12.3], "C": [20.9, 7.6, 32.2, 9.7, 8.0, 23.5, 18.2, 25.5, 36.8, 17.2, 10.1, 12.5], "D": [42.2, 8.4, 42.7, 18.2, 13.3, 33.7, 21.3, 39.6, 39.3, 19.9, 11.4, 16.4]};
 // The whole city: year, everyone, Black residents. 1860-1990: Census Bureau working paper 76. 2000-2020: redistricting files.
 const OMAHA = [[1860, 1883, 20], [1870, 16083, 446], [1880, 30518, 789], [1890, 140452, 4566], [1900, 102555, 3443], [1910, 124096, 4426],
   [1920, 191601, 10315], [1930, 214006, 11123], [1940, 223844, 12015], [1950, 251117, 16311], [1960, 301598, 25155], [1970, 347328, 34431],
@@ -543,6 +635,169 @@ const TRACTS = [
 // The layer panel is built from this list, in this order.
 // "group" puts a heading above layers that share it. "on: false" starts a layer switched off.
 // "layer" is optional: a function returning any ArcGIS layer to fade with the switch.
+const TODAY_TRACTS = [
+  { id: "19155021200", tract: "212", values: [[434,3767,358,17],[71,1855,61,206],[269,1390,110,156],[45,1390,43,156],[137,1390,73,156],[246,2539,136,222],[345,3767,158,17],[437,2786,13.1,18.7],[1020,2786,32.3,41.1],[521,2786,16.5,21.0],[293,2786,9.2,11.9],[357,2786,11.1,14.5]], rings: [[[-95.9039,41.2742],[-95.9109,41.2733],[-95.9139,41.2725],[-95.9145,41.2718],[-95.9287,41.2814],[-95.9296,41.2851],[-95.9296,41.2923],[-95.9275,41.2984],[-95.9203,41.3011],[-95.9059,41.3009],[-95.9043,41.2996],[-95.9043,41.2935],[-95.9125,41.2795]]] },
+  { id: "19155030100", tract: "301", values: [[995,5858,406,656],[110,3129,87,405],[551,2499,226,263],[234,2499,133,263],[163,2499,107,263],[196,4300,101,413],[213,5864,133,665],[593,4632,10.4,15.6],[1603,4632,30.3,38.9],[815,4632,15.4,20.0],[477,4632,9.1,11.7],[598,4632,11.1,14.8]], rings: [[[-95.8465,41.2837],[-95.8459,41.2848],[-95.8458,41.2885],[-95.8452,41.2896],[-95.8451,41.291],[-95.8438,41.2927],[-95.8438,41.2916],[-95.8416,41.2908],[-95.8402,41.2905],[-95.8384,41.2897],[-95.8346,41.2896],[-95.8341,41.291],[-95.8333,41.2924],[-95.8338,41.2937],[-95.8327,41.2946],[-95.8267,41.2933],[-95.8224,41.2929],[-95.8204,41.2915],[-95.8203,41.29],[-95.8205,41.2881],[-95.8228,41.288],[-95.8252,41.2878],[-95.8253,41.283],[-95.8244,41.2784],[-95.8258,41.2743],[-95.8292,41.2717],[-95.831,41.2712],[-95.8352,41.2697],[-95.8366,41.2689],[-95.8406,41.2653],[-95.8437,41.2634],[-95.8451,41.2646],[-95.8441,41.2651],[-95.8489,41.2754],[-95.8492,41.2804],[-95.8472,41.2807],[-95.8472,41.2819]]] },
+  { id: "19155030200", tract: "302", values: [[614,3222,223,338],[13,1340,14,225],[567,1408,156,119],[133,1408,63,119],[215,1408,100,119],[191,2293,100,225],[138,3200,91,333],[518,2578,16.7,23.7],[923,2578,31.3,40.2],[526,2578,17.9,23.1],[291,2578,10.0,12.8],[384,2578,13.1,16.9]], rings: [[[-95.8465,41.2837],[-95.8472,41.2819],[-95.8472,41.2807],[-95.8492,41.2804],[-95.8489,41.2754],[-95.8441,41.2651],[-95.8451,41.2646],[-95.85,41.2627],[-95.8515,41.2632],[-95.8517,41.2655],[-95.8536,41.2679],[-95.8659,41.268],[-95.8659,41.2763],[-95.87,41.2765],[-95.8746,41.2757],[-95.8777,41.2757],[-95.8758,41.277],[-95.8694,41.2838],[-95.8674,41.2873],[-95.8674,41.2818],[-95.8633,41.2849],[-95.8637,41.2892],[-95.8627,41.2897],[-95.8589,41.2892],[-95.8575,41.29],[-95.8548,41.2877],[-95.852,41.2859],[-95.8467,41.2841]]] },
+  { id: "19155030300", tract: "303", values: [[504,3721,259,359],[35,1852,33,238],[343,1473,131,162],[55,1473,46,162],[238,1473,123,162],[234,2591,113,287],[189,3721,104,359],[419,2589,13.2,19.5],[901,2589,30.4,39.1],[476,2589,16.0,20.9],[274,2589,9.3,12.1],[378,2589,12.6,16.8]], rings: [[[-95.8817,41.2757],[-95.8777,41.2757],[-95.8746,41.2757],[-95.87,41.2765],[-95.8659,41.2763],[-95.8659,41.268],[-95.8818,41.2681],[-95.8964,41.2681],[-95.8964,41.2718],[-95.8941,41.2718],[-95.8942,41.2742],[-95.8906,41.2752],[-95.8817,41.2751]]] },
+  { id: "19155030401", tract: "304.01", values: [[747,3695,196,430],[187,1946,110,268],[533,1510,164,149],[166,1510,87,149],[133,1510,84,149],[294,2417,129,334],[154,3695,97,430],[576,2985,16.0,23.0],[1098,2985,32.3,41.3],[615,2985,18.1,23.1],[334,2985,9.8,12.7],[400,2985,11.7,15.3]], rings: [[[-95.9145,41.2718],[-95.9139,41.2725],[-95.9109,41.2733],[-95.9039,41.2742],[-95.9025,41.2734],[-95.891,41.278],[-95.8892,41.2763],[-95.888,41.2758],[-95.8817,41.2757],[-95.8817,41.2751],[-95.8906,41.2752],[-95.8942,41.2742],[-95.8941,41.2718],[-95.8964,41.2718],[-95.8964,41.2681],[-95.8964,41.2619],[-95.902,41.2619],[-95.9119,41.2617],[-95.918,41.2602],[-95.9214,41.2597],[-95.9219,41.2646],[-95.9204,41.2684],[-95.9188,41.2697],[-95.914,41.2714]]] },
+  { id: "19155030402", tract: "304.02", values: [[187,2750,84,315],[101,1530,68,200],[358,1378,116,139],[61,1378,41,139],[76,1378,58,139],[286,1841,150,225],[261,2742,157,313],[291,2237,10.3,16.0],[823,2237,32.1,41.0],[385,2237,14.9,19.8],[219,2237,8.5,11.2],[237,2237,9.1,12.3]], rings: [[[-95.9214,41.2597],[-95.918,41.2602],[-95.9119,41.2617],[-95.902,41.2619],[-95.8964,41.2619],[-95.8958,41.2613],[-95.8959,41.2526],[-95.902,41.2528],[-95.9021,41.2499],[-95.9171,41.2498],[-95.9213,41.2585],[-95.9214,41.2597]]] },
+  { id: "19155030501", tract: "305.01", values: [[233,2646,104,430],[56,1412,42,296],[157,985,61,129],[74,985,35,129],[89,985,41,129],[48,1765,43,262],[103,2677,43,433],[215,1747,9.9,15.0],[608,1747,30.3,39.3],[295,1747,14.8,19.1],[175,1747,8.8,11.4],[204,1747,10.1,13.5]], rings: [[[-95.8964,41.2681],[-95.8818,41.2681],[-95.8819,41.2619],[-95.8964,41.2619]]] },
+  { id: "19155030502", tract: "305.02", values: [[474,2553,175,318],[34,1275,24,173],[238,1036,84,112],[34,1036,30,112],[131,1036,84,112],[154,1689,80,197],[156,2553,74,318],[292,1826,13.1,19.4],[646,1826,31.0,39.8],[329,1826,15.7,20.5],[186,1826,8.9,11.6],[237,1826,11.3,14.8]], rings: [[[-95.8964,41.2619],[-95.8819,41.2619],[-95.882,41.2536],[-95.8896,41.2536],[-95.8896,41.2511],[-95.8922,41.2511],[-95.8959,41.251],[-95.8959,41.2526],[-95.8958,41.2613]]] },
+  { id: "19155030601", tract: "306.01", values: [[379,2423,214,405],[52,1421,48,285],[346,1027,138,146],[30,1027,23,146],[149,1027,62,146],[298,1711,126,311],[286,2423,130,405],[273,1599,14.2,20.6],[587,1599,32.2,41.4],[302,1599,16.7,21.3],[169,1599,9.3,12.0],[219,1599,11.9,15.6]], rings: [[[-95.8818,41.2681],[-95.8659,41.268],[-95.866,41.262],[-95.8681,41.2619],[-95.8819,41.2619]]] },
+  { id: "19155030602", tract: "306.02", values: [[558,2181,269,409],[8,983,11,256],[234,890,128,117],[51,890,39,117],[93,890,61,117],[333,1605,184,355],[458,2181,198,409],[446,1948,19.5,26.5],[730,1948,32.9,41.9],[401,1948,18.2,23.2],[212,1948,9.6,12.4],[302,1948,13.7,17.7]], rings: [[[-95.8819,41.2619],[-95.8681,41.2619],[-95.866,41.262],[-95.8661,41.2535],[-95.882,41.2536]]] },
+  { id: "19155030700", tract: "307", values: [[690,2564,366,557],[119,1234,112,373],[419,1001,156,145],[154,1001,92,145],[286,1001,136,145],[585,1704,210,308],[176,2549,162,556],[527,1983,22.9,30.4],[781,1983,34.9,44.0],[438,1983,19.6,24.7],[226,1983,10.0,12.9],[297,1983,13.3,16.9]], rings: [[[-95.866,41.262],[-95.8659,41.268],[-95.8536,41.2679],[-95.8517,41.2655],[-95.8515,41.2632],[-95.856,41.2639],[-95.8561,41.2534],[-95.8647,41.2534],[-95.8661,41.2535]]] },
+  { id: "19155030800", tract: "308", values: [[758,3475,324,522],[155,2020,125,468],[401,1320,144,238],[12,1320,20,238],[159,1320,77,238],[847,2575,289,450],[176,3475,95,522],[599,2592,19.1,27.2],[985,2592,33.6,42.4],[534,2592,18.2,23.2],[288,2592,9.8,12.7],[394,2592,13.3,17.3]], rings: [[[-95.8647,41.2534],[-95.8561,41.2534],[-95.8538,41.2534],[-95.8539,41.2466],[-95.854,41.2466],[-95.8541,41.2445],[-95.8539,41.2438],[-95.8516,41.2406],[-95.8515,41.2393],[-95.8515,41.232],[-95.865,41.2321],[-95.8649,41.2438],[-95.8648,41.2467]]] },
+  { id: "19155030900", tract: "309", values: [[274,1481,70,198],[24,744,24,132],[463,987,155,119],[286,987,62,119],[322,987,125,119],[192,1124,71,163],[62,1499,40,198],[270,1207,19.1,25.6],[436,1207,31.8,40.3],[243,1207,17.8,22.4],[134,1207,9.8,12.6],[215,1207,15.7,20.0]], rings: [[[-95.8515,41.2632],[-95.85,41.2627],[-95.8451,41.2646],[-95.8437,41.2634],[-95.8431,41.2628],[-95.8476,41.2606],[-95.8484,41.258],[-95.8496,41.2534],[-95.8538,41.2534],[-95.8561,41.2534],[-95.856,41.2639]]] },
+  { id: "19155031000", tract: "310", values: [[343,2202,151,336],[24,1290,21,257],[277,999,89,132],[37,999,32,132],[77,999,49,132],[120,1563,59,261],[142,2216,86,339],[232,1703,10.9,16.8],[593,1703,30.5,39.4],[303,1703,15.5,20.5],[175,1703,9.1,11.8],[206,1703,10.4,13.8]], rings: [[[-95.8538,41.2534],[-95.8496,41.2534],[-95.8484,41.258],[-95.8476,41.2606],[-95.8431,41.2628],[-95.8413,41.2606],[-95.8396,41.2578],[-95.8392,41.2574],[-95.8394,41.2561],[-95.8374,41.2497],[-95.838,41.2485],[-95.8424,41.2466],[-95.8436,41.2459],[-95.8456,41.2459],[-95.8456,41.2438],[-95.8484,41.2463],[-95.8486,41.2466],[-95.8539,41.2466]]] },
+  { id: "19155031100", tract: "311", values: [[544,2487,282,386],[36,1211,40,262],[359,1156,138,161],[98,1156,77,161],[217,1156,147,161],[294,1739,143,276],[75,2556,62,426],[303,1941,12.2,19.2],[691,1941,31.0,40.4],[359,1941,16.3,21.0],[210,1941,9.4,12.2],[250,1941,11.2,14.8]], rings: [[[-95.8437,41.2634],[-95.8406,41.2653],[-95.8366,41.2689],[-95.8352,41.2697],[-95.831,41.2712],[-95.8271,41.2712],[-95.8247,41.2704],[-95.8217,41.2658],[-95.8188,41.2636],[-95.8164,41.261],[-95.8286,41.2609],[-95.8319,41.2615],[-95.8279,41.2563],[-95.8274,41.2561],[-95.8302,41.256],[-95.8323,41.257],[-95.8346,41.2555],[-95.837,41.2567],[-95.8392,41.2574],[-95.8396,41.2578],[-95.8413,41.2606],[-95.8431,41.2628]]] },
+  { id: "19155031200", tract: "312", values: [[362,3719,308,483],[51,1926,46,304],[265,1341,121,124],[93,1341,53,124],[141,1341,90,124],[34,2247,49,200],[108,3732,67,487],[243,2583,7.3,11.8],[855,2583,28.9,37.4],[385,2583,13.0,17.2],[245,2583,8.3,10.9],[302,2583,10.0,13.6]], rings: [[[-95.8392,41.2574],[-95.837,41.2567],[-95.8346,41.2555],[-95.8323,41.257],[-95.8302,41.256],[-95.8274,41.2561],[-95.8254,41.2544],[-95.8201,41.2531],[-95.8144,41.2511],[-95.818,41.2474],[-95.8193,41.2444],[-95.8187,41.242],[-95.8182,41.2413],[-95.8176,41.2402],[-95.8227,41.235],[-95.8248,41.2314],[-95.827,41.2291],[-95.8305,41.2325],[-95.8336,41.2356],[-95.8387,41.2379],[-95.8456,41.2438],[-95.8456,41.2459],[-95.8436,41.2459],[-95.8424,41.2466],[-95.838,41.2485],[-95.8374,41.2497],[-95.8394,41.2561]]] },
+  { id: "19155031300", tract: "313", values: [[631,3143,270,341],[50,1329,49,237],[511,1453,210,216],[50,1453,44,216],[116,1453,93,216],[233,2208,95,312],[223,3150,105,341],[436,2296,15.7,22.5],[829,2296,31.9,40.6],[452,2296,17.3,22.2],[253,2296,9.6,12.5],[331,2296,12.5,16.5]], rings: [[[-95.9171,41.2498],[-95.9021,41.2499],[-95.902,41.2528],[-95.8959,41.2526],[-95.8959,41.251],[-95.8922,41.2511],[-95.8896,41.2511],[-95.8896,41.2536],[-95.882,41.2536],[-95.8661,41.2535],[-95.8647,41.2534],[-95.8648,41.2467],[-95.8649,41.2438],[-95.865,41.2321],[-95.8515,41.232],[-95.8515,41.2393],[-95.8516,41.2406],[-95.8539,41.2438],[-95.8541,41.2445],[-95.854,41.2466],[-95.8539,41.2466],[-95.8486,41.2466],[-95.8484,41.2463],[-95.8456,41.2438],[-95.8387,41.2379],[-95.8336,41.2356],[-95.8305,41.2325],[-95.827,41.2291],[-95.8244,41.2266],[-95.8331,41.2197],[-95.836,41.2182],[-95.841,41.2182],[-95.847,41.2194],[-95.8508,41.2196],[-95.8684,41.2197],[-95.8758,41.2196],[-95.8788,41.2187],[-95.8792,41.22],[-95.8792,41.2258],[-95.8792,41.2322],[-95.8948,41.2326],[-95.911,41.2316],[-95.9109,41.234],[-95.9114,41.238],[-95.9139,41.2432],[-95.9164,41.2483]]] },
+  { id: "19155031400", tract: "314", values: [[416,3533,279,416],[56,1718,40,244],[409,1416,160,175],[156,1416,88,175],[263,1416,145,175],[290,2351,135,285],[241,3516,143,416],[390,2635,11.9,18.0],[943,2635,31.3,40.5],[477,2635,15.6,20.6],[277,2635,9.1,11.9],[321,2635,10.5,13.9]], rings: [[[-95.9247,41.2115],[-95.9151,41.223],[-95.9126,41.227],[-95.911,41.2316],[-95.911,41.2316],[-95.8948,41.2326],[-95.8792,41.2322],[-95.8792,41.2258],[-95.8792,41.22],[-95.8788,41.2187],[-95.8758,41.2196],[-95.8684,41.2197],[-95.8687,41.2163],[-95.8725,41.2064],[-95.8744,41.192],[-95.8735,41.1875],[-95.9097,41.1844],[-95.9146,41.1851],[-95.9183,41.1867],[-95.9232,41.191],[-95.9233,41.1912],[-95.926,41.1957],[-95.9275,41.2022],[-95.9249,41.2112]]] },
+  { id: "19155031601", tract: "316.01", values: [[85,5114,83,531],[29,2528,34,266],[446,1985,201,178],[149,1985,104,178],[71,1985,59,178],[87,3481,80,291],[185,5114,118,531],[343,3993,6.7,10.7],[1278,3993,27.8,36.2],[583,3993,12.7,16.6],[379,3993,8.3,10.8],[455,3993,9.8,13.1]], rings: [[[-95.8144,41.2511],[-95.8123,41.2527],[-95.807,41.2604],[-95.8,41.2614],[-95.7978,41.2613],[-95.7956,41.262],[-95.7922,41.2632],[-95.7869,41.2665],[-95.7836,41.2664],[-95.776,41.2638],[-95.768,41.2645],[-95.7623,41.2644],[-95.7557,41.2636],[-95.7511,41.2626],[-95.7486,41.2629],[-95.7429,41.2682],[-95.7368,41.2714],[-95.7368,41.25],[-95.7372,41.2491],[-95.742,41.2474],[-95.7474,41.2463],[-95.7491,41.2461],[-95.7533,41.2447],[-95.7556,41.243],[-95.7559,41.2399],[-95.7594,41.2399],[-95.7669,41.24],[-95.7709,41.2397],[-95.7988,41.2398],[-95.8077,41.2398],[-95.8085,41.2399],[-95.8101,41.2425],[-95.8137,41.2423],[-95.8157,41.2434],[-95.8157,41.2419],[-95.8169,41.2412],[-95.8182,41.2413],[-95.8187,41.242],[-95.8193,41.2444],[-95.818,41.2474]]] },
+  { id: "19155031602", tract: "316.02", values: [[86,2544,82,378],[28,1318,24,340],[169,1116,69,211],[84,1116,61,211],[120,1116,67,211],[53,2027,57,360],[53,2544,43,378],[163,2012,6.5,10.0],[644,2012,27.8,36.3],[278,2012,12.0,15.7],[187,2012,8.1,10.5],[254,2012,10.8,14.5]], rings: [[[-95.8182,41.2413],[-95.8169,41.2412],[-95.8157,41.2419],[-95.8157,41.2434],[-95.8137,41.2423],[-95.8101,41.2425],[-95.8085,41.2399],[-95.8077,41.2398],[-95.7988,41.2398],[-95.7709,41.2397],[-95.7669,41.24],[-95.7594,41.2399],[-95.763,41.236],[-95.7675,41.2302],[-95.7671,41.2244],[-95.7693,41.223],[-95.7696,41.2217],[-95.7729,41.2204],[-95.78,41.2155],[-95.7879,41.2112],[-95.7892,41.2098],[-95.7984,41.2118],[-95.8085,41.2151],[-95.8145,41.2175],[-95.8159,41.2185],[-95.8182,41.2207],[-95.8244,41.2266],[-95.827,41.2291],[-95.8248,41.2314],[-95.8227,41.235],[-95.8176,41.2402]]] },
+  { id: "19155031700", tract: "317", values: [[252,3885,159,487],[153,2584,107,279],[385,1731,132,168],[117,1731,76,168],[68,1731,47,168],[145,2824,105,268],[189,4880,110,488],[389,4137,7.5,11.5],[1518,4137,32.3,41.1],[674,4137,13.9,18.6],[397,4137,8.3,10.8],[381,4137,8.0,10.6]], rings: [[[-95.831,41.2712],[-95.8292,41.2717],[-95.8258,41.2743],[-95.8236,41.2753],[-95.8213,41.2781],[-95.8193,41.279],[-95.8177,41.2793],[-95.8077,41.2794],[-95.8075,41.2801],[-95.8045,41.2831],[-95.8023,41.2866],[-95.8013,41.2875],[-95.7958,41.2891],[-95.7944,41.29],[-95.7844,41.2987],[-95.7482,41.332],[-95.7431,41.3364],[-95.7328,41.3364],[-95.7317,41.3332],[-95.7311,41.3327],[-95.727,41.3326],[-95.7271,41.3269],[-95.7294,41.3259],[-95.7318,41.3258],[-95.7318,41.3069],[-95.7271,41.3066],[-95.721,41.3114],[-95.718,41.3115],[-95.7182,41.2861],[-95.7183,41.2753],[-95.7271,41.2752],[-95.7296,41.2749],[-95.7368,41.2714],[-95.7429,41.2682],[-95.7486,41.2629],[-95.7511,41.2626],[-95.7557,41.2636],[-95.7623,41.2644],[-95.768,41.2645],[-95.776,41.2638],[-95.7836,41.2664],[-95.7869,41.2665],[-95.7922,41.2632],[-95.7956,41.262],[-95.7978,41.2613],[-95.8,41.2614],[-95.807,41.2604],[-95.8123,41.2527],[-95.8144,41.2511],[-95.8201,41.2531],[-95.8254,41.2544],[-95.8274,41.2561],[-95.8279,41.2563],[-95.8319,41.2615],[-95.8286,41.2609],[-95.8164,41.261],[-95.8188,41.2636],[-95.8217,41.2658],[-95.8247,41.2704],[-95.8271,41.2712]]] },
+  { id: "19155031800", tract: "318", values: [[271,2917,165,256],[58,1529,48,232],[312,1317,103,148],[41,1317,32,148],[162,1317,71,148],[129,2317,71,253],[17,2917,25,256],[273,2813,8.1,11.5],[914,2813,28.3,36.5],[414,2813,12.9,16.6],[267,2813,8.4,10.8],[363,2813,11.2,14.7]], rings: [[[-95.9567,41.3456],[-95.951,41.3464],[-95.9483,41.3465],[-95.9305,41.3463],[-95.9262,41.3466],[-95.9227,41.3474],[-95.8843,41.3592],[-95.8793,41.3604],[-95.8793,41.3577],[-95.8803,41.3551],[-95.8821,41.3524],[-95.8834,41.3493],[-95.8842,41.3441],[-95.8825,41.3441],[-95.8786,41.3451],[-95.8753,41.343],[-95.8727,41.3408],[-95.8713,41.3379],[-95.8685,41.3359],[-95.8652,41.3364],[-95.8629,41.3355],[-95.8612,41.3318],[-95.8576,41.3254],[-95.8553,41.3244],[-95.8526,41.3216],[-95.8481,41.3216],[-95.8462,41.3204],[-95.8449,41.3182],[-95.8403,41.318],[-95.838,41.3183],[-95.8366,41.3233],[-95.835,41.327],[-95.8346,41.3329],[-95.8333,41.3338],[-95.8304,41.3333],[-95.8273,41.3347],[-95.8238,41.3354],[-95.822,41.3365],[-95.8183,41.3366],[-95.8173,41.3404],[-95.8174,41.3429],[-95.8144,41.343],[-95.8124,41.3437],[-95.8086,41.3437],[-95.8086,41.3509],[-95.7943,41.3509],[-95.7943,41.3487],[-95.7897,41.3471],[-95.7869,41.3475],[-95.7835,41.3472],[-95.7757,41.3472],[-95.7716,41.3467],[-95.7642,41.3472],[-95.7623,41.3416],[-95.7605,41.3384],[-95.7609,41.3337],[-95.7562,41.3344],[-95.755,41.3363],[-95.7431,41.3364],[-95.7482,41.332],[-95.7844,41.2987],[-95.7944,41.29],[-95.7958,41.2891],[-95.8013,41.2875],[-95.8023,41.2866],[-95.8045,41.2831],[-95.8075,41.2801],[-95.8077,41.2794],[-95.8177,41.2793],[-95.8193,41.279],[-95.8213,41.2781],[-95.8236,41.2753],[-95.8258,41.2743],[-95.8244,41.2784],[-95.8253,41.283],[-95.8252,41.2878],[-95.8228,41.288],[-95.8205,41.2881],[-95.8203,41.29],[-95.8204,41.2915],[-95.8224,41.2929],[-95.8267,41.2933],[-95.8327,41.2946],[-95.8338,41.2937],[-95.8333,41.2924],[-95.8341,41.291],[-95.8346,41.2896],[-95.8384,41.2897],[-95.8402,41.2905],[-95.8416,41.2908],[-95.8438,41.2916],[-95.8438,41.2927],[-95.8451,41.291],[-95.8452,41.2896],[-95.8458,41.2885],[-95.8459,41.2848],[-95.8465,41.2837],[-95.8467,41.2841],[-95.852,41.2859],[-95.8548,41.2877],[-95.8575,41.29],[-95.8589,41.2892],[-95.8627,41.2897],[-95.8637,41.2892],[-95.8633,41.2849],[-95.8674,41.2818],[-95.8674,41.2873],[-95.8694,41.2838],[-95.8758,41.277],[-95.8777,41.2757],[-95.8817,41.2757],[-95.888,41.2758],[-95.8892,41.2763],[-95.891,41.278],[-95.8824,41.2814],[-95.8769,41.2851],[-95.8729,41.2895],[-95.8715,41.2958],[-95.8747,41.3071],[-95.8782,41.3125],[-95.8831,41.3167],[-95.8887,41.3191],[-95.8993,41.3212],[-95.9138,41.3202],[-95.9221,41.3211],[-95.9257,41.3222],[-95.9269,41.3228],[-95.9394,41.329],[-95.9469,41.3341],[-95.9531,41.3399],[-95.9567,41.3455]]] },
+  { id: "19155031900", tract: "319", values: [[95,3360,85,456],[89,1761,86,274],[345,1301,117,108],[8,1301,12,108],[23,1301,23,108],[79,2271,71,180],[157,3385,138,462],[248,2956,6.9,10.2],[946,2956,28.0,36.4],[429,2956,12.6,16.4],[281,2956,8.3,10.8],[358,2956,10.4,13.9]], rings: [[[-95.8809,41.1603],[-95.8763,41.1651],[-95.8719,41.1681],[-95.8696,41.1688],[-95.8673,41.1687],[-95.8651,41.1678],[-95.8528,41.1654],[-95.8462,41.1667],[-95.8419,41.1711],[-95.8413,41.175],[-95.8441,41.1806],[-95.8502,41.1848],[-95.8568,41.1871],[-95.8648,41.1883],[-95.8735,41.1875],[-95.8744,41.192],[-95.8725,41.2064],[-95.8687,41.2163],[-95.8684,41.2197],[-95.8508,41.2196],[-95.847,41.2194],[-95.841,41.2182],[-95.836,41.2182],[-95.8331,41.2197],[-95.8244,41.2266],[-95.8182,41.2207],[-95.8159,41.2185],[-95.8145,41.2175],[-95.8085,41.2151],[-95.7984,41.2118],[-95.7892,41.2098],[-95.7879,41.2112],[-95.78,41.2155],[-95.7729,41.2204],[-95.7696,41.2217],[-95.7693,41.223],[-95.7671,41.2244],[-95.7675,41.2302],[-95.763,41.236],[-95.7594,41.2399],[-95.7559,41.2399],[-95.7424,41.2399],[-95.7272,41.2396],[-95.7273,41.2179],[-95.7275,41.1963],[-95.7275,41.1961],[-95.7275,41.16],[-95.7747,41.1601],[-95.7768,41.1599],[-95.7942,41.1599],[-95.8079,41.1603],[-95.8232,41.1603],[-95.874,41.1603],[-95.8805,41.1599]]] },
+  { id: "31055000200", tract: "2", values: [[548,3200,277,660],[72,1686,62,319],[626,1414,198,158],[131,1414,86,158],[219,1414,103,158],[328,2268,201,266],[321,3200,154,660],[509,2664,15.8,22.8],[914,2664,30.7,38.0],[434,2664,14.5,18.2],[288,2664,9.6,12.1],[336,2664,11.3,14.2]], rings: [[[-95.9642,41.3447],[-95.9567,41.3458],[-95.9567,41.3456],[-95.9567,41.3455],[-95.9531,41.3399],[-95.9469,41.3341],[-95.9394,41.329],[-95.9456,41.3246],[-95.9456,41.3203],[-95.9454,41.3176],[-95.9565,41.3176],[-95.9565,41.3221],[-95.9566,41.3229],[-95.9617,41.3409],[-95.9638,41.3432]]] },
+  { id: "31055000300", tract: "3", values: [[933,2762,323,454],[215,1255,87,232],[599,1021,217,176],[198,1021,161,176],[62,1021,52,176],[207,1430,123,232],[475,2762,209,454],[614,1710,32.0,40.1],[652,1710,34.5,41.6],[352,1710,18.7,22.5],[214,1710,11.2,13.8],[294,1710,15.6,18.8]], rings: [[[-95.9566,41.3121],[-95.9565,41.3176],[-95.9454,41.3176],[-95.9454,41.3121],[-95.9448,41.309],[-95.9437,41.3071],[-95.9442,41.3066],[-95.9469,41.305],[-95.9469,41.3067],[-95.9566,41.3067]]] },
+  { id: "31055000400", tract: "4", values: [[372,1819,228,361],[44,920,50,174],[187,742,91,128],[59,742,44,128],[100,742,70,128],[287,1276,122,206],[340,1819,138,361],[298,1348,18.7,25.5],[472,1348,31.5,38.7],[220,1348,14.6,18.0],[133,1348,8.9,11.1],[173,1348,11.4,14.3]], rings: [[[-95.9394,41.329],[-95.9269,41.3228],[-95.9276,41.3204],[-95.9277,41.305],[-95.9304,41.3047],[-95.932,41.3034],[-95.9323,41.2997],[-95.9421,41.2996],[-95.9422,41.3043],[-95.9428,41.3057],[-95.9437,41.3071],[-95.9448,41.309],[-95.9454,41.3121],[-95.9454,41.3176],[-95.9456,41.3203],[-95.9456,41.3246]]] },
+  { id: "31055000500", tract: "5", values: [[762,2394,261,373],[118,1432,107,243],[426,1199,126,179],[67,1199,54,179],[25,1199,24,179],[188,2695,99,278],[252,2368,111,369],[542,3095,14.6,20.8],[1031,3095,29.8,36.8],[483,3095,13.8,17.5],[279,3095,8.0,10.0],[306,3095,8.8,11.0]], rings: [[[-95.9374,41.2887],[-95.9352,41.2887],[-95.9352,41.2851],[-95.9326,41.2851],[-95.9325,41.2858],[-95.9323,41.2997],[-95.932,41.3034],[-95.9304,41.3047],[-95.9277,41.305],[-95.9276,41.3204],[-95.9269,41.3228],[-95.9257,41.3222],[-95.9221,41.3211],[-95.9138,41.3202],[-95.8993,41.3212],[-95.8887,41.3191],[-95.8831,41.3167],[-95.8782,41.3125],[-95.8747,41.3071],[-95.8715,41.2958],[-95.8729,41.2895],[-95.8769,41.2851],[-95.8824,41.2814],[-95.891,41.278],[-95.9025,41.2734],[-95.9039,41.2742],[-95.9125,41.2795],[-95.9043,41.2935],[-95.9043,41.2996],[-95.9059,41.3009],[-95.9203,41.3011],[-95.9275,41.2984],[-95.9296,41.2923],[-95.9296,41.2851],[-95.9287,41.2814],[-95.9145,41.2718],[-95.914,41.2714],[-95.9188,41.2697],[-95.9204,41.2684],[-95.9219,41.2646],[-95.9214,41.2597],[-95.9214,41.2597],[-95.9274,41.2588],[-95.9279,41.2597],[-95.9332,41.2597],[-95.9331,41.2648],[-95.9358,41.2648],[-95.9359,41.2679],[-95.9371,41.2679],[-95.9374,41.2743]]] },
+  { id: "31055000600", tract: "6", values: [[560,1274,282,352],[154,552,82,144],[253,512,137,91],[60,512,38,91],[89,512,50,91],[113,700,96,152],[328,1274,140,352],[487,979,45.4,53.7],[380,979,35.3,42.3],[228,979,21.2,25.6],[134,979,12.3,15.2],[224,979,21.0,24.9]], rings: [[[-95.9566,41.3067],[-95.9469,41.3067],[-95.9469,41.305],[-95.9442,41.3066],[-95.9437,41.3071],[-95.9428,41.3057],[-95.9422,41.3043],[-95.9421,41.2996],[-95.947,41.2996],[-95.9566,41.2996],[-95.9565,41.3029]]] },
+  { id: "31055000700", tract: "7", values: [[311,1113,156,322],[54,482,43,153],[129,481,68,96],[96,481,47,96],[76,481,39,96],[126,715,69,145],[48,1113,37,322],[298,836,31.1,40.1],[311,836,33.5,40.8],[153,836,16.5,20.2],[101,836,10.8,13.4],[182,836,19.9,23.9]], rings: [[[-95.9566,41.2996],[-95.947,41.2996],[-95.947,41.2892],[-95.9566,41.2891]]] },
+  { id: "31055000800", tract: "8", values: [[238,1898,165,415],[60,967,45,264],[211,751,94,140],[53,751,42,140],[70,751,59,140],[278,1262,121,304],[212,1898,121,415],[403,1413,24.2,33.1],[536,1413,34.2,41.5],[237,1413,15.0,18.7],[155,1413,9.8,12.2],[218,1413,13.9,17.2]], rings: [[[-95.947,41.2892],[-95.947,41.2996],[-95.9421,41.2996],[-95.9323,41.2997],[-95.9325,41.2858],[-95.9326,41.2851],[-95.9352,41.2851],[-95.9352,41.2887],[-95.9374,41.2887],[-95.9422,41.2888],[-95.9438,41.2878],[-95.9438,41.2888],[-95.947,41.2888]]] },
+  { id: "31055001100", tract: "11", values: [[776,2710,265,489],[50,1320,47,361],[633,1150,264,237],[396,1150,174,237],[223,1150,142,237],[278,1527,159,254],[386,2738,221,493],[518,1831,24.7,32.2],[725,1831,35.9,43.4],[331,1831,16.2,20.0],[211,1831,10.3,12.8],[253,1831,12.4,15.3]], rings: [[[-95.9566,41.2729],[-95.9566,41.2815],[-95.9566,41.2887],[-95.9566,41.2891],[-95.947,41.2892],[-95.947,41.2888],[-95.947,41.2765],[-95.947,41.268],[-95.9565,41.2679]]] },
+  { id: "31055001200", tract: "12", values: [[1754,4603,413,411],[346,2244,212,365],[658,1304,231,176],[225,1304,121,176],[107,1304,102,176],[729,3217,253,366],[1610,4621,390,411],[1144,2940,34.6,43.1],[1102,2940,33.9,41.1],[582,2940,17.8,21.8],[353,2940,10.7,13.4],[585,2940,18.0,21.8]], rings: [[[-95.947,41.2888],[-95.9438,41.2888],[-95.9438,41.2878],[-95.9422,41.2888],[-95.9374,41.2887],[-95.9374,41.2743],[-95.9371,41.2679],[-95.947,41.268],[-95.947,41.2765]]] },
+  { id: "31055001600", tract: "16", values: [[554,1214,126,181],[147,1794,89,183],[629,918,190,162],[169,918,76,162],[36,918,24,162],[49,547,71,120],[137,3395,61,199],[636,3531,14.0,22.6],[1515,3531,38.6,47.1],[773,3531,18.3,24.9],[392,3531,9.7,12.5],[113,3531,2.8,3.6]], rings: [[[-95.9565,41.2679],[-95.947,41.268],[-95.9371,41.2679],[-95.9359,41.2679],[-95.9358,41.2648],[-95.9331,41.2648],[-95.9332,41.2597],[-95.9424,41.2597],[-95.9469,41.2598],[-95.9566,41.2598]]] },
+  { id: "31055001800", tract: "18", values: [[640,3981,226,554],[0,2868,10,552],[1116,2968,300,386],[211,2968,123,386],[27,2968,44,386],[163,4007,103,601],[201,3885,129,553],[554,4993,8.8,14.2],[1698,4993,30.6,37.8],[719,4993,12.7,16.6],[439,4993,7.8,9.8],[285,4993,5.0,6.5]], rings: [[[-95.9424,41.2597],[-95.9332,41.2597],[-95.9279,41.2597],[-95.9274,41.2588],[-95.9214,41.2597],[-95.9213,41.2585],[-95.9171,41.2498],[-95.9164,41.2483],[-95.924,41.248],[-95.9242,41.2491],[-95.9306,41.2491],[-95.9333,41.2492],[-95.9347,41.2481],[-95.9372,41.2481],[-95.9373,41.2494],[-95.9372,41.2503],[-95.9401,41.2503],[-95.9408,41.2483],[-95.9422,41.2482],[-95.9423,41.2543]]] },
+  { id: "31055001900", tract: "19", values: [[569,1807,125,258],[53,1234,42,260],[539,1251,165,158],[300,1251,125,158],[159,1251,68,158],[138,1276,76,249],[176,1846,89,264],[344,1615,17.8,25.1],[591,1615,33.0,40.1],[289,1615,15.9,20.0],[163,1615,9.1,11.3],[147,1615,8.2,10.2]], rings: [[[-95.947,41.2524],[-95.9469,41.2598],[-95.9424,41.2597],[-95.9423,41.2543],[-95.9422,41.2482],[-95.9446,41.2482],[-95.947,41.249]]] },
+  { id: "31055002000", tract: "20", values: [[1136,3760,613,670],[84,1523,83,247],[417,1137,178,204],[77,1137,59,204],[102,1137,77,204],[595,2181,190,329],[1216,3760,396,670],[743,2360,26.3,36.8],[866,2360,32.9,40.6],[401,2360,15.2,19.0],[219,2360,8.2,10.5],[314,2360,12.0,14.8]], rings: [[[-95.9373,41.2494],[-95.9372,41.2481],[-95.9373,41.2429],[-95.9374,41.237],[-95.9374,41.2344],[-95.9402,41.2333],[-95.9423,41.233],[-95.9441,41.233],[-95.9441,41.2318],[-95.947,41.2318],[-95.947,41.2262],[-95.952,41.2263],[-95.954,41.2271],[-95.9522,41.2296],[-95.9506,41.2355],[-95.9491,41.2387],[-95.9484,41.2397],[-95.9422,41.2447]]] },
+  { id: "31055002100", tract: "21", values: [[602,2405,307,378],[128,1202,97,257],[396,990,148,130],[201,990,69,130],[95,990,67,130],[371,1551,142,224],[302,2502,117,360],[484,1685,24.2,33.3],[612,1685,32.6,39.9],[308,1685,16.3,20.3],[174,1685,9.2,11.5],[216,1685,11.4,14.3]], rings: [[[-95.9372,41.2481],[-95.9347,41.2481],[-95.9333,41.2492],[-95.9306,41.2491],[-95.9307,41.2429],[-95.9307,41.2369],[-95.9374,41.237],[-95.9373,41.2429]]] },
+  { id: "31055002200", tract: "22", values: [[260,1437,235,219],[4,982,6,155],[179,725,90,81],[17,725,17,81],[19,725,20,81],[23,981,40,175],[277,1480,114,275],[118,985,9.7,14.8],[321,985,29.1,36.1],[146,985,12.9,16.8],[93,985,8.4,10.5],[80,985,7.2,9.1]], rings: [[[-95.9306,41.2491],[-95.9242,41.2491],[-95.924,41.248],[-95.9164,41.2483],[-95.9139,41.2432],[-95.9229,41.2431],[-95.9241,41.2428],[-95.9307,41.2429]]] },
+  { id: "31055002300", tract: "23", values: [[419,2292,176,355],[101,1060,81,232],[182,971,77,114],[132,971,67,114],[122,971,61,114],[461,1703,174,242],[320,2292,145,355],[355,1839,15.7,23.3],[623,1839,30.4,37.7],[281,1839,13.4,17.2],[182,1839,8.7,11.1],[246,1839,11.8,15.0]], rings: [[[-95.9307,41.2429],[-95.9241,41.2428],[-95.9229,41.2431],[-95.9139,41.2432],[-95.9114,41.238],[-95.9109,41.234],[-95.911,41.2316],[-95.911,41.2316],[-95.9242,41.2306],[-95.9257,41.2342],[-95.9268,41.2369],[-95.9307,41.2369]]] },
+  { id: "31055002400", tract: "24", values: [[780,3405,392,609],[28,1860,38,491],[499,1282,209,191],[120,1282,88,191],[113,1282,106,191],[603,2233,260,483],[1128,3521,414,730],[795,2614,25.9,35.5],[972,2614,33.7,41.0],[465,2614,15.9,19.8],[256,2614,8.7,10.9],[329,2614,11.3,14.0]], rings: [[[-95.9374,41.237],[-95.9307,41.2369],[-95.9268,41.2369],[-95.9257,41.2342],[-95.9242,41.2306],[-95.9326,41.2297],[-95.9333,41.2297],[-95.9414,41.2267],[-95.9431,41.2263],[-95.947,41.2262],[-95.947,41.2318],[-95.9441,41.2318],[-95.9441,41.233],[-95.9423,41.233],[-95.9402,41.2333],[-95.9374,41.2344]]] },
+  { id: "31055002500", tract: "25", values: [[460,2734,206,606],[62,1157,56,241],[296,862,86,126],[63,862,66,126],[84,862,61,126],[613,1653,278,352],[756,2724,349,605],[569,1858,26.5,34.7],[687,1858,33.2,40.7],[334,1858,16.1,19.7],[186,1858,8.8,11.1],[249,1858,12.0,14.9]], rings: [[[-95.947,41.2262],[-95.9431,41.2263],[-95.9414,41.2267],[-95.9333,41.2297],[-95.9326,41.2297],[-95.9242,41.2306],[-95.911,41.2316],[-95.9126,41.227],[-95.9151,41.223],[-95.9247,41.2115],[-95.9256,41.2123],[-95.9292,41.213],[-95.9333,41.213],[-95.9333,41.2147],[-95.9362,41.2192],[-95.9384,41.2202],[-95.9405,41.2196],[-95.9429,41.2197],[-95.947,41.2197]]] },
+  { id: "31055002600", tract: "26", values: [[426,2242,330,440],[9,1114,13,254],[154,622,88,120],[21,622,33,120],[67,622,60,120],[590,1442,208,283],[472,2261,187,436],[457,1555,24.2,34.7],[586,1555,33.7,41.5],[253,1555,14.3,18.1],[143,1555,8.2,10.4],[194,1555,11.1,14.0]], rings: [[[-95.947,41.2197],[-95.9429,41.2197],[-95.9405,41.2196],[-95.9384,41.2202],[-95.9362,41.2192],[-95.9333,41.2147],[-95.9333,41.213],[-95.9418,41.2129],[-95.9418,41.2122],[-95.9471,41.2122]]] },
+  { id: "31055002700", tract: "27", values: [[403,2626,319,388],[43,1222,35,208],[251,769,91,105],[77,769,45,105],[55,769,42,105],[582,1355,164,192],[600,2620,164,387],[565,1778,26.4,38.0],[669,1778,33.7,41.5],[297,1778,14.9,18.7],[165,1778,8.2,10.3],[238,1778,12.0,14.9]], rings: [[[-95.9471,41.2122],[-95.9418,41.2122],[-95.9418,41.2129],[-95.9333,41.213],[-95.9292,41.213],[-95.9256,41.2123],[-95.9247,41.2115],[-95.9249,41.2112],[-95.9275,41.2022],[-95.9301,41.2023],[-95.9337,41.2021],[-95.936,41.2021],[-95.9361,41.2037],[-95.9418,41.2038],[-95.943,41.2056],[-95.9471,41.2056]]] },
+  { id: "31055002800", tract: "28", values: [[908,3383,504,678],[133,1669,126,314],[397,1133,147,208],[121,1133,81,208],[72,1133,58,208],[1072,2159,333,467],[1082,3412,322,669],[882,2449,30.1,41.5],[953,2449,34.9,42.7],[433,2449,15.7,19.7],[238,2449,8.6,10.8],[350,2449,12.7,15.8]], rings: [[[-95.9471,41.2056],[-95.943,41.2056],[-95.9418,41.2038],[-95.9361,41.2037],[-95.936,41.2021],[-95.9337,41.2021],[-95.9301,41.2023],[-95.9275,41.2022],[-95.926,41.1957],[-95.9233,41.1912],[-95.9261,41.191],[-95.9335,41.191],[-95.9368,41.191],[-95.941,41.1951],[-95.9423,41.197],[-95.9459,41.2004],[-95.947,41.2019]]] },
+  { id: "31055002900", tract: "29", values: [[2943,5886,678,733],[252,2657,121,423],[607,1717,213,210],[195,1717,124,210],[192,1717,122,210],[1290,2932,347,439],[1260,5891,326,735],[1565,3387,41.3,51.1],[1351,3387,36.2,43.7],[718,3387,19.2,23.3],[386,3387,10.2,12.7],[586,3387,15.7,19.0]], rings: [[[-95.9673,41.2054],[-95.9505,41.2056],[-95.9471,41.2056],[-95.947,41.2019],[-95.9459,41.2004],[-95.9423,41.197],[-95.941,41.1951],[-95.9368,41.191],[-95.9479,41.191],[-95.9577,41.1909],[-95.9577,41.1976],[-95.9633,41.1982],[-95.9674,41.1981]]] },
+  { id: "31055003000", tract: "30", values: [[713,8083,656,1076],[345,3664,204,431],[403,2343,201,264],[65,2343,57,264],[105,2343,79,264],[1325,4428,371,589],[1415,8151,486,1075],[1277,5214,20.2,28.5],[1914,5214,33.1,40.6],[819,5214,14.1,17.4],[474,5214,8.1,10.1],[594,5214,10.1,12.6]], rings: [[[-95.9767,41.2055],[-95.9749,41.2073],[-95.97,41.2105],[-95.9689,41.2125],[-95.9671,41.2123],[-95.9673,41.2054],[-95.9674,41.1981],[-95.9633,41.1982],[-95.9577,41.1976],[-95.9577,41.1909],[-95.9674,41.1908],[-95.9819,41.1908],[-95.9818,41.1944],[-95.977,41.1945],[-95.9769,41.2049]]] },
+  { id: "31055003100", tract: "31", values: [[592,4022,520,679],[119,2283,105,343],[432,1456,142,182],[165,1456,139,182],[106,1456,58,182],[834,2538,265,311],[1056,4052,427,680],[718,2771,21.4,30.3],[1020,2771,32.9,40.4],[460,2771,14.9,18.6],[272,2771,8.7,10.9],[346,2771,11.1,14.0]], rings: [[[-95.9764,41.2126],[-95.9759,41.2197],[-95.9758,41.2247],[-95.9626,41.2269],[-95.9601,41.2273],[-95.9566,41.2276],[-95.9541,41.227],[-95.957,41.2224],[-95.9569,41.2197],[-95.9531,41.2123],[-95.9514,41.2087],[-95.9505,41.2056],[-95.9673,41.2054],[-95.9671,41.2123],[-95.9689,41.2125],[-95.97,41.2105],[-95.9749,41.2073],[-95.9767,41.2055],[-95.9779,41.2056],[-95.9768,41.2077]]] },
+  { id: "31055003200", tract: "32", values: [[360,2420,129,519],[103,1352,104,284],[347,1000,125,131],[307,1000,105,131],[193,1000,111,131],[466,1376,159,229],[722,2423,201,521],[547,1786,25.6,35.8],[655,1786,33.0,40.6],[288,1786,14.4,17.8],[164,1786,8.2,10.3],[261,1786,13.0,16.2]], rings: [[[-95.9541,41.227],[-95.954,41.2271],[-95.952,41.2263],[-95.947,41.2262],[-95.947,41.2197],[-95.9471,41.2122],[-95.9471,41.2056],[-95.9505,41.2056],[-95.9514,41.2087],[-95.9531,41.2123],[-95.9569,41.2197],[-95.957,41.2224]]] },
+  { id: "31055003300", tract: "33", values: [[558,2320,466,442],[72,967,58,264],[161,597,70,84],[75,597,60,84],[49,597,46,84],[411,1155,167,207],[590,2312,214,443],[511,1478,29.7,39.1],[565,1478,34.5,41.9],[273,1478,16.5,20.5],[149,1478,9.0,11.3],[197,1478,12.0,14.9]], rings: [[[-95.9542,41.2355],[-95.9539,41.2392],[-95.9538,41.2453],[-95.9539,41.2488],[-95.9477,41.2488],[-95.947,41.249],[-95.9446,41.2482],[-95.9422,41.2482],[-95.9408,41.2483],[-95.9401,41.2503],[-95.9372,41.2503],[-95.9373,41.2494],[-95.9422,41.2447],[-95.9484,41.2397],[-95.9491,41.2387],[-95.9506,41.2355],[-95.9522,41.2296],[-95.954,41.2271],[-95.9541,41.227],[-95.9566,41.2276],[-95.9601,41.2273],[-95.9574,41.2282],[-95.956,41.2296]]] },
+  { id: "31055003401", tract: "34.01", values: [[1333,3775,225,445],[194,1970,111,246],[557,1548,154,172],[111,1548,56,172],[68,1548,58,172],[413,2354,132,265],[466,3744,192,452],[648,2806,19.3,27.2],[979,2806,31.4,38.6],[488,2806,15.5,19.5],[289,2806,9.2,11.5],[334,2806,10.6,13.4]], rings: [[[-95.9758,41.2415],[-95.9698,41.2415],[-95.9665,41.2358],[-95.9663,41.2348],[-95.9656,41.2338],[-95.9642,41.2303],[-95.9639,41.2293],[-95.9626,41.2269],[-95.9758,41.2247],[-95.9758,41.227]]] },
+  { id: "31055003402", tract: "34.02", values: [[92,2853,61,592],[31,1527,33,236],[267,1003,95,112],[20,1003,19,112],[65,1003,46,112],[304,1863,180,318],[574,2885,219,594],[277,1882,11.8,18.0],[636,1882,30.2,37.6],[286,1882,13.3,17.0],[181,1882,8.5,10.7],[177,1882,8.2,10.7]], rings: [[[-95.9698,41.2415],[-95.9643,41.2415],[-95.9643,41.2379],[-95.9603,41.2379],[-95.9603,41.2366],[-95.9578,41.2365],[-95.9545,41.2362],[-95.9542,41.2355],[-95.956,41.2296],[-95.9574,41.2282],[-95.9601,41.2273],[-95.9626,41.2269],[-95.9639,41.2293],[-95.9642,41.2303],[-95.9656,41.2338],[-95.9663,41.2348],[-95.9665,41.2358]]] },
+  { id: "31055003500", tract: "35", values: [[711,4314,349,896],[21,2469,25,332],[616,1954,159,236],[130,1954,79,236],[128,1954,55,236],[397,2766,175,304],[487,4300,242,896],[516,3532,12.1,17.5],[1180,3532,29.9,36.9],[526,3532,13.2,16.8],[339,3532,8.5,10.7],[353,3532,8.9,11.3]], rings: [[[-96.0047,41.2379],[-96.0021,41.2379],[-95.9993,41.2381],[-95.9952,41.2408],[-95.9924,41.2413],[-95.9902,41.2415],[-95.9758,41.2415],[-95.9758,41.227],[-95.9786,41.227],[-95.9784,41.2286],[-95.9786,41.2305],[-95.983,41.2306],[-95.9902,41.2306],[-95.9902,41.227],[-95.9951,41.227],[-95.9951,41.2306],[-96.0047,41.2306]]] },
+  { id: "31055003600", tract: "36", values: [[203,4075,102,407],[45,2551,37,311],[391,2014,120,140],[110,2014,72,140],[87,2014,61,140],[74,2929,68,282],[203,4074,120,408],[253,3373,5.8,9.6],[1046,3373,27.8,34.5],[432,3373,11.0,14.5],[300,3373,7.9,9.9],[236,3373,6.1,7.9]], rings: [[[-96.0143,41.2487],[-96.0048,41.2487],[-95.9979,41.2485],[-95.9902,41.2488],[-95.9879,41.2488],[-95.9888,41.2467],[-95.9922,41.2432],[-95.9924,41.2413],[-95.9952,41.2408],[-95.9993,41.2381],[-96.0021,41.2379],[-96.0047,41.2379],[-96.0096,41.2379],[-96.0096,41.2451],[-96.0144,41.2453]]] },
+  { id: "31055003700", tract: "37", values: [[84,2271,57,322],[63,1428,100,235],[206,1136,96,187],[15,1136,25,187],[67,1136,79,187],[91,1802,90,266],[106,2243,110,322],[156,1898,6.4,10.3],[583,1898,27.5,33.9],[243,1898,11.3,14.3],[173,1898,8.1,10.1],[144,1898,6.6,8.5]], rings: [[[-95.9879,41.2488],[-95.9758,41.2488],[-95.9758,41.2415],[-95.9902,41.2415],[-95.9924,41.2413],[-95.9922,41.2432],[-95.9888,41.2467]]] },
+  { id: "31055003800", tract: "38", values: [[515,3223,219,525],[104,1776,116,364],[395,1505,132,215],[151,1505,104,215],[125,1505,78,215],[396,2632,206,382],[375,3232,188,523],[493,2865,13.9,20.5],[960,2865,29.9,37.1],[438,2865,13.4,17.1],[281,2865,8.7,11.0],[324,2865,10.0,12.6]], rings: [[[-95.9758,41.2488],[-95.9662,41.2488],[-95.9631,41.2488],[-95.9625,41.2479],[-95.9614,41.2488],[-95.9539,41.2488],[-95.9538,41.2453],[-95.9539,41.2392],[-95.9542,41.2355],[-95.9545,41.2362],[-95.9578,41.2365],[-95.9603,41.2366],[-95.9603,41.2379],[-95.9643,41.2379],[-95.9643,41.2415],[-95.9698,41.2415],[-95.9758,41.2415]]] },
+  { id: "31055003900", tract: "39", values: [[488,2286,284,476],[63,1346,48,349],[331,946,126,129],[106,946,66,129],[62,946,39,129],[266,1332,127,245],[636,2269,259,472],[369,1693,17.4,26.5],[625,1693,33.0,40.7],[291,1693,15.2,19.2],[164,1693,8.7,10.9],[146,1693,7.7,9.7]], rings: [[[-95.9614,41.2524],[-95.947,41.2524],[-95.947,41.249],[-95.9477,41.2488],[-95.9539,41.2488],[-95.9614,41.2488]]] },
+  { id: "31055004000", tract: "40", values: [[906,3280,411,513],[84,2138,103,342],[953,2272,285,231],[357,2272,153,231],[54,2272,51,231],[220,2302,145,314],[241,3256,164,517],[577,2974,16.3,22.8],[1038,2974,31.3,38.3],[517,2974,15.4,19.4],[303,2974,9.1,11.4],[309,2974,9.3,11.6]], rings: [[[-95.9616,41.2597],[-95.9566,41.2598],[-95.9469,41.2598],[-95.947,41.2524],[-95.9614,41.2524],[-95.9614,41.2567]]] },
+  { id: "31055004200", tract: "42", values: [[242,1313,97,221],[83,1002,61,208],[334,730,130,130],[98,730,55,130],[146,730,96,130],[81,1064,64,193],[256,1333,162,223],[181,1161,12.5,19.1],[409,1161,31.6,39.1],[187,1161,14.1,18.2],[109,1161,8.4,10.6],[84,1161,6.3,8.1]], rings: [[[-95.9664,41.2597],[-95.9616,41.2597],[-95.9614,41.2567],[-95.9614,41.2524],[-95.9614,41.2488],[-95.9625,41.2479],[-95.9631,41.2488],[-95.9662,41.2488],[-95.9661,41.256]]] },
+  { id: "31055004300", tract: "43", values: [[510,3072,149,264],[14,1921,22,271],[759,1917,215,182],[285,1917,137,182],[74,1917,52,182],[205,2410,220,272],[328,3164,222,275],[329,2763,9.5,14.8],[973,2763,31.7,39.0],[417,2763,13.2,17.1],[254,2763,8.2,10.3],[166,2763,5.3,6.7]], rings: [[[-95.9758,41.2597],[-95.9746,41.2597],[-95.9664,41.2597],[-95.9661,41.256],[-95.9662,41.2488],[-95.9758,41.2488]]] },
+  { id: "31055004400", tract: "44", values: [[160,1307,65,187],[5,928,8,164],[263,775,91,101],[84,775,44,101],[44,775,42,101],[75,901,60,149],[60,1282,35,188],[114,1082,8.5,12.7],[348,1082,28.9,35.5],[155,1082,12.7,16.0],[101,1082,8.2,10.3],[79,1082,6.5,8.3]], rings: [[[-95.9854,41.2597],[-95.9758,41.2597],[-95.9758,41.2488],[-95.9879,41.2488],[-95.9902,41.2488],[-95.9903,41.2561],[-95.9854,41.2561]]] },
+  { id: "31055004500", tract: "45", values: [[339,3189,131,306],[109,1908,76,276],[663,1728,174,161],[117,1728,82,161],[74,1728,59,161],[68,2310,82,255],[166,3195,94,306],[212,2654,6.3,9.9],[815,2654,27.4,34.0],[334,2654,11.0,14.1],[239,2654,8.0,10.0],[212,2654,7.0,9.0]], rings: [[[-95.9951,41.2597],[-95.9854,41.2597],[-95.9854,41.2561],[-95.9903,41.2561],[-95.9902,41.2488],[-95.9979,41.2485],[-96.0048,41.2487],[-96.0048,41.2524],[-95.9959,41.2524],[-95.996,41.2531],[-95.9951,41.2578]]] },
+  { id: "31055004600", tract: "46", values: [[164,2494,92,372],[26,1539,31,239],[230,1153,104,203],[49,1153,49,203],[90,1153,75,203],[59,1808,66,327],[70,2480,77,378],[131,1866,5.6,8.8],[564,1866,27.1,33.6],[218,1866,10.3,13.1],[160,1866,7.7,9.6],[144,1866,6.8,8.7]], rings: [[[-96.0239,41.256],[-96.0157,41.256],[-96.0146,41.2558],[-96.005,41.2566],[-96.0049,41.2596],[-95.9951,41.2597],[-95.9951,41.2578],[-95.996,41.2531],[-95.9959,41.2524],[-96.0048,41.2524],[-96.0048,41.2487],[-96.0143,41.2487],[-96.0239,41.2488]]] },
+  { id: "31055004700", tract: "47", values: [[80,2272,51,277],[52,1667,31,166],[155,825,59,88],[9,825,11,88],[10,825,12,88],[20,1494,41,161],[76,3018,50,280],[153,2431,4.9,8.3],[797,2431,29.4,36.3],[311,2431,10.9,14.7],[221,2431,8.1,10.2],[153,2431,5.5,7.3]], rings: [[[-96.0239,41.2596],[-96.0191,41.2596],[-96.0191,41.2633],[-96.0163,41.2669],[-96.0143,41.2669],[-96.0143,41.2678],[-96.0107,41.2671],[-96.0098,41.2651],[-96.0053,41.265],[-96.0041,41.2681],[-96.0022,41.2691],[-96.0019,41.2705],[-95.9951,41.2705],[-95.9951,41.2597],[-96.0049,41.2596],[-96.005,41.2566],[-96.0146,41.2558],[-96.0157,41.256],[-96.0239,41.256]]] },
+  { id: "31055004800", tract: "48", values: [[554,4020,284,558],[77,2600,69,461],[484,2191,173,342],[150,2191,103,342],[68,2191,62,342],[46,2951,79,450],[110,4020,107,558],[322,3390,7.5,11.9],[1075,3390,28.3,35.2],[454,3390,11.8,15.2],[312,3390,8.2,10.3],[258,3390,6.7,8.6]], rings: [[[-95.9951,41.2705],[-95.9951,41.2731],[-95.9854,41.2731],[-95.9857,41.2669],[-95.9857,41.2632],[-95.9854,41.2597],[-95.9951,41.2597]]] },
+  { id: "31055004900", tract: "49", values: [[1666,4789,803,1180],[88,2936,89,640],[883,2101,315,248],[407,2101,209,248],[149,2101,114,248],[355,2963,247,433],[444,4789,261,1180],[706,3736,16.3,21.8],[1293,3736,31.4,38.0],[628,3736,15.0,18.7],[385,3736,9.3,11.5],[392,3736,9.4,11.7]], rings: [[[-95.9854,41.2731],[-95.9835,41.2732],[-95.9773,41.2731],[-95.9772,41.2722],[-95.9749,41.2732],[-95.9661,41.2731],[-95.9661,41.2728],[-95.9661,41.27],[-95.9674,41.2696],[-95.9665,41.2679],[-95.9751,41.2679],[-95.9751,41.2613],[-95.9746,41.2597],[-95.9758,41.2597],[-95.9854,41.2597],[-95.9857,41.2632],[-95.9857,41.2669]]] },
+  { id: "31055005000", tract: "50", values: [[807,3660,361,629],[205,2342,231,451],[702,1793,192,267],[141,1793,79,267],[83,1793,76,267],[166,2197,139,460],[336,3629,181,622],[497,3088,12.9,20.0],[1078,3088,31.3,38.7],[522,3088,14.7,19.3],[315,3088,9.1,11.4],[256,3088,7.3,9.2]], rings: [[[-95.9665,41.2679],[-95.9615,41.268],[-95.9616,41.2597],[-95.9664,41.2597],[-95.9746,41.2597],[-95.9751,41.2613],[-95.9751,41.2679]]] },
+  { id: "31055005100", tract: "51", values: [[648,2388,244,353],[122,1457,77,263],[431,997,151,145],[128,997,78,145],[58,997,67,145],[54,1571,53,323],[186,2428,140,355],[331,1848,14.7,21.1],[649,1848,31.6,38.6],[301,1848,14.5,18.2],[188,1848,9.1,11.3],[188,1848,9.0,11.3]], rings: [[[-95.9661,41.2728],[-95.9566,41.2729],[-95.9565,41.2679],[-95.9566,41.2598],[-95.9616,41.2597],[-95.9615,41.268],[-95.9665,41.2679],[-95.9674,41.2696],[-95.9661,41.27]]] },
+  { id: "31055005200", tract: "52", values: [[662,1730,283,299],[123,790,75,169],[170,518,78,68],[43,518,35,68],[30,518,32,68],[368,1002,151,196],[216,1730,82,299],[471,1092,38.0,48.0],[450,1092,37.4,45.0],[229,1092,18.9,23.1],[132,1092,10.9,13.5],[192,1092,16.0,19.3]], rings: [[[-95.9566,41.2815],[-95.9566,41.2729],[-95.9661,41.2728],[-95.9661,41.2731],[-95.9661,41.2814]]] },
+  { id: "31055005300", tract: "53", values: [[1295,2832,425,459],[101,896,90,174],[693,954,166,111],[155,954,68,111],[224,954,74,111],[294,1280,119,181],[186,2832,79,459],[680,1700,35.0,44.8],[643,1700,34.2,41.3],[337,1700,18.0,21.8],[209,1700,11.1,13.7],[352,1700,18.8,22.8]], rings: [[[-95.9721,41.2887],[-95.9566,41.2887],[-95.9566,41.2815],[-95.9661,41.2814],[-95.9661,41.2731],[-95.9749,41.2732],[-95.9772,41.2722],[-95.9773,41.2731],[-95.978,41.2741],[-95.9767,41.2742],[-95.9757,41.2778],[-95.9758,41.2814],[-95.9723,41.2814],[-95.9723,41.2839]]] },
+  { id: "31055005400", tract: "54", values: [[590,3494,421,557],[298,2133,161,463],[646,1259,291,257],[113,1259,73,257],[42,1259,41,257],[328,2078,262,447],[630,3494,373,557],[620,2247,24.4,31.1],[840,2247,34.0,40.7],[407,2247,16.2,19.9],[245,2247,9.7,12.1],[301,2247,12.1,14.8]], rings: [[[-95.9835,41.281],[-95.983,41.2817],[-95.983,41.2831],[-95.9806,41.2831],[-95.9806,41.2887],[-95.9721,41.2887],[-95.9723,41.2839],[-95.9723,41.2814],[-95.9758,41.2814],[-95.9757,41.2778],[-95.9767,41.2742],[-95.978,41.2741],[-95.9773,41.2731],[-95.9835,41.2732]]] },
+  { id: "31055005500", tract: "55", values: [[874,5359,736,842],[45,3063,49,594],[373,2051,194,288],[50,2051,48,288],[179,2051,128,288],[225,3732,169,621],[282,5349,157,822],[473,4081,9.0,14.6],[1290,4081,28.3,35.2],[584,4081,12.4,16.2],[392,4081,8.5,10.7],[339,4081,7.2,9.4]], rings: [[[-96.0048,41.2777],[-96.0048,41.2832],[-95.995,41.2832],[-95.9932,41.2832],[-95.9903,41.2815],[-95.9852,41.2815],[-95.9835,41.281],[-95.9835,41.2732],[-95.9854,41.2731],[-95.9951,41.2731],[-95.9951,41.2705],[-96.0019,41.2705],[-96.0048,41.2705]]] },
+  { id: "31055005600", tract: "56", values: [[340,3824,147,489],[74,2499,62,519],[362,1766,138,253],[68,1766,46,253],[137,1766,59,253],[258,3104,155,467],[302,3808,184,490],[379,3158,9.8,14.9],[1045,3158,29.9,36.6],[464,3158,12.9,16.6],[306,3158,8.6,10.8],[281,3158,7.9,10.1]], rings: [[[-96.0239,41.2976],[-96.0238,41.3067],[-96.0136,41.3067],[-96.0124,41.3067],[-96.0118,41.3031],[-96.0143,41.3031],[-96.0143,41.2995],[-96.0143,41.2959],[-96.0143,41.2923],[-96.0131,41.2914],[-96.0143,41.2896],[-96.0144,41.285],[-96.0048,41.285],[-96.0048,41.2832],[-96.0048,41.2777],[-96.0144,41.2778],[-96.0143,41.2814],[-96.0239,41.2814],[-96.0239,41.2851],[-96.0239,41.2923],[-96.0238,41.2959]]] },
+  { id: "31055005700", tract: "57", values: [[557,4513,334,487],[180,2590,113,435],[657,2186,212,261],[247,2186,105,261],[194,2186,125,261],[224,3131,114,296],[245,4477,126,488],[643,3330,16.1,22.7],[1152,3330,31.2,38.4],[576,3330,15.4,19.3],[353,3330,9.4,11.8],[363,3330,9.8,12.2]], rings: [[[-96.0143,41.2959],[-96.0095,41.2959],[-96.0095,41.2923],[-95.9999,41.2923],[-95.9999,41.2959],[-95.9951,41.2959],[-95.995,41.2832],[-96.0048,41.2832],[-96.0048,41.285],[-96.0144,41.285],[-96.0143,41.2896],[-96.0131,41.2914],[-96.0143,41.2923]]] },
+  { id: "31055005800", tract: "58", values: [[846,4423,546,788],[75,2384,78,465],[528,1830,207,285],[206,1830,140,285],[54,1830,49,285],[545,2944,309,481],[163,4423,86,788],[589,3325,14.5,21.2],[1184,3325,31.9,39.4],[499,3325,13.3,16.8],[326,3325,8.7,11.0],[336,3325,8.9,11.2]], rings: [[[-95.9951,41.2959],[-95.995,41.2996],[-95.9855,41.2996],[-95.9855,41.2924],[-95.9855,41.2887],[-95.9806,41.2887],[-95.9806,41.2831],[-95.983,41.2831],[-95.983,41.2817],[-95.9835,41.281],[-95.9852,41.2815],[-95.9903,41.2815],[-95.9932,41.2832],[-95.995,41.2832]]] },
+  { id: "31055005901", tract: "59.01", values: [[910,2641,341,521],[110,1214,61,275],[472,914,151,148],[99,914,53,148],[90,914,50,148],[421,1551,224,288],[528,2790,226,633],[631,1706,32.5,41.4],[653,1706,34.6,42.1],[341,1706,18.0,21.9],[212,1706,11.1,13.7],[312,1706,16.7,20.0]], rings: [[[-95.9855,41.2996],[-95.9802,41.2995],[-95.9722,41.2996],[-95.9721,41.2887],[-95.9806,41.2887],[-95.9855,41.2887],[-95.9855,41.2924]]] },
+  { id: "31055005902", tract: "59.02", values: [[485,2245,226,383],[87,959,52,160],[296,760,116,107],[110,760,59,107],[112,760,60,107],[361,1334,140,199],[450,2245,176,383],[510,1610,27.1,36.7],[628,1610,35.3,42.7],[290,1610,16.2,20.0],[187,1610,10.4,13.0],[254,1610,14.2,17.5]], rings: [[[-95.9722,41.2996],[-95.9638,41.2995],[-95.9566,41.2996],[-95.9566,41.2891],[-95.9566,41.2887],[-95.9721,41.2887]]] },
+  { id: "31055006000", tract: "60", values: [[1324,4474,458,939],[171,2227,100,523],[722,1439,309,274],[137,1439,99,274],[231,1439,137,274],[676,2566,339,495],[1153,4461,630,942],[1118,2780,36.1,44.4],[1098,2780,36.1,43.1],[581,2780,19.0,22.9],[350,2780,11.4,14.1],[509,2780,16.7,20.1]], rings: [[[-95.9848,41.3067],[-95.9758,41.3067],[-95.97,41.3067],[-95.9688,41.3072],[-95.9662,41.3063],[-95.9604,41.3035],[-95.9565,41.3029],[-95.9566,41.2996],[-95.9638,41.2995],[-95.9722,41.2996],[-95.9802,41.2995],[-95.9855,41.2996],[-95.9854,41.3067]]] },
+  { id: "31055006101", tract: "61.01", values: [[1243,2748,626,670],[167,1190,101,234],[512,962,173,146],[213,962,118,146],[105,962,59,146],[365,1526,145,277],[420,2742,151,670],[673,1775,34.2,42.0],[690,1775,35.4,42.6],[355,1775,18.0,22.0],[220,1775,11.1,13.8],[335,1775,17.1,20.8]], rings: [[[-95.9852,41.3222],[-95.9803,41.3247],[-95.976,41.3261],[-95.9757,41.326],[-95.9758,41.3256],[-95.9758,41.3158],[-95.9758,41.3067],[-95.9848,41.3067],[-95.9849,41.3104],[-95.9878,41.3104],[-95.9878,41.3111],[-95.9854,41.3122],[-95.9854,41.3149]]] },
+  { id: "31055006102", tract: "61.02", values: [[1411,4464,510,636],[176,1760,108,234],[780,1597,245,192],[134,1597,97,192],[72,1597,42,192],[220,2303,113,252],[486,4499,218,637],[979,2845,30.8,38.2],[1055,2845,33.7,40.7],[560,2845,17.8,21.5],[347,2845,10.9,13.6],[518,2845,16.5,20.0]], rings: [[[-95.9757,41.326],[-95.9733,41.326],[-95.9733,41.3274],[-95.969,41.328],[-95.9669,41.3273],[-95.9674,41.3269],[-95.9676,41.3259],[-95.9667,41.3246],[-95.9662,41.3212],[-95.9661,41.3121],[-95.9566,41.3121],[-95.9566,41.3067],[-95.9565,41.3029],[-95.9604,41.3035],[-95.9662,41.3063],[-95.9688,41.3072],[-95.97,41.3067],[-95.9758,41.3067],[-95.9758,41.3158],[-95.9758,41.3256]]] },
+  { id: "31055006202", tract: "62.02", values: [[1725,5299,457,834],[251,2399,113,418],[670,1832,164,165],[154,1832,98,165],[116,1832,68,165],[308,3082,166,373],[528,5299,214,834],[774,3411,19.6,25.8],[1190,3411,31.4,38.4],[587,3411,15.5,19.0],[382,3411,10.1,12.5],[491,3411,13.0,16.0]], rings: [[[-95.9638,41.3432],[-95.9617,41.3409],[-95.9566,41.3229],[-95.9565,41.3221],[-95.9565,41.3176],[-95.9566,41.3121],[-95.9661,41.3121],[-95.9662,41.3212],[-95.9667,41.3246],[-95.9676,41.3259],[-95.9674,41.3269],[-95.9669,41.3273],[-95.969,41.328],[-95.9733,41.3274],[-95.9733,41.3329],[-95.9712,41.3333],[-95.9715,41.3345],[-95.9697,41.3348],[-95.9719,41.3435]]] },
+  { id: "31055006301", tract: "63.01", values: [[598,2837,261,405],[119,1423,95,271],[638,1476,242,248],[346,1476,113,248],[191,1476,93,248],[374,1963,194,277],[188,2837,99,405],[451,2050,18.9,25.6],[730,2050,32.0,39.0],[314,2050,13.7,16.9],[223,2050,9.7,12.1],[326,2050,14.2,17.5]], rings: [[[-96.0047,41.3321],[-95.9978,41.3319],[-95.997,41.3306],[-95.9947,41.3302],[-95.9951,41.3282],[-95.9924,41.3282],[-95.9926,41.3248],[-95.9889,41.3248],[-95.9888,41.3213],[-95.9862,41.3217],[-95.9852,41.3222],[-95.9854,41.3149],[-95.9854,41.3122],[-95.9878,41.3111],[-95.9878,41.3104],[-96.0046,41.3104],[-96.0046,41.3176]]] },
+  { id: "31055006302", tract: "63.02", values: [[493,4811,242,556],[225,2363,127,419],[631,1652,205,192],[263,1652,139,192],[132,1652,124,192],[693,3021,205,290],[338,4821,167,554],[822,3289,21.1,28.8],[1227,3289,33.5,41.0],[503,3289,13.6,17.0],[332,3289,9.0,11.3],[513,3289,14.0,17.3]], rings: [[[-96.0118,41.3031],[-96.0113,41.3042],[-96.0059,41.3052],[-96.0046,41.3062],[-96.0046,41.3104],[-95.9878,41.3104],[-95.9849,41.3104],[-95.9848,41.3067],[-95.9854,41.3067],[-95.9855,41.2996],[-95.995,41.2996],[-96.0047,41.2995],[-96.0143,41.2995],[-96.0143,41.3031]]] },
+  { id: "31055006303", tract: "63.03", values: [[384,3025,235,441],[217,1730,123,248],[283,1076,132,117],[111,1076,114,117],[64,1076,56,117],[725,2026,320,260],[473,3025,240,441],[575,2108,23.6,31.1],[822,2108,35.5,42.7],[384,2108,16.4,20.2],[230,2108,9.8,12.2],[270,2108,11.6,14.2]], rings: [[[-96.0143,41.2995],[-96.0047,41.2995],[-95.995,41.2996],[-95.9951,41.2959],[-95.9999,41.2959],[-95.9999,41.2923],[-96.0095,41.2923],[-96.0095,41.2959],[-96.0143,41.2959]]] },
+  { id: "31055006400", tract: "64", values: [[198,4821,151,528],[184,2908,204,476],[852,2533,311,304],[93,2533,71,304],[166,2533,191,304],[256,3525,130,442],[900,4821,412,528],[403,3762,9.0,12.6],[1223,3762,29.1,35.8],[515,3762,12.2,15.3],[346,3762,8.2,10.2],[324,3762,7.6,9.7]], rings: [[[-96.0239,41.2633],[-96.0238,41.2723],[-96.0239,41.2778],[-96.0239,41.2814],[-96.0143,41.2814],[-96.0144,41.2778],[-96.0048,41.2777],[-96.0048,41.2705],[-96.0019,41.2705],[-96.0022,41.2691],[-96.0041,41.2681],[-96.0053,41.265],[-96.0098,41.2651],[-96.0107,41.2671],[-96.0143,41.2678],[-96.0143,41.2669],[-96.0163,41.2669],[-96.0191,41.2633],[-96.0191,41.2596],[-96.0239,41.2596]]] },
+  { id: "31055006503", tract: "65.03", values: [[390,2778,268,328],[84,1564,56,275],[179,1106,77,131],[34,1106,25,131],[20,1106,23,131],[34,1965,46,264],[115,2778,81,328],[238,2107,9.2,13.4],[657,2107,27.8,34.5],[282,2107,11.8,15.0],[200,2107,8.5,10.5],[232,2107,9.7,12.3]], rings: [[[-96.0526,41.3067],[-96.0526,41.3131],[-96.0499,41.3118],[-96.0464,41.3105],[-96.0461,41.311],[-96.0423,41.3126],[-96.0334,41.3127],[-96.0238,41.3127],[-96.0238,41.3067],[-96.0239,41.2976],[-96.0325,41.3019],[-96.0336,41.3027],[-96.0342,41.3021],[-96.0327,41.2991],[-96.0365,41.2966],[-96.0372,41.2964],[-96.0382,41.2975],[-96.0404,41.2982],[-96.0526,41.2984]]] },
+  { id: "31055006504", tract: "65.04", values: [[990,3701,949,920],[12,1723,20,271],[606,1443,232,221],[157,1443,96,221],[241,1443,123,221],[96,2437,69,392],[316,3709,240,920],[353,2617,11.2,16.2],[817,2617,27.9,34.6],[377,2617,12.7,16.2],[259,2617,8.8,11.1],[327,2617,11.0,14.1]], rings: [[[-96.0526,41.2955],[-96.0526,41.2984],[-96.0404,41.2982],[-96.0382,41.2975],[-96.0372,41.2964],[-96.0365,41.2966],[-96.0327,41.2991],[-96.0342,41.3021],[-96.0336,41.3027],[-96.0325,41.3019],[-96.0239,41.2976],[-96.0238,41.2959],[-96.0239,41.2923],[-96.0239,41.2851],[-96.0478,41.2851],[-96.0526,41.2851],[-96.0526,41.2883],[-96.0531,41.2912]]] },
+  { id: "31055006505", tract: "65.05", values: [[155,1728,57,148],[71,812,31,117],[305,792,81,54],[180,792,59,54],[99,792,47,54],[145,1405,80,118],[41,1728,41,148],[175,1520,9.4,13.9],[485,1520,28.5,35.6],[172,1520,10.0,12.8],[135,1520,8.0,10.0],[199,1520,11.5,14.9]], rings: [[[-96.0238,41.3357],[-96.0047,41.3358],[-96.0047,41.3321],[-96.0046,41.3176],[-96.0142,41.3176],[-96.0195,41.3178],[-96.0238,41.3194],[-96.0239,41.3248]]] },
+  { id: "31055006506", tract: "65.06", values: [[1125,3326,367,362],[113,1367,75,207],[618,1430,150,202],[244,1430,147,202],[129,1430,80,202],[483,2495,126,320],[155,3326,79,362],[833,2984,24.0,31.9],[1065,2984,32.3,39.2],[507,2984,15.3,18.7],[331,2984,9.9,12.3],[543,2984,16.4,20.1]], rings: [[[-96.0238,41.3127],[-96.0238,41.3194],[-96.0195,41.3178],[-96.0142,41.3176],[-96.0046,41.3176],[-96.0046,41.3104],[-96.0046,41.3062],[-96.0059,41.3052],[-96.0113,41.3042],[-96.0118,41.3031],[-96.0124,41.3067],[-96.0136,41.3067],[-96.0238,41.3067]]] },
+  { id: "31055006603", tract: "66.03", values: [[766,3163,252,880],[61,1406,46,311],[645,1418,185,158],[201,1418,95,158],[123,1418,83,158],[73,1916,64,274],[369,3163,194,880],[520,2046,21.8,29.3],[716,2046,31.4,38.5],[393,2046,17.3,21.3],[233,2046,10.2,12.7],[282,2046,12.4,15.3]], rings: [[[-96.0478,41.2851],[-96.0239,41.2851],[-96.0239,41.2814],[-96.0239,41.2778],[-96.0351,41.2778],[-96.0458,41.2779],[-96.0473,41.2801]]] },
+  { id: "31055006604", tract: "66.04", values: [[255,3712,187,410],[21,2146,23,250],[456,1714,145,176],[173,1714,76,176],[231,1714,89,176],[136,2881,76,329],[202,3719,90,411],[373,3111,9.9,14.4],[1024,3111,29.6,36.4],[448,3111,12.7,16.2],[296,3111,8.5,10.6],[289,3111,8.2,10.5]], rings: [[[-96.0458,41.2779],[-96.0351,41.2778],[-96.0239,41.2778],[-96.0238,41.2723],[-96.0239,41.2633],[-96.0363,41.2633],[-96.0403,41.2687],[-96.0411,41.2706],[-96.0441,41.2724],[-96.0435,41.2756]]] },
+  { id: "31055006605", tract: "66.05", values: [[179,2696,97,329],[19,1712,20,334],[739,1721,219,165],[309,1721,167,165],[201,1721,151,165],[86,2134,84,247],[235,2696,138,329],[255,2870,7.2,11.0],[936,2870,29.2,36.4],[367,2870,11.2,14.5],[261,2870,8.0,10.1],[261,2870,7.9,10.4]], rings: [[[-96.0621,41.2778],[-96.0526,41.2778],[-96.0525,41.2633],[-96.0621,41.2634]]] },
+  { id: "31055006606", tract: "66.06", values: [[652,2878,232,524],[119,1509,68,255],[626,1310,173,202],[35,1310,31,202],[56,1310,36,202],[185,1888,123,344],[156,2999,102,521],[356,2279,12.8,18.8],[784,2279,30.9,38.0],[371,2279,14.4,18.4],[232,2279,9.1,11.4],[221,2279,8.6,10.9]], rings: [[[-96.0526,41.2851],[-96.0478,41.2851],[-96.0473,41.2801],[-96.0458,41.2779],[-96.0435,41.2756],[-96.0441,41.2724],[-96.0411,41.2706],[-96.0403,41.2687],[-96.0363,41.2633],[-96.046,41.2633],[-96.0477,41.2634],[-96.0525,41.2633],[-96.0526,41.2778]]] },
+  { id: "31055006701", tract: "67.01", values: [[151,4012,75,619],[42,1953,30,231],[488,1767,134,167],[172,1767,86,167],[149,1767,77,167],[40,2702,47,349],[62,4002,43,621],[191,3083,4.8,7.9],[882,3083,25.4,32.0],[327,3083,9.2,12.0],[259,3083,7.5,9.4],[265,3083,7.5,9.8]], rings: [[[-96.0621,41.2634],[-96.0525,41.2633],[-96.0477,41.2634],[-96.046,41.2633],[-96.0363,41.2633],[-96.0239,41.2633],[-96.0239,41.2596],[-96.0239,41.256],[-96.0239,41.2488],[-96.0394,41.2488],[-96.0622,41.2488],[-96.0622,41.2527]]] },
+  { id: "31055006703", tract: "67.03", values: [[469,3444,366,422],[66,1944,65,376],[455,1446,144,140],[68,1446,58,140],[68,1446,49,140],[53,2221,69,283],[182,3449,100,422],[262,2408,8.9,13.4],[754,2408,28.0,34.9],[330,2408,12.0,15.4],[231,2408,8.5,10.7],[253,2408,9.2,11.8]], rings: [[[-96.1006,41.2631],[-96.091,41.2632],[-96.0858,41.2634],[-96.0825,41.2634],[-96.0762,41.2634],[-96.0766,41.2563],[-96.0776,41.2549],[-96.0836,41.2508],[-96.0851,41.2487],[-96.1007,41.2486],[-96.1006,41.257]]] },
+  { id: "31055006704", tract: "67.04", values: [[184,1839,92,248],[23,774,23,123],[349,845,95,73],[47,845,29,73],[37,845,27,73],[13,1330,39,132],[29,1864,36,257],[79,1518,3.9,6.9],[405,1518,23.5,29.9],[140,1518,8.0,10.5],[124,1518,7.3,9.2],[156,1518,9.0,11.8]], rings: [[[-96.0762,41.2634],[-96.0621,41.2634],[-96.0622,41.2527],[-96.0622,41.2488],[-96.0791,41.2488],[-96.0851,41.2487],[-96.0836,41.2508],[-96.0776,41.2549],[-96.0766,41.2563]]] },
+  { id: "31055006803", tract: "68.03", values: [[70,1775,52,222],[27,1035,33,126],[192,885,68,98],[96,885,82,98],[90,885,58,98],[42,1408,52,177],[53,1775,42,222],[112,1666,5.2,8.7],[480,1666,25.9,32.2],[182,1666,9.5,12.5],[145,1666,7.7,9.7],[162,1666,8.4,11.2]], rings: [[[-96.1007,41.2486],[-96.0851,41.2487],[-96.0858,41.2425],[-96.0866,41.2342],[-96.1007,41.234]]] },
+  { id: "31055006804", tract: "68.04", values: [[17,1755,18,175],[15,952,16,142],[54,649,37,82],[0,649,10,82],[8,649,12,82],[12,1182,38,143],[33,1755,27,175],[56,1183,3.7,6.1],[321,1183,24.1,30.2],[117,1183,8.7,11.3],[99,1183,7.4,9.3],[96,1183,7.0,9.2]], rings: [[[-96.0851,41.2487],[-96.0791,41.2488],[-96.0762,41.2475],[-96.0721,41.2438],[-96.0693,41.2435],[-96.0671,41.2422],[-96.0649,41.2421],[-96.0628,41.2411],[-96.0615,41.2396],[-96.0554,41.234],[-96.0581,41.2335],[-96.0603,41.2335],[-96.0649,41.2342],[-96.0724,41.2342],[-96.0814,41.2342],[-96.0866,41.2342],[-96.0858,41.2425]]] },
+  { id: "31055006805", tract: "68.05", values: [[141,3364,133,468],[26,1604,26,289],[303,1367,89,162],[27,1367,31,162],[33,1367,27,162],[19,2290,40,287],[32,3345,36,472],[133,2514,3.8,7.0],[684,2514,24.0,30.5],[254,2514,8.8,11.6],[211,2514,7.5,9.5],[224,2514,7.7,10.2]], rings: [[[-96.0791,41.2488],[-96.0622,41.2488],[-96.0394,41.2488],[-96.0408,41.2432],[-96.0426,41.2397],[-96.0414,41.2366],[-96.0388,41.2366],[-96.0388,41.2343],[-96.0431,41.2343],[-96.0527,41.2343],[-96.0554,41.234],[-96.0615,41.2396],[-96.0628,41.2411],[-96.0649,41.2421],[-96.0671,41.2422],[-96.0693,41.2435],[-96.0721,41.2438],[-96.0762,41.2475]]] },
+  { id: "31055006806", tract: "68.06", values: [[620,2291,267,244],[89,1358,49,218],[489,1190,156,115],[123,1190,64,115],[69,1190,52,115],[45,1583,66,222],[131,2308,75,244],[276,1941,11.5,17.1],[641,1941,29.6,36.6],[291,1941,13.3,16.9],[188,1941,8.7,10.9],[210,1941,9.5,12.2]], rings: [[[-96.0394,41.2488],[-96.0239,41.2488],[-96.0239,41.2433],[-96.0239,41.2345],[-96.0258,41.2343],[-96.0288,41.2343],[-96.0388,41.2343],[-96.0388,41.2366],[-96.0414,41.2366],[-96.0426,41.2397],[-96.0408,41.2432]]] },
+  { id: "31055006903", tract: "69.03", values: [[62,2507,47,211],[32,1409,21,146],[245,993,75,74],[24,993,19,74],[48,993,34,74],[75,1602,54,145],[60,2515,29,214],[150,1831,6.2,10.3],[568,1831,27.6,34.3],[227,1831,10.7,14.1],[161,1831,7.8,9.8],[146,1831,6.9,9.1]], rings: [[[-96.1007,41.234],[-96.0866,41.2342],[-96.0878,41.2268],[-96.0883,41.2252],[-96.0909,41.2215],[-96.1007,41.2215],[-96.1007,41.2292]]] },
+  { id: "31055006904", tract: "69.04", values: [[256,4155,162,420],[19,2189,23,256],[419,1641,140,109],[33,1641,31,109],[79,1641,45,109],[24,2748,45,275],[156,4106,78,438],[202,3059,5.2,8.3],[887,3059,25.9,32.3],[355,3059,10.2,13.0],[269,3059,7.8,9.8],[260,3059,7.5,9.6]], rings: [[[-96.0866,41.2342],[-96.0814,41.2342],[-96.0724,41.2342],[-96.0649,41.2342],[-96.0603,41.2335],[-96.0581,41.2335],[-96.0548,41.233],[-96.0573,41.2285],[-96.0575,41.2249],[-96.0589,41.224],[-96.0589,41.2234],[-96.0623,41.2234],[-96.0623,41.2216],[-96.0909,41.2215],[-96.0883,41.2252],[-96.0878,41.2268]]] },
+  { id: "31055006905", tract: "69.05", values: [[96,1615,48,123],[34,961,20,87],[180,706,60,60],[38,706,21,60],[40,706,24,60],[65,1173,46,91],[95,1620,59,124],[142,1392,7.9,12.4],[445,1392,28.6,35.5],[192,1392,12.1,15.6],[128,1392,8.2,10.3],[120,1392,7.5,9.8]], rings: [[[-96.0581,41.2335],[-96.0554,41.234],[-96.0527,41.2343],[-96.0431,41.2343],[-96.0431,41.2278],[-96.0432,41.2256],[-96.0431,41.2216],[-96.0623,41.2216],[-96.0623,41.2234],[-96.0589,41.2234],[-96.0589,41.224],[-96.0575,41.2249],[-96.0573,41.2285],[-96.0548,41.233]]] },
+  { id: "31055006906", tract: "69.06", values: [[163,3292,90,555],[61,1961,54,552],[344,1590,134,317],[108,1590,79,317],[153,1590,92,317],[64,2533,62,530],[59,3329,59,571],[233,2650,7.0,10.8],[845,2650,28.4,35.4],[344,2650,11.3,14.7],[238,2650,8.0,10.1],[231,2650,7.5,9.8]], rings: [[[-96.0431,41.2343],[-96.0388,41.2343],[-96.0288,41.2343],[-96.0258,41.2343],[-96.0239,41.2345],[-96.0239,41.2239],[-96.0239,41.2217],[-96.0252,41.2216],[-96.0431,41.2216],[-96.0432,41.2256],[-96.0431,41.2278]]] },
+  { id: "31055007001", tract: "70.01", values: [[1114,4452,348,751],[151,3150,80,501],[1377,2675,306,253],[443,2675,167,253],[185,2675,115,253],[248,2847,148,429],[594,5291,253,751],[745,4867,12.1,19.1],[1825,4867,33.6,41.4],[837,4867,14.9,19.6],[482,4867,8.8,11.0],[341,4867,6.2,7.8]], rings: [[[-96.0239,41.2488],[-96.0143,41.2487],[-96.0144,41.2453],[-96.0096,41.2451],[-96.0096,41.2379],[-96.0047,41.2379],[-96.0047,41.2306],[-96.0046,41.2238],[-96.0239,41.2239],[-96.0239,41.2345],[-96.0239,41.2433]]] },
+  { id: "31055007002", tract: "70.02", values: [[238,3391,196,431],[35,2108,38,277],[456,1486,180,178],[137,1486,115,178],[119,1486,90,178],[197,2346,99,262],[135,3366,107,435],[305,2771,8.8,13.7],[878,2771,28.2,35.4],[366,2771,11.6,14.9],[255,2771,8.1,10.3],[269,2771,8.5,10.9]], rings: [[[-96.0047,41.2306],[-95.9951,41.2306],[-95.9951,41.227],[-95.9902,41.227],[-95.9902,41.2306],[-95.983,41.2306],[-95.9786,41.2305],[-95.9784,41.2286],[-95.9786,41.227],[-95.9758,41.227],[-95.9758,41.2247],[-95.9833,41.2228],[-95.9903,41.2227],[-95.9942,41.2229],[-96.0039,41.2239],[-96.0046,41.2238]]] },
+  { id: "31055007003", tract: "70.03", values: [[177,2264,118,202],[26,1335,26,149],[212,948,82,94],[28,948,28,94],[56,948,33,94],[252,1592,103,140],[368,2264,124,202],[318,1868,14.3,19.9],[643,1868,30.9,38.0],[278,1868,13.4,16.6],[174,1868,8.3,10.3],[198,1868,9.5,11.8]], rings: [[[-96.0239,41.2217],[-96.0239,41.2239],[-96.0046,41.2238],[-96.0039,41.2239],[-95.9942,41.2229],[-95.9903,41.2227],[-95.9833,41.2228],[-95.9758,41.2247],[-95.9759,41.2197],[-95.9764,41.2126],[-96.0047,41.2125],[-96.0239,41.2125]]] },
+  { id: "31055007101", tract: "71.01", values: [[532,3280,328,524],[62,1413,72,316],[308,1220,121,179],[62,1220,48,179],[114,1220,65,179],[635,2250,235,334],[682,3280,226,524],[562,2592,18.3,25.5],[912,2592,31.7,39.0],[410,2592,14.3,17.5],[251,2592,8.6,10.8],[337,2592,11.5,14.5]], rings: [[[-96.0239,41.2125],[-96.0047,41.2125],[-95.9764,41.2126],[-95.9768,41.2077],[-95.9779,41.2056],[-95.9791,41.2055],[-95.9866,41.2053],[-96.0047,41.2052],[-96.0238,41.2053]]] },
+  { id: "31055007102", tract: "71.02", values: [[277,3568,178,689],[43,1717,40,255],[279,1225,107,111],[28,1225,31,111],[88,1225,68,111],[344,2295,173,292],[321,3568,179,689],[490,2736,15.0,21.2],[925,2736,30.5,37.5],[413,2736,13.4,16.8],[257,2736,8.4,10.4],[315,2736,10.2,12.9]], rings: [[[-96.0238,41.199],[-96.0238,41.2053],[-96.0047,41.2052],[-95.9866,41.2053],[-95.9791,41.2055],[-95.9779,41.2056],[-95.9767,41.2055],[-95.9769,41.2049],[-95.977,41.1945],[-95.9818,41.1944],[-95.9819,41.1908],[-95.9866,41.1908],[-96.0046,41.1907],[-96.0093,41.1907],[-96.0238,41.1907]]] },
+  { id: "31055007303", tract: "73.03", values: [[205,3026,185,395],[29,1419,30,229],[204,1234,98,132],[12,1234,20,132],[41,1234,32,132],[57,2264,51,239],[72,3044,53,403],[163,2433,5.5,8.1],[674,2433,24.5,30.8],[265,2433,9.7,12.2],[214,2433,7.9,9.9],[255,2433,9.1,11.8]], rings: [[[-96.0239,41.3932],[-96.0221,41.3932],[-96.0003,41.3931],[-95.9967,41.3932],[-95.9375,41.3931],[-95.9352,41.3844],[-95.9293,41.3749],[-95.9288,41.3701],[-95.931,41.3647],[-95.9355,41.3606],[-95.941,41.3575],[-95.9522,41.3535],[-95.9549,41.3518],[-95.9568,41.3492],[-95.9567,41.3458],[-95.9642,41.3447],[-95.967,41.3447],[-95.9772,41.3466],[-95.9821,41.3472],[-95.9892,41.3474],[-96.007,41.3461],[-96.01,41.3457],[-96.0139,41.3447],[-96.0238,41.3415],[-96.0238,41.375],[-96.0249,41.3755],[-96.0238,41.3769]]] },
+  { id: "31055007304", tract: "73.04", values: [[125,1416,56,162],[8,719,13,118],[154,657,61,78],[7,657,10,78],[42,657,23,78],[36,1159,40,147],[21,1431,22,166],[102,1161,7.2,10.5],[332,1161,25.4,31.9],[135,1161,10.2,13.0],[108,1161,8.3,10.4],[150,1161,11.5,14.4]], rings: [[[-96.0238,41.3415],[-96.0139,41.3447],[-96.01,41.3457],[-96.007,41.3461],[-95.9892,41.3474],[-95.9821,41.3472],[-95.9772,41.3466],[-95.967,41.3447],[-95.9642,41.3447],[-95.9638,41.3432],[-95.9719,41.3435],[-95.9697,41.3348],[-95.9715,41.3345],[-95.9712,41.3333],[-95.9733,41.3329],[-95.9733,41.3274],[-95.9733,41.326],[-95.9757,41.326],[-95.976,41.3261],[-95.9803,41.3247],[-95.9852,41.3222],[-95.9862,41.3217],[-95.9888,41.3213],[-95.9889,41.3248],[-95.9926,41.3248],[-95.9924,41.3282],[-95.9951,41.3282],[-95.9947,41.3302],[-95.997,41.3306],[-95.9978,41.3319],[-96.0047,41.3321],[-96.0047,41.3358],[-96.0238,41.3357]]] },
+  { id: "31055007309", tract: "73.09", values: [[570,4315,448,466],[40,2504,32,291],[438,1605,166,163],[0,1605,10,163],[46,1605,45,163],[121,2578,82,260],[196,4314,135,464],[410,3225,10.8,14.8],[1048,3225,29.2,36.0],[487,3225,13.6,16.7],[316,3225,8.8,11.0],[284,3225,7.9,9.8]], rings: [[[-96.1003,41.3357],[-96.0795,41.3357],[-96.0788,41.3325],[-96.0782,41.331],[-96.0769,41.3292],[-96.0721,41.3248],[-96.0744,41.3217],[-96.076,41.3212],[-96.0813,41.3212],[-96.0813,41.3175],[-96.091,41.3176],[-96.0946,41.3185],[-96.0954,41.3182],[-96.1005,41.3188]]] },
+  { id: "31055007310", tract: "73.10", values: [[233,3245,155,550],[162,2230,86,386],[400,1174,143,176],[7,1174,12,176],[0,1174,10,176],[95,2052,88,334],[162,3245,125,550],[304,2053,11.9,17.8],[698,2053,30.5,37.6],[333,2053,14.4,18.2],[211,2053,9.2,11.5],[191,2053,8.2,10.4]], rings: [[[-96.1005,41.3188],[-96.0954,41.3182],[-96.0946,41.3185],[-96.091,41.3176],[-96.0813,41.3175],[-96.0814,41.3138],[-96.0814,41.3066],[-96.0892,41.3067],[-96.1007,41.3066]]] },
+  { id: "31055007311", tract: "73.11", values: [[543,2809,315,469],[12,1314,16,227],[225,1127,102,246],[178,1127,205,246],[161,1127,206,246],[42,1684,57,279],[202,2854,210,477],[348,2319,12.7,17.5],[777,2319,30.2,36.9],[357,2319,13.8,17.1],[241,2319,9.4,11.6],[230,2319,8.9,11.1]], rings: [[[-96.0813,41.3175],[-96.0813,41.3212],[-96.076,41.3212],[-96.0744,41.3217],[-96.0721,41.3248],[-96.0692,41.3222],[-96.0701,41.3204],[-96.0706,41.3139],[-96.0709,41.3067],[-96.0814,41.3066],[-96.0814,41.3138]]] },
+  { id: "31055007312", tract: "73.12", values: [[339,2687,193,676],[1,1172,7,248],[680,1178,241,214],[209,1178,114,214],[86,1178,67,214],[188,1534,137,269],[144,2690,93,678],[354,1789,17.0,22.9],[624,1789,31.6,38.4],[299,1789,15.0,18.6],[197,1789,9.8,12.2],[233,1789,11.6,14.4]], rings: [[[-96.0692,41.3222],[-96.0678,41.3238],[-96.0627,41.3272],[-96.0573,41.3236],[-96.0548,41.3208],[-96.0534,41.318],[-96.053,41.3169],[-96.0522,41.3166],[-96.0525,41.3148],[-96.0526,41.3131],[-96.0526,41.3067],[-96.0709,41.3067],[-96.0706,41.3139],[-96.0701,41.3204]]] },
+  { id: "31055007315", tract: "73.15", values: [[58,5639,42,516],[42,3154,43,378],[435,2426,171,202],[42,2426,41,202],[70,2426,56,202],[234,4175,149,404],[255,5608,158,523],[382,4439,7.1,10.4],[1358,4439,27.5,33.9],[555,4439,11.2,14.1],[404,4439,8.1,10.1],[386,4439,7.6,9.8]], rings: [[[-96.139,41.3356],[-96.129,41.3356],[-96.1003,41.3357],[-96.1005,41.3188],[-96.1007,41.3066],[-96.1044,41.3066],[-96.1108,41.3066],[-96.1196,41.3066],[-96.1389,41.3066],[-96.1389,41.3211]]] },
+  { id: "31055007317", tract: "73.17", values: [[170,4802,90,373],[2,2682,4,285],[461,1835,119,155],[109,1835,69,155],[101,1835,48,155],[110,3351,87,250],[250,4802,95,373],[348,3742,7.9,11.0],[1164,3742,27.9,34.5],[494,3742,11.8,14.5],[344,3742,8.2,10.2],[329,3742,7.8,9.8]], rings: [[[-96.0239,41.3932],[-96.0238,41.3769],[-96.0249,41.3755],[-96.0238,41.375],[-96.0238,41.3415],[-96.04,41.3363],[-96.0503,41.333],[-96.0572,41.3305],[-96.0627,41.3272],[-96.0678,41.3238],[-96.0692,41.3222],[-96.0721,41.3248],[-96.0769,41.3292],[-96.0782,41.331],[-96.0788,41.3325],[-96.0795,41.3357],[-96.1003,41.3357],[-96.129,41.3356],[-96.139,41.3356],[-96.1584,41.3356],[-96.1585,41.3422],[-96.1584,41.3624],[-96.1584,41.3721],[-96.1584,41.3932],[-96.1248,41.3931],[-96.1011,41.3932],[-96.0969,41.3932],[-96.079,41.3932],[-96.0767,41.3932],[-96.0431,41.3931]]] },
+  { id: "31055007319", tract: "73.19", values: [[365,5391,196,485],[121,3233,143,351],[511,1896,192,186],[57,1896,54,186],[70,1896,98,186],[490,3426,235,342],[443,5384,193,487],[591,3765,13.1,18.5],[1363,3765,32.6,39.8],[565,3765,13.4,16.8],[358,3765,8.5,10.6],[324,3765,7.6,9.6]], rings: [[[-96.0627,41.3272],[-96.0572,41.3305],[-96.0503,41.333],[-96.04,41.3363],[-96.0398,41.3357],[-96.0334,41.3356],[-96.0334,41.3217],[-96.0381,41.3212],[-96.0425,41.3211],[-96.0438,41.3201],[-96.0441,41.319],[-96.045,41.3172],[-96.046,41.3151],[-96.0465,41.3113],[-96.0461,41.311],[-96.0464,41.3105],[-96.0499,41.3118],[-96.0526,41.3131],[-96.0525,41.3148],[-96.0522,41.3166],[-96.053,41.3169],[-96.0534,41.318],[-96.0548,41.3208],[-96.0573,41.3236]]] },
+  { id: "31055007320", tract: "73.20", values: [[218,4059,175,804],[0,2175,10,472],[313,1384,142,247],[50,1384,69,247],[17,1384,20,247],[650,2431,279,372],[180,4059,121,804],[407,2680,13.1,17.4],[962,2680,32.6,39.4],[389,2680,13.0,16.1],[257,2680,8.6,10.7],[265,2680,8.8,11.0]], rings: [[[-96.04,41.3363],[-96.0238,41.3415],[-96.0238,41.3357],[-96.0239,41.3248],[-96.0238,41.3194],[-96.0238,41.3127],[-96.0334,41.3127],[-96.0423,41.3126],[-96.0461,41.311],[-96.0465,41.3113],[-96.046,41.3151],[-96.045,41.3172],[-96.0441,41.319],[-96.0438,41.3201],[-96.0425,41.3211],[-96.0381,41.3212],[-96.0334,41.3217],[-96.0334,41.3356],[-96.0398,41.3357]]] },
+  { id: "31055007406", tract: "74.06", values: [[447,6083,250,1388],[183,3138,142,626],[1048,2500,299,326],[67,2500,57,326],[111,2500,107,326],[142,3805,177,620],[201,6059,122,1389],[361,4099,6.8,11.4],[1275,4099,27.8,34.6],[521,4099,11.1,14.6],[373,4099,8.1,10.1],[348,4099,7.3,9.6]], rings: [[[-96.1196,41.2486],[-96.1195,41.2341],[-96.1292,41.234],[-96.1386,41.2338],[-96.1386,41.2381],[-96.1386,41.2486]]] },
+  { id: "31055007407", tract: "74.07", values: [[228,3527,174,439],[124,1873,84,263],[495,1616,152,109],[134,1616,76,109],[25,1616,24,109],[158,2476,96,231],[287,3513,252,440],[254,2620,7.7,12.0],[820,2620,27.9,34.8],[341,2620,11.3,14.7],[241,2620,8.2,10.3],[249,2620,8.3,10.8]], rings: [[[-96.1196,41.2486],[-96.1007,41.2486],[-96.1007,41.234],[-96.1064,41.234],[-96.1195,41.2341]]] },
+  { id: "31055007408", tract: "74.08", values: [[666,4683,329,742],[18,2582,24,576],[762,1944,210,165],[117,1944,53,165],[164,1944,117,165],[258,3024,144,327],[415,4683,179,742],[496,3354,12.0,18.3],[1130,3354,30.2,37.4],[523,3354,13.7,17.5],[335,3354,8.8,11.1],[342,3354,8.9,11.5]], rings: [[[-96.1195,41.2341],[-96.1064,41.234],[-96.1007,41.234],[-96.1007,41.2292],[-96.1007,41.2215],[-96.1007,41.2215],[-96.1103,41.2215],[-96.1195,41.2214]]] },
+  { id: "31055007409", tract: "74.09", values: [[135,2003,102,279],[40,1201,22,191],[192,880,55,85],[30,880,20,85],[98,880,46,85],[76,1544,57,207],[75,2003,42,279],[175,1827,7.6,12.0],[561,1827,27.5,34.2],[234,1827,11.2,14.4],[168,1827,8.1,10.2],[185,1827,8.8,11.4]], rings: [[[-96.1386,41.2338],[-96.1292,41.234],[-96.1195,41.2341],[-96.1195,41.2214],[-96.1103,41.2215],[-96.1007,41.2215],[-96.1007,41.2215],[-96.0909,41.2215],[-96.0623,41.2216],[-96.0431,41.2216],[-96.0252,41.2216],[-96.0239,41.2217],[-96.0239,41.2125],[-96.043,41.2125],[-96.0622,41.2125],[-96.0815,41.2125],[-96.088,41.2125],[-96.0918,41.2121],[-96.0952,41.2117],[-96.1026,41.2125],[-96.1105,41.2126],[-96.1197,41.213],[-96.1204,41.2122],[-96.1388,41.2127],[-96.1387,41.2195],[-96.1388,41.2217],[-96.1575,41.2339],[-96.1542,41.2336],[-96.1531,41.234],[-96.1511,41.2341]]] },
+  { id: "31055007424", tract: "74.24", values: [[521,3040,261,439],[91,1549,134,282],[484,1499,167,227],[92,1499,61,227],[50,1499,35,227],[117,2177,78,275],[226,3040,150,439],[309,2469,10.0,15.4],[793,2469,28.8,35.7],[348,2469,12.5,15.9],[239,2469,8.7,10.9],[262,2469,9.4,11.9]], rings: [[[-96.0758,41.2861],[-96.0713,41.2852],[-96.0644,41.2851],[-96.0526,41.2851],[-96.0526,41.2778],[-96.0621,41.2778],[-96.0761,41.2778],[-96.0762,41.283]]] },
+  { id: "31055007431", tract: "74.31", values: [[285,4286,118,534],[46,2665,37,422],[574,1724,163,144],[50,1724,36,144],[39,1724,34,144],[50,2951,46,281],[182,4286,160,534],[261,3521,5.9,9.3],[1046,3521,26.5,33.1],[423,3521,10.5,13.6],[320,3521,8.1,10.2],[324,3521,8.1,10.5]], rings: [[[-96.1389,41.3066],[-96.1196,41.3066],[-96.1196,41.2922],[-96.1283,41.292],[-96.1389,41.2922],[-96.1388,41.3024]]] },
+  { id: "31055007432", tract: "74.32", values: [[176,2853,114,322],[38,1702,38,218],[375,1285,117,127],[47,1285,42,127],[106,1285,67,127],[129,1972,80,200],[212,2853,115,322],[268,2391,9.0,13.8],[775,2391,29.0,36.0],[332,2391,12.3,15.7],[222,2391,8.3,10.4],[196,2391,7.3,9.3]], rings: [[[-96.1196,41.3066],[-96.1108,41.3066],[-96.1044,41.3066],[-96.1044,41.3036],[-96.1038,41.302],[-96.1014,41.2973],[-96.0994,41.2959],[-96.0982,41.2925],[-96.0971,41.2913],[-96.1007,41.2921],[-96.1055,41.2923],[-96.1196,41.2922]]] },
+  { id: "31055007433", tract: "74.33", values: [[492,4014,225,415],[87,2352,70,264],[801,1835,215,156],[75,1835,86,156],[90,1835,87,156],[70,2688,64,257],[252,4043,126,375],[358,3283,8.9,13.1],[1054,3283,28.7,35.5],[456,3283,12.4,15.5],[312,3283,8.6,10.6],[305,3283,8.3,10.4]], rings: [[[-96.1044,41.3066],[-96.1007,41.3066],[-96.0892,41.3067],[-96.0814,41.3066],[-96.0814,41.2963],[-96.0814,41.2875],[-96.0924,41.2902],[-96.0971,41.2913],[-96.0982,41.2925],[-96.0994,41.2959],[-96.1014,41.2973],[-96.1038,41.302],[-96.1044,41.3036]]] },
+  { id: "31055007434", tract: "74.34", values: [[353,2912,137,481],[11,1782,17,394],[543,1379,166,170],[148,1379,98,170],[100,1379,71,170],[79,1880,56,306],[499,2912,260,481],[371,2524,12.1,17.8],[883,2524,31.5,38.7],[404,2524,14.1,17.9],[257,2524,9.1,11.4],[232,2524,8.2,10.3]], rings: [[[-96.0814,41.3066],[-96.0709,41.3067],[-96.0715,41.2977],[-96.0719,41.2963],[-96.0754,41.2872],[-96.0758,41.2861],[-96.0814,41.2875],[-96.0814,41.2963]]] },
+  { id: "31055007435", tract: "74.35", values: [[185,3932,163,920],[59,2078,53,392],[240,1567,101,346],[7,1567,11,346],[76,1567,55,346],[83,2535,59,501],[761,4002,560,914],[312,2646,9.7,14.1],[881,2646,29.9,36.8],[384,2646,12.8,16.1],[251,2646,8.5,10.6],[238,2646,7.9,10.1]], rings: [[[-96.0709,41.3067],[-96.0526,41.3067],[-96.0526,41.2984],[-96.0526,41.2955],[-96.054,41.2955],[-96.0608,41.2976],[-96.0631,41.2974],[-96.064,41.2992],[-96.065,41.2992],[-96.0649,41.2977],[-96.0644,41.2967],[-96.0681,41.2966],[-96.0684,41.2955],[-96.0719,41.2963],[-96.0715,41.2977]]] },
+  { id: "31055007436", tract: "74.36", values: [[492,4044,208,399],[74,2485,60,268],[703,1857,165,143],[110,1857,56,143],[130,1857,72,143],[135,2985,85,313],[253,4089,99,394],[525,3498,12.4,17.6],[1207,3498,30.8,37.8],[556,3498,14.2,17.7],[353,3498,9.1,11.3],[350,3498,8.8,11.2]], rings: [[[-96.0719,41.2963],[-96.0684,41.2955],[-96.0681,41.2966],[-96.0644,41.2967],[-96.0649,41.2977],[-96.065,41.2992],[-96.064,41.2992],[-96.0631,41.2974],[-96.0608,41.2976],[-96.054,41.2955],[-96.0526,41.2955],[-96.0531,41.2912],[-96.0526,41.2883],[-96.0526,41.2851],[-96.0644,41.2851],[-96.0713,41.2852],[-96.0758,41.2861],[-96.0754,41.2872]]] },
+  { id: "31055007438", tract: "74.38", values: [[63,1753,35,223],[24,866,19,133],[186,752,54,90],[40,752,30,90],[24,752,19,90],[71,1291,70,162],[59,1753,44,228],[120,1625,5.8,9.3],[481,1625,26.4,33.1],[180,1625,9.7,12.6],[141,1625,7.7,9.7],[156,1625,8.3,11.0]], rings: [[[-96.1389,41.2922],[-96.1283,41.292],[-96.1196,41.2922],[-96.1196,41.2776],[-96.1388,41.2777]]] },
+  { id: "31055007439", tract: "74.39", values: [[82,4971,48,607],[153,3027,149,441],[436,1937,131,138],[15,1937,18,138],[3,1937,5,138],[66,3599,56,499],[231,4971,134,607],[288,3694,6.1,9.6],[1138,3694,27.5,34.3],[454,3694,10.8,13.9],[329,3694,7.9,9.9],[292,3694,6.9,9.0]], rings: [[[-96.1196,41.2922],[-96.1055,41.2923],[-96.1007,41.2921],[-96.0971,41.2913],[-96.0958,41.2896],[-96.0957,41.2805],[-96.0949,41.2777],[-96.1005,41.2777],[-96.1196,41.2776]]] },
+  { id: "31055007440", tract: "74.40", values: [[138,2092,74,305],[30,1393,36,212],[378,1161,128,179],[31,1161,26,179],[33,1161,29,179],[76,1576,55,249],[191,2092,104,305],[252,1955,10.3,15.7],[690,1955,31.9,38.9],[293,1955,13.1,16.9],[182,1955,8.3,10.4],[139,1955,6.2,8.0]], rings: [[[-96.0971,41.2913],[-96.0924,41.2902],[-96.0814,41.2875],[-96.0758,41.2861],[-96.0762,41.283],[-96.0761,41.2778],[-96.0813,41.2778],[-96.0949,41.2777],[-96.0957,41.2805],[-96.0958,41.2896]]] },
+  { id: "31055007443", tract: "74.43", values: [[49,3257,41,388],[36,1855,34,236],[474,1527,134,150],[96,1527,45,150],[9,1527,15,150],[12,2484,42,288],[184,3272,98,389],[170,2744,4.8,7.7],[782,2744,25.4,31.5],[291,2744,9.3,12.1],[233,2744,7.6,9.5],[250,2744,8.0,10.5]], rings: [[[-96.1196,41.2776],[-96.1005,41.2777],[-96.1006,41.2631],[-96.1029,41.263],[-96.1196,41.2631],[-96.1196,41.2687]]] },
+  { id: "31055007444", tract: "74.44", values: [[568,4640,276,518],[73,3224,68,403],[1393,2871,354,255],[319,2871,153,255],[105,2871,141,255],[101,3223,110,423],[583,4640,293,518],[499,4156,9.4,15.0],[1480,4156,31.9,39.6],[623,4156,13.1,17.1],[387,4156,8.3,10.4],[258,4156,5.5,7.0]], rings: [[[-96.1005,41.2777],[-96.0949,41.2777],[-96.0813,41.2778],[-96.0814,41.2675],[-96.0838,41.2644],[-96.0825,41.2634],[-96.0858,41.2634],[-96.091,41.2632],[-96.1006,41.2631]]] },
+  { id: "31055007445", tract: "74.45", values: [[161,2667,156,349],[62,1343,52,288],[552,1213,176,138],[191,1213,111,138],[47,1213,63,138],[96,1751,91,248],[124,2667,99,349],[225,1858,9.9,14.6],[606,1858,29.1,36.1],[264,1858,12.6,15.9],[186,1858,9.0,11.1],[199,1858,9.3,12.1]], rings: [[[-96.0813,41.2778],[-96.0761,41.2778],[-96.0621,41.2778],[-96.0621,41.2634],[-96.0762,41.2634],[-96.0825,41.2634],[-96.0838,41.2644],[-96.0814,41.2675]]] },
+  { id: "31055007448", tract: "74.48", values: [[192,3192,161,362],[0,1465,10,268],[293,1283,119,143],[103,1283,67,143],[122,1283,81,143],[25,2290,46,267],[22,3192,36,362],[143,2174,4.9,8.6],[615,2174,25.2,31.7],[239,2174,9.5,12.5],[189,2174,7.8,9.8],[222,2174,8.9,11.7]], rings: [[[-96.1196,41.2631],[-96.1029,41.263],[-96.1006,41.2631],[-96.1006,41.257],[-96.1007,41.2486],[-96.1196,41.2486]]] },
+  { id: "31055007455", tract: "74.55", values: [[174,1621,116,224],[32,1110,26,151],[326,882,95,93],[9,882,12,93],[46,882,29,93],[92,1204,65,163],[212,1621,99,224],[234,1611,11.8,17.9],[546,1611,30.4,37.6],[263,1611,14.3,18.3],[158,1611,8.8,11.0],[143,1611,7.9,10.0]], rings: [[[-96.1388,41.2127],[-96.1204,41.2122],[-96.1195,41.2112],[-96.119,41.2054],[-96.1195,41.2051],[-96.1284,41.2052],[-96.1298,41.2049],[-96.1327,41.2053],[-96.1388,41.2054]]] },
+  { id: "31055007456", tract: "74.56", values: [[266,2252,185,237],[2,1235,3,189],[237,1021,92,71],[14,1021,17,71],[116,1021,73,71],[110,1569,66,189],[152,2252,74,237],[232,1842,10.1,15.4],[599,1842,29.0,36.2],[273,1842,13.0,16.7],[179,1842,8.7,10.8],[184,1842,8.8,11.2]], rings: [[[-96.0918,41.2121],[-96.0938,41.2077],[-96.0944,41.2053],[-96.1195,41.2051],[-96.119,41.2054],[-96.1195,41.2112],[-96.1204,41.2122],[-96.1197,41.213],[-96.1105,41.2126],[-96.1026,41.2125],[-96.0952,41.2117]]] },
+  { id: "31055007457", tract: "74.57", values: [[193,2191,103,234],[20,1395,24,204],[453,1306,144,112],[141,1306,100,112],[71,1306,46,112],[147,1653,115,188],[160,2191,103,234],[283,2316,9.7,15.0],[776,2316,30.0,37.0],[331,2316,12.7,16.0],[215,2316,8.2,10.3],[199,2316,7.5,9.7]], rings: [[[-96.0944,41.2053],[-96.0938,41.2077],[-96.0918,41.2121],[-96.088,41.2125],[-96.0815,41.2125],[-96.0622,41.2125],[-96.062,41.2053],[-96.0814,41.2053],[-96.0903,41.2054],[-96.0942,41.2053]]] },
+  { id: "31055007458", tract: "74.58", values: [[281,2576,153,331],[97,1608,104,243],[376,1281,157,96],[88,1281,101,96],[57,1281,47,96],[58,1907,59,224],[360,2524,148,325],[323,2426,10.9,16.0],[822,2426,30.4,37.4],[349,2426,12.9,16.1],[218,2426,8.0,10.0],[204,2426,7.4,9.4]], rings: [[[-96.0622,41.2125],[-96.043,41.2125],[-96.043,41.2053],[-96.062,41.2053]]] },
+  { id: "31055007459", tract: "74.59", values: [[186,3463,82,332],[51,1999,65,245],[539,1665,157,180],[103,1665,74,180],[66,1665,46,180],[312,2308,150,223],[697,3467,385,332],[336,2708,9.8,15.5],[902,2708,29.7,37.0],[390,2708,12.7,16.2],[257,2708,8.4,10.6],[252,2708,8.2,10.6]], rings: [[[-96.043,41.2053],[-96.043,41.2125],[-96.0239,41.2125],[-96.0238,41.2053],[-96.0238,41.199],[-96.0319,41.1993],[-96.0389,41.1995],[-96.043,41.1986],[-96.0431,41.2007]]] },
+  { id: "31055007463", tract: "74.63", values: [[205,3861,117,354],[121,2333,97,294],[514,1621,145,113],[26,1621,28,113],[35,1621,45,113],[81,2638,57,230],[209,3845,110,360],[382,3206,9.5,14.7],[1026,3206,28.6,35.7],[471,3206,12.9,16.4],[311,3206,8.7,10.8],[298,3206,8.1,10.6]], rings: [[[-96.1388,41.2054],[-96.1327,41.2053],[-96.1298,41.2049],[-96.1284,41.2052],[-96.1195,41.2051],[-96.1195,41.1973],[-96.1196,41.1906],[-96.1292,41.1907],[-96.1388,41.1908]]] },
+  { id: "31055007464", tract: "74.64", values: [[172,2794,88,237],[58,1545,52,182],[423,1394,136,134],[28,1394,28,134],[9,1394,14,134],[83,2316,75,209],[95,2786,58,234],[199,2583,6.0,9.8],[772,2583,26.7,33.2],[305,2583,10.2,13.4],[227,2583,7.8,9.9],[251,2583,8.4,11.1]], rings: [[[-96.1195,41.2051],[-96.0944,41.2053],[-96.0942,41.2053],[-96.0959,41.1968],[-96.0969,41.1943],[-96.1013,41.1906],[-96.1102,41.1907],[-96.1196,41.1906],[-96.1195,41.1973]]] },
+  { id: "31055007465", tract: "74.65", values: [[377,4174,179,351],[85,2338,63,283],[551,1807,164,146],[143,1807,109,146],[39,1807,34,146],[163,2955,85,255],[169,4189,83,351],[367,3465,8.6,12.8],[1123,3465,29.0,36.0],[457,3465,11.6,14.9],[305,3465,7.8,9.9],[301,3465,7.6,9.8]], rings: [[[-96.0942,41.2053],[-96.0903,41.2054],[-96.0814,41.2053],[-96.0814,41.1966],[-96.0814,41.1908],[-96.0886,41.1907],[-96.1013,41.1906],[-96.0969,41.1943],[-96.0959,41.1968]]] },
+  { id: "31055007466", tract: "74.66", values: [[674,5296,319,492],[45,3357,42,354],[1165,2781,301,200],[205,2781,128,200],[49,2781,41,200],[209,3862,149,366],[344,5296,168,492],[534,4687,9.0,13.8],[1519,4687,28.9,35.8],[670,4687,12.5,16.2],[441,4687,8.3,10.5],[412,4687,7.7,9.9]], rings: [[[-96.0814,41.2053],[-96.062,41.2053],[-96.062,41.1985],[-96.0619,41.1907],[-96.0814,41.1908],[-96.0814,41.1966]]] },
+  { id: "31055007467", tract: "74.67", values: [[539,4505,300,626],[135,3098,107,514],[653,2053,243,204],[57,2053,66,204],[21,2053,35,204],[167,3107,106,482],[787,4571,341,652],[567,3965,11.8,17.3],[1316,3965,29.9,36.9],[583,3965,13.0,16.4],[381,3965,8.6,10.7],[400,3965,8.9,11.3]], rings: [[[-96.062,41.2053],[-96.043,41.2053],[-96.0431,41.2007],[-96.043,41.1986],[-96.0429,41.1907],[-96.0491,41.1907],[-96.0619,41.1907],[-96.062,41.1985]]] },
+  { id: "31055007468", tract: "74.68", values: [[69,2540,57,309],[34,1522,33,242],[285,1036,105,109],[10,1036,15,109],[2,1036,5,109],[144,1847,127,230],[64,2554,48,314],[210,1892,9.0,13.6],[613,1892,29.0,35.9],[255,1892,12.0,15.1],[170,1892,8.1,10.1],[184,1892,8.6,10.9]], rings: [[[-96.043,41.1986],[-96.0389,41.1995],[-96.0319,41.1993],[-96.0238,41.199],[-96.0238,41.1907],[-96.0249,41.1906],[-96.0333,41.1907],[-96.0429,41.1907]]] },
+  { id: "31055007474", tract: "74.74", values: [[52,1547,66,290],[42,775,62,154],[194,652,125,141],[69,652,94,141],[65,652,98,141],[35,1103,45,191],[21,1547,28,290],[66,1159,4.3,7.8],[315,1159,24.0,30.8],[111,1159,8.3,11.0],[96,1159,7.3,9.3],[115,1159,8.5,11.4]], rings: [[[-96.1388,41.2777],[-96.1196,41.2776],[-96.1196,41.2687],[-96.1196,41.2631],[-96.1388,41.2631]]] },
+  { id: "31153010103", tract: "101.03", values: [[154,4274,106,352],[80,2108,65,263],[386,1917,143,189],[59,1917,43,189],[38,1917,35,189],[102,3155,70,265],[132,4213,84,369],[288,3686,6.1,9.9],[969,3686,22.9,30.2],[468,3686,11.0,14.7],[335,3686,8.0,10.3],[402,3686,9.4,12.5]], rings: [[[-95.9335,41.191],[-95.9261,41.191],[-95.9233,41.1912],[-95.9232,41.191],[-95.9183,41.1867],[-95.9146,41.1851],[-95.9097,41.1844],[-95.8735,41.1875],[-95.8648,41.1883],[-95.8568,41.1871],[-95.8502,41.1848],[-95.8441,41.1806],[-95.8413,41.175],[-95.8419,41.1711],[-95.8462,41.1667],[-95.8528,41.1654],[-95.8651,41.1678],[-95.8673,41.1687],[-95.8696,41.1688],[-95.8719,41.1681],[-95.8763,41.1651],[-95.8809,41.1603],[-95.8813,41.1599],[-95.8835,41.1549],[-95.8834,41.1509],[-95.8821,41.144],[-95.8867,41.1446],[-95.8875,41.1437],[-95.8895,41.1437],[-95.8909,41.1458],[-95.8907,41.1481],[-95.8975,41.1486],[-95.9001,41.1477],[-95.9016,41.1478],[-95.9072,41.151],[-95.9084,41.1512],[-95.9088,41.1516],[-95.909,41.1529],[-95.9091,41.16],[-95.9108,41.1624],[-95.9132,41.1635],[-95.916,41.1638],[-95.9162,41.1659],[-95.9181,41.1697],[-95.9182,41.173],[-95.9191,41.1742],[-95.9191,41.1765],[-95.9188,41.1791],[-95.919,41.1797],[-95.9206,41.1815],[-95.9216,41.1823],[-95.9238,41.1828],[-95.9266,41.1848],[-95.928,41.188],[-95.931,41.1902]]] },
+  { id: "31153010104", tract: "101.04", values: [[202,2109,119,240],[19,1022,20,107],[178,740,78,55],[6,740,10,55],[48,740,39,55],[149,1256,79,96],[186,2098,76,241],[234,1595,12.0,17.9],[478,1595,26.4,34.3],[246,1595,13.5,17.5],[152,1595,8.4,10.8],[190,1595,10.4,13.4]], rings: [[[-95.9335,41.191],[-95.931,41.1902],[-95.928,41.188],[-95.9266,41.1848],[-95.9238,41.1828],[-95.9216,41.1823],[-95.9206,41.1815],[-95.919,41.1797],[-95.9188,41.1791],[-95.9191,41.1765],[-95.9191,41.1742],[-95.9182,41.173],[-95.9181,41.1697],[-95.9162,41.1659],[-95.9198,41.165],[-95.925,41.165],[-95.9257,41.1744],[-95.9264,41.1765],[-95.9276,41.1793],[-95.9368,41.191]]] },
+  { id: "31153010502", tract: "105.02", values: [[854,4818,382,715],[70,2544,55,506],[489,1867,156,264],[33,1867,30,264],[40,1867,30,264],[297,3069,163,420],[571,4719,222,690],[560,3438,13.9,19.0],[1021,3438,26.1,33.5],[554,3438,14.3,18.0],[333,3438,8.5,10.9],[457,3438,11.8,15.0]], rings: [[[-95.9866,41.1908],[-95.9819,41.1908],[-95.9674,41.1908],[-95.9674,41.1836],[-95.9672,41.1693],[-95.9671,41.1618],[-95.9665,41.1568],[-95.9669,41.1489],[-95.9788,41.1561],[-95.9869,41.1617],[-95.9841,41.1617],[-95.9862,41.1643],[-95.9864,41.1689],[-95.9864,41.1741]]] },
+  { id: "31153010503", tract: "105.03", values: [[138,3331,102,684],[154,1899,196,624],[192,1331,78,281],[24,1331,26,281],[72,1331,48,281],[178,2450,108,596],[620,3305,275,688],[333,2625,10.2,15.5],[751,2625,25.0,32.8],[378,2625,12.6,16.4],[241,2625,8.1,10.4],[307,2625,10.1,13.3]], rings: [[[-95.9866,41.1908],[-95.9864,41.1741],[-95.9864,41.1689],[-95.9862,41.1643],[-95.9841,41.1617],[-95.9869,41.1617],[-95.995,41.1683],[-95.9967,41.1729],[-95.9978,41.1772],[-96.003,41.1831],[-96.0063,41.187],[-96.0093,41.1907],[-96.0046,41.1907]]] },
+  { id: "31153010505", tract: "105.05", values: [[158,3503,86,483],[81,1805,56,269],[360,1341,145,194],[57,1341,59,194],[87,1341,59,194],[314,2234,178,337],[419,3432,173,436],[432,2824,12.4,18.6],[844,2824,26.0,34.2],[432,2824,13.4,17.3],[265,2824,8.2,10.6],[345,2824,10.7,13.8]], rings: [[[-95.9674,41.1908],[-95.9577,41.1909],[-95.9479,41.191],[-95.9479,41.1837],[-95.9477,41.1764],[-95.9475,41.1713],[-95.9477,41.169],[-95.9527,41.1691],[-95.9672,41.1693],[-95.9674,41.1836]]] },
+  { id: "31153010614", tract: "106.14", values: [[692,4691,315,475],[68,2776,62,358],[697,1970,198,186],[30,1970,38,186],[150,1970,83,186],[143,2976,98,287],[340,4696,149,478],[526,3755,11.5,16.7],[1085,3755,25.2,32.8],[608,3755,14.2,18.3],[379,3755,8.9,11.4],[462,3755,10.8,14.0]], rings: [[[-96.0429,41.1907],[-96.0333,41.1907],[-96.0249,41.1906],[-96.0238,41.1907],[-96.0237,41.184],[-96.0237,41.1762],[-96.0375,41.1762],[-96.043,41.1763]]] },
+  { id: "31153010615", tract: "106.15", values: [[85,2265,77,408],[155,1578,135,292],[179,870,70,116],[5,870,8,116],[51,870,31,116],[45,1662,48,248],[72,2265,47,408],[148,1544,7.7,12.0],[426,1544,24.0,31.5],[215,1544,12.0,15.8],[144,1544,8.2,10.5],[170,1544,9.4,12.6]], rings: [[[-96.0238,41.1907],[-96.0093,41.1907],[-96.0063,41.187],[-96.003,41.1831],[-96.0046,41.1833],[-96.014,41.1834],[-96.0139,41.1798],[-96.0132,41.1769],[-96.0133,41.1765],[-96.0189,41.1762],[-96.0237,41.1762],[-96.0237,41.184]]] },
+  { id: "31153010621", tract: "106.21", values: [[321,5778,202,678],[43,3676,43,525],[629,2286,209,248],[136,2286,125,248],[48,2286,47,248],[131,3618,105,416],[419,5837,263,683],[520,4599,9.1,13.9],[1315,4599,24.9,32.4],[685,4599,13.1,17.0],[442,4599,8.5,10.9],[515,4599,9.7,12.8]], rings: [[[-96.0619,41.1907],[-96.0491,41.1907],[-96.0429,41.1907],[-96.043,41.1763],[-96.045,41.1763],[-96.0517,41.1763],[-96.0621,41.1763],[-96.062,41.1835],[-96.0619,41.1835]]] },
+  { id: "31153010622", tract: "106.22", values: [[75,3341,60,306],[121,1804,77,225],[435,1364,144,139],[0,1364,10,139],[4,1364,7,139],[23,2174,42,198],[129,3376,102,301],[222,2709,6.5,9.9],[740,2709,23.8,31.1],[371,2709,12.0,15.5],[252,2709,8.2,10.5],[255,2709,8.3,10.7]], rings: [[[-96.0814,41.1908],[-96.0619,41.1907],[-96.0619,41.1835],[-96.062,41.1835],[-96.0621,41.1763],[-96.0714,41.1763],[-96.0812,41.1762],[-96.0815,41.1822],[-96.0813,41.1851]]] },
+  { id: "31153010633", tract: "106.33", values: [[220,3820,152,514],[16,2539,31,431],[357,1516,135,176],[71,1516,71,176],[9,1516,13,176],[126,2552,117,342],[128,3896,67,590],[266,2507,8.2,13.4],[730,2507,25.1,33.1],[389,2507,13.5,17.7],[241,2507,8.5,10.9],[223,2507,7.7,10.2]], rings: [[[-96.1389,41.1836],[-96.1324,41.1835],[-96.1219,41.1834],[-96.1196,41.1829],[-96.1196,41.1906],[-96.1102,41.1907],[-96.1013,41.1906],[-96.1125,41.1829],[-96.1196,41.1776],[-96.1309,41.1677],[-96.1337,41.1654],[-96.1389,41.162]]] },
+  { id: "31153010634", tract: "106.34", values: [[159,2390,119,365],[5,1507,11,200],[139,1030,76,125],[15,1030,25,125],[0,1030,10,125],[61,1888,60,240],[173,2390,122,365],[206,2097,7.5,12.4],[579,2097,23.9,31.6],[306,2097,12.6,16.7],[199,2097,8.3,10.7],[214,2097,8.7,11.6]], rings: [[[-96.1388,41.1908],[-96.1292,41.1907],[-96.1196,41.1906],[-96.1196,41.1829],[-96.1219,41.1834],[-96.1324,41.1835],[-96.1389,41.1836]]] },
+  { id: "31153010637", tract: "106.37", values: [[231,4356,185,436],[60,2731,53,344],[381,1583,174,208],[48,1583,42,208],[20,1583,21,208],[133,2880,88,324],[61,4279,56,430],[259,2842,7.2,11.3],[801,2842,24.6,32.4],[401,2842,12.3,16.0],[259,2842,8.0,10.3],[242,2842,7.4,9.7]], rings: [[[-96.0237,41.1762],[-96.0189,41.1762],[-96.0133,41.1765],[-96.0132,41.1769],[-96.0139,41.1798],[-96.014,41.1834],[-96.0046,41.1833],[-96.003,41.1831],[-95.9978,41.1772],[-95.9967,41.1729],[-95.995,41.1683],[-95.9869,41.1617],[-96.0045,41.1616],[-96.0141,41.1617],[-96.0237,41.1616]]] }
+];
+
 const LAYERS = [
   { id: "district", label: "Districts", color: "#39FF14", on: true,
     text: "Areas where a group of buildings tells one story." },
@@ -832,6 +1087,7 @@ const storySteps = (() => {
     for (const text of p.body) add(el, "p", text);
     openMap(el, "Open on the full map", p.slug);
     if (PLACE_TRACTS[p.slug]) add(el, "button", "People over time").onclick = () => dispatchEvent(new CustomEvent("people", { detail: p }));
+    if (PLACE_TODAY[p.slug]) add(el, "button", "What shapes health").onclick = () => dispatchEvent(new CustomEvent("shapes", { detail: p }));
     if (oldMapsOf(p).length) add(el, "button", "Then and now").onclick = () => dispatchEvent(new CustomEvent("compare", { detail: p }));
     return step;
   });
@@ -1290,6 +1546,7 @@ require([
     followButton.hidden = !p.tour || !!tour;
     $(".compare").hidden = !oldMapsOf(p).length;
     $(".people").hidden = !PLACE_TRACTS[p.slug];
+    $(".shapes").hidden = !PLACE_TODAY[p.slug];
     panel.scrollTop = 0;
     panel.classList.add("open");
   }
@@ -1349,7 +1606,7 @@ require([
     p ? openPlace(p) : closePlace();
   });
   panel.querySelector("button").onclick = () => { location.hash = "explore"; };
-  addEventListener("keydown", e => { if (e.key === "Escape" && !story.on && (current || tour) && !dialog.open && !compare.open && !people.open) location.hash = "explore"; });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !story.on && (current || tour) && !dialog.open && !compare.open && !people.open && !shapes.open) location.hash = "explore"; });
 
   /* 6. Layer panel */
   const dialog = document.getElementById("layers");
@@ -1537,8 +1794,10 @@ require([
     el.append(...inside);
     return el;
   };
+  const shapes = document.getElementById("shapes"), $h = q => shapes.querySelector(q);
+  const tipNow = () => (shapes.open ? shapes : people).querySelector(".tip");
   function showTip(e, title, lines) {
-    const tip = $p(".tip"), box = e.target.getBoundingClientRect?.() || { left: 0, top: 0 };
+    const tip = tipNow(), box = e.target.getBoundingClientRect?.() || { left: 0, top: 0 };
     tip.replaceChildren(make("b", title), ...lines.map(([text, color]) => {
       const row = make("div", text);
       if (color) { const key = document.createElement("i"); key.style.setProperty("--c", color); row.prepend(key); }
@@ -1549,7 +1808,7 @@ require([
     tip.style.left = Math.max(Math.min(x + 14, innerWidth - tip.offsetWidth - 8), 8) + "px";
     tip.style.top = Math.max(Math.min(y + 14, innerHeight - tip.offsetHeight - 8), 8) + "px";
   }
-  const hideTip = () => { $p(".tip").hidden = true; };
+  const hideTip = () => { tipNow().hidden = true; };
 
   // Columns, one per year. "rows" is [year, [part, part...], tooltip lines]
   function columns(rows, colors, { label, labels, ticks, chosen, pick }) {
@@ -1602,11 +1861,11 @@ require([
   }
 
   // Little figures: one stands for the same number of people in every year, so empty places show people who are gone
-  function drawCrowd(counts, most) {
+  function drawCrowd(counts, most, peak) {
     const each = [5, 10, 25, 50, 100, 250, 500, 1000].find(n => most / n <= 100), all = Math.round(sum(counts) / each);
     const exact = counts.map(n => n / each), whole = exact.map(Math.floor);
     exact.map((n, i) => [n - whole[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(all - sum(whole), 0)).forEach(([, i]) => whole[i]++);
-    const colors = whole.flatMap((n, i) => Array(n).fill(GROUPS[i][1])), places = Math.ceil(most / each / 20) * 20;
+    const colors = whole.flatMap((n, i) => Array(n).fill(GROUPS[i][1])), places = Math.round(most / each), gone = places - all;
     const crowd = census.crowd ||= Object.assign(document.createElement("div"), { className: "crowd" });
     while (crowd.children.length > places) crowd.lastChild.remove();
     while (crowd.children.length < places) crowd.append(svgTag("svg", { viewBox: "0 0 14 24", "aria-hidden": "true" },
@@ -1620,7 +1879,8 @@ require([
     });
     crowd.setAttribute("role", "img");
     crowd.setAttribute("aria-label", `${all} figures, each for about ${each} people`);
-    const note = make("p", `Each figure is about ${number(each)} people. Dark figures show how many more lived here in the fullest year.`);
+    const note = make("p", `Each figure is about ${number(each)} people. ` + (gone > 0 ? `The dark figures are the ${number(gone * each)} or so more people who lived here in ${peak}, the year with the most residents.`
+      : census.year === peak ? "This is the year with the most residents." : `About as many people lived here as in ${peak}, the year with the most residents.`));
     note.className = "sub";
     return [crowd, note];
   }
@@ -1675,7 +1935,7 @@ require([
       + "Sources: U.S. Census Bureau; 1950 to 1980 tract counts from IPUMS NHGIS through Creighton University.");
     notes.className = "notes";
     const top = side.scrollTop;
-    side.replaceChildren(make("h3", place ? "Around " + place.name : "Census tract " + names[0]), area, now, legend, ...drawCrowd(all[i], most), make("h4", "Residents by group"), chart,
+    side.replaceChildren(make("h3", place ? "Around " + place.name : "Census tract " + names[0]), area, now, legend, ...drawCrowd(all[i], most, CENSUS_YEARS[totals.indexOf(most)]), make("h4", "Residents by group"), chart,
       make("h4", "Black residents of Omaha since 1860"), cityNote, city, table, notes);
     side.scrollTop = top;
     if (census.drawn !== tracts) for (const s of [chart, city]) s.classList.add("grow"); // only when another place opens
@@ -1719,7 +1979,7 @@ require([
     const under = async e => (await flat.hitTest(e, { include: layer })).results[0]?.graphic.attributes.source;
     flat.on("click", async e => {
       const q = await under(e);
-      if (q && census) { Object.assign(census, { place: null, tracts: [q] }); $p("select").value = ""; drawPeople(); }
+      if (q && census) { Object.assign(census, { place: null, tracts: [q] }); $p("select").value = ""; $p("select option").textContent = "Census tract " + q.tract; drawPeople(); }
     });
     flat.on("pointer-move", async e => {
       if (e.pointerType !== "mouse") return;
@@ -1748,13 +2008,203 @@ require([
   $p(".years").prepend(Object.assign(make("button", ""), { type: "button", className: "play", onclick: playYears }));
   stopPlaying();
   $p(".swap").onclick = () => { const { place } = census; closePeople(); openCompare(place); };
-  $p("select").append(...PLACES.filter(p => PLACE_TRACTS[p.slug]).map(p => new Option(p.name, p.slug)));
+  $p("select").append(Object.assign(new Option("", ""), { hidden: true }), ...PLACES.filter(p => PLACE_TRACTS[p.slug]).map(p => new Option(p.name, p.slug)));
   $p("select").onchange = e => showPeoplePlace(PLACES.find(p => p.slug === e.target.value), true);
   $p(".close").onclick = closePeople;
   people.addEventListener("close", closePeople);
   panel.querySelector(".people").onclick = () => openPeople(current);
   addEventListener("people", e => openPeople(e.detail));
   addEventListener("hashchange", closePeople);
+
+  /* 17. What shapes health: a guess for each topic, then the figures, the map and the 1930s grades */
+  const SHADES = [.1, .28, .48, .7, .95], FIGURE = "M7 9c-3.6 0-5.5 2-5.5 5v4h2.4v6h6.2v-6h2.4v-4c0-3-1.9-5-5.5-5z", HOUSE = "M7 5L0 12h2v9h3.6v-5h2.8v5H12v-9h2z";
+  let health = null;          // { view, layer, pin, place, tracts, topic, grades } while the window is open
+  const guesses = {};         // topic id: the guess, or null when it was skipped
+  const shareOf = ([part, all]) => all ? part / all * 100 : 0;
+  const addUp = (tracts, i) => { // several tracts together; margins of error combine as the Census Bureau advises
+    const v = tracts.map(q => q.values[i]), all = sum(v.map(x => x[1]));
+    if (TOPICS[i].model) return [sum(v.map(x => x[0])), all, ...[2, 3].map(n => sum(v.map(x => x[n] * x[1])) / (all || 1))];
+    return [sum(v.map(x => x[0])), sum(v.map(x => x[1])), Math.hypot(...v.map(x => x[2])), Math.hypot(...v.map(x => x[3]))];
+  };
+  const rangeOf = (v, topic) => {
+    if (topic.model) return [Math.round(v[2]), Math.round(v[3])];
+    const p = v[0] / v[1], inside = v[2] ** 2 - p ** 2 * v[3] ** 2, error = Math.sqrt(inside >= 0 ? inside : v[2] ** 2 + p ** 2 * v[3] ** 2) / v[1];
+    return [Math.max(p - error, 0), Math.min(p + error, 1)].map(n => Math.round(n * 100));
+  };
+  const shadeOf = (topic, share) => SHADES[topic.steps.filter(s => share >= s).length];
+  function paintTracts(wave) {
+    const { layer, topic, tracts, place } = health, i = TOPICS.indexOf(topic), open = topic.id in guesses, mine = health;
+    const from = place?.center || tracts[0].rings[0][0], turn = health.turn = {};
+    for (const g of layer.graphics.toArray()) {
+      const q = g.attributes.source, [x, y] = q.rings[0][0];
+      const paint = () => {
+        if (health !== mine || mine.turn !== turn) return;
+        g.symbol = { type: "simple-fill", color: open && q.values[i][1] >= 50 ? topic.color + Math.round(shadeOf(topic, shareOf(q.values[i])) * 255).toString(16).padStart(2, "0") : "#28282899",
+          outline: { color: "#171717", width: .8 } };
+      };
+      if (wave && !calm) setTimeout(paint, Math.hypot((x - from[0]) * .75, y - from[1]) * 9000); else paint();
+    }
+    health.edge.removeAll(); // the chosen areas, outlined above everything else
+    health.edge.addMany(tracts.map(q => new Graphic({ geometry: shapeOf(q), symbol: { type: "simple-fill", color: "#00000000", outline: { color: "#FFFFFF", width: 3 } } })));
+    $h(".cover").hidden = open;
+    $h(".mapKey").hidden = !open;
+    $h(".mapKey .name").textContent = `${topic.unit[0].toUpperCase() + topic.unit.slice(1)} ${topic.house ? "that" : "who"} ${topic.ask}`;
+    $h(".mapKey div").replaceChildren(...SHADES.map((shade, n) => {
+      const s = make("span", `${n ? topic.steps[n - 1] : 0}${n < 4 ? "–" + topic.steps[n] : "%+"}`);
+      s.style.setProperty("--c", `color-mix(in srgb, ${topic.color} ${shade * 100}%, #282828)`);
+      return s;
+    }));
+  }
+  function hundred(topic) { // 100 little people or houses; fill(n) colors the first n
+    const grid = Object.assign(document.createElement("div"), { className: "hundred" });
+    grid.append(...Array.from({ length: 100 }, () => svgTag("svg", { viewBox: "0 0 14 24", "aria-hidden": "true" },
+      ...(topic.house ? [svgTag("path", { d: HOUSE })] : [svgTag("circle", { cx: 7, cy: 4, r: 3.6 }), svgTag("path", { d: FIGURE })]))));
+    grid.setAttribute("role", "img");
+    grid.fill = (n, pop) => {
+      grid.setAttribute("aria-label", `${n} of 100 ${topic.unit}`);
+      [...grid.children].forEach((el, i) => {
+        el.style.color = i < n ? topic.color : "#282828";
+        if (pop && i < n && !calm) el.animate([{ color: "#282828", transform: "scale(.4)" }, { color: topic.color, transform: "scale(1.2)", offset: .7 }, { color: topic.color, transform: "none" }],
+          { duration: 420, delay: i * 14, fill: "backwards" });
+      });
+    };
+    return grid;
+  }
+  function barRow(name, share, color, most) {
+    const row = make("div", ""), bar = document.createElement("i");
+    row.className = "bar";
+    bar.style.cssText = `--c: ${color}; width: ${share / most * 100}%`;
+    const track = make("span", "");
+    track.append(bar);
+    row.append(make("span", name), track, make("span", String(Math.round(share))));
+    return row;
+  }
+  const doButton = (text, onclick, quiet) => Object.assign(make("button", text), { type: "button", className: quiet ? "do quiet" : "do", onclick });
+  const small = text => Object.assign(make("p", text), { className: "sub" });
+  function drawHealth(fresh) {
+    const { topic, tracts, place } = health, i = TOPICS.indexOf(topic), here = addUp(tracts, i), share = Math.round(shareOf(here)), omaha = Math.round(shareOf(OMAHA_TODAY[i]));
+    const side = $h(".side"), grid = hundred(topic), names = tracts.map(q => q.tract).join(" and ").replace(/ and (?=.* and )/g, ", ");
+    side.style.setProperty("--c", topic.color);
+    for (const b of $h(".topics").children) {
+      b.setAttribute("aria-pressed", b.value === topic.id);
+      b.classList.toggle("done", b.value in guesses); if (b.value === topic.id) $h(".topics").scrollTo({ left: b.offsetLeft - 60 });
+    }
+    const head = [make("h3", place ? "Around " + place.name : "Census tract " + names),
+      small(`Census ${tracts.length > 1 ? "tracts" : "tract"} ${names}, ${topic.model ? "2023 to 2024" : "2020 to 2024"}. Select any area on the map to see its own figures.`),
+      Object.assign(make("p", `Out of every 100 ${topic.unit} here, how many ${topic.ask}?`), { className: "ask" })];
+    if (!(topic.id in guesses)) {
+      const row = make("div", ""), slider = Object.assign(document.createElement("input"), { type: "range", min: 0, max: 100, value: 0 }), out = make("output", "0");
+      row.className = "guess";
+      slider.setAttribute("aria-label", "Your guess, out of 100");
+      const check = doButton("Check my guess", () => openTopic(+slider.value));
+      check.disabled = true;
+      check.style.opacity = .4;
+      slider.oninput = () => { out.textContent = slider.value; grid.fill(+slider.value); check.disabled = false; check.style.opacity = ""; };
+      row.append(slider, out);
+      grid.fill(0);
+      side.replaceChildren(...head, grid, row, check, doButton("Just show me", () => openTopic(null), true), small("Slide to fill the figures with your guess."));
+      return;
+    }
+    const guess = guesses[topic.id], result = make("p", ""), [low, high] = rangeOf(here, topic), off = Math.abs(guess - share);
+    result.className = "result";
+    result.setAttribute("aria-live", "polite");
+    result.append(fresh && guess !== null ? `${off <= 2 ? "Spot on!" : off <= 5 ? "Close!" : guess < share ? "It is higher than that." : "It is lower than that."} You guessed ${guess}. ` : "",
+      "The answer is about ", make("b", String(share)), ` of every 100. In Omaha as a whole it is ${omaha}.`);
+    grid.fill(share, fresh);
+    const next = TOPICS.find((x, n) => n > i && !(x.id in guesses)) || TOPICS.find(x => !(x.id in guesses));
+    const played = TOPICS.filter(x => x.id in guesses).length;
+    const why = make("p", topic.why + " "), source = Object.assign(make("a", topic.link.startsWith(HP) ? "Healthy People 2030" : "CDC"), { href: topic.link, target: "_blank", rel: "noopener" });
+    why.className = "sub";
+    why.append(source);
+    const most = Math.max(shareOf(here), shareOf(OMAHA_TODAY[i]), ...Object.values(GRADES_TODAY).map(v => v[i])); // one scale for all bars
+    const grades = "ABCD".split("").map(g => barRow("Grade " + g, GRADES_TODAY[g][i], HOLC.grades.find(x => x.grade === g).color, most));
+    const toggle = doButton("", () => { health.grades.visible = !health.grades.visible; label(); }, true), label = () => { toggle.textContent = health.grades.visible ? "Hide the 1930s areas" : "Show the 1930s areas on the map"; };
+    label();
+    const table = document.createElement("details");
+    table.append(make("summary", "Show the numbers"), tableOf(["Out of 100", "Here", "Likely range", "Omaha"], TOPICS.map((x, n) => {
+      const v = addUp(tracts, n);
+      return [x.label, Math.round(shareOf(v)), rangeOf(v, x).join("–"), Math.round(shareOf(OMAHA_TODAY[n]))];
+    })));
+    side.replaceChildren(...head, grid, result, next ? doButton("Next: " + next.label, () => showTopic(next)) : doButton("Start again", () => { for (const k in guesses) delete guesses[k]; showTopic(TOPICS[0]); }),
+      small(next ? `${played} of ${TOPICS.length} topics open` : `All ${TOPICS.length} topics are open. Try another place, or start again.`),
+      make("h4", "Here and in Omaha"), barRow("Here", shareOf(here), topic.color, most), barRow("Omaha", shareOf(OMAHA_TODAY[i]), "#DADAD6", most),
+      make("h4", "Why it matters for health"), why,
+      make("h4", "The 1930s redlining grades, today"), small(`Out of every 100 ${topic.unit} in each graded area of Omaha today.`), ...grades, toggle,
+      small("This shows a pattern. It does not prove that redlining alone caused it."),
+      table, Object.assign(make("p", `${topic.model ? "These are the CDC's estimates, worked out from a national health survey and who lives in each area, not a count of patients." : "These are survey estimates."} Here, the true number is most likely between ${low} and ${high}. The grade figures share out each census tract by where its residents live, so they are approximate. `
+        + (topic.model ? "Source: CDC PLACES, from 2023 and 2024 health surveys." : "Source: U.S. Census Bureau, American Community Survey, 2020 to 2024.")), { className: "notes" }));
+    side.querySelector(".notes").style.marginTop = "14px";
+  }
+  function showTopic(topic) { health.topic = topic; hideTip(); drawHealth(false); paintTracts(false); $h(".side").scrollTop = 0; }
+  function openTopic(guess) { guesses[health.topic.id] = guess; drawHealth(true); paintTracts(true); $h(".side .do").focus({ preventScroll: true }); }
+  function showHealthPlace(place, move) {
+    Object.assign(health, { place, tracts: TODAY_TRACTS.filter(q => q.id.startsWith("31055") && PLACE_TODAY[place.slug].includes(q.tract)) });
+    $h("select").value = place.slug;
+    health.pin.removeAll();
+    if (!place.tour) health.pin.add(new Graphic({ geometry: new Point({ longitude: place.center[0], latitude: place.center[1] }),
+      symbol: { type: "simple-marker", size: 11, color: "#FFFFFF", outline: { color: "#171717", width: 2 } } }));
+    drawHealth(false);
+    paintTracts(false);
+    health.view.when(() => health && health.place === place && health.view.goTo(extentOf(health.tracts).expand(1.3), { animate: move && !calm })).catch(() => {});
+  }
+  function openHealth(place) {
+    if (health || !PLACE_TODAY[place?.slug]) return;
+    pauseTour();
+    shapes.showModal();
+    const layer = new GraphicsLayer({ graphics: TODAY_TRACTS.map(q => new Graphic({ geometry: shapeOf(q), attributes: { source: q } })) }), pin = new GraphicsLayer(), edge = new GraphicsLayer();
+    const grades = new FeatureLayer({ url: HOLC.url, visible: false, popupEnabled: false, renderer: { type: "unique-value", field: "category",
+      uniqueValueInfos: HOLC.grades.filter(g => g.grade).map(g => ({ value: g.category, symbol: { type: "simple-fill", color: "#00000000", outline: { color: g.color, width: 2.5 } } })) } });
+    const flat = new MapView({
+      container: "shapesMap", map: new Map({ basemap: new Basemap({ baseLayers: [new VectorTileLayer({ portalItem: { id: "1ddbb25aa29c4811aaadd94de469856a" } })],
+        referenceLayers: [new VectorTileLayer({ portalItem: { id: "4a3922d6d15f405d8c2b7a448a7fbad2" } })] }), layers: [layer, grades, edge, pin] }),
+      background: { color: PALETTE.land }, center: place.center, zoom: 13, constraints: { minZoom: 10, maxZoom: 17, rotationEnabled: false }, popupEnabled: false
+    });
+    health = { view: flat, layer, pin, edge, grades, topic: TOPICS.find(x => !(x.id in guesses)) || TOPICS[0] };
+    const under = async e => (await flat.hitTest(e, { include: layer })).results[0]?.graphic.attributes.source;
+    flat.on("click", async e => {
+      const q = await under(e);
+      if (q && health) { Object.assign(health, { place: null, tracts: [q] }); $h("select").value = ""; $h("select option").textContent = "Census tract " + q.tract; drawHealth(false); paintTracts(false); }
+    });
+    flat.on("pointer-move", async e => {
+      if (e.pointerType !== "mouse") return;
+      const q = await under(e), box = document.getElementById("shapesMap").getBoundingClientRect();
+      if (!health || !q) return health && hideTip();
+      const i = TOPICS.indexOf(health.topic);
+      showTip({ clientX: e.x + box.left, clientY: e.y + box.top, target: {} }, "Census tract " + q.tract,
+        [[health.topic.id in guesses ? q.values[i][1] >= 50 ? `About ${Math.round(shareOf(q.values[i]))} of 100 ${health.topic.unit} ${health.topic.ask}` : "Too few residents to say" : "Guess first to see the number"]]);
+    });
+    flat.on("pointer-leave", () => health && hideTip());
+    showHealthPlace(place, false);
+  }
+  function closeHealth() {
+    if (!health) return;
+    const { view: flat } = health;
+    hideTip();
+    health = null;
+    flat.destroy();
+    document.getElementById("shapesMap").replaceChildren();
+    $h(".side").replaceChildren();
+    if (shapes.open) shapes.close();
+  }
+  for (const topic of TOPICS) {
+    const b = Object.assign(make("button", topic.label), { type: "button", value: topic.id, onclick: () => showTopic(topic) });
+    b.style.setProperty("--c", topic.color);
+    $h(".topics").append(b);
+  }
+  $h("select").append(Object.assign(new Option("", ""), { hidden: true }), ...PLACES.filter(p => PLACE_TODAY[p.slug]).map(p => new Option(p.name, p.slug)));
+  $h("select").onchange = e => showHealthPlace(PLACES.find(p => p.slug === e.target.value), true);
+  $h(".swap").onclick = () => { const place = health.place || PLACES[0]; closeHealth(); openPeople(place); };
+  $h(".close").onclick = closeHealth;
+  shapes.addEventListener("close", closeHealth);
+  panel.querySelector(".shapes").onclick = () => openHealth(current);
+  addEventListener("shapes", e => openHealth(e.detail));
+  addEventListener("hashchange", closeHealth);
+  document.querySelector("#finder .open-shapes").onclick = () => openHealth(current || PLACES[0]);
+  {
+    const b = Object.assign(make("button", "What shapes health"), { type: "button", className: "open-shapes" });
+    b.onclick = () => { dialog.close(); openHealth(current || PLACES[0]); };
+    dialog.querySelector("header").after(b);
+  }
 
   /* 15. Go to a place, surprise me, and the places visited. They are remembered in this browser only */
   const finder = document.getElementById("finder"), goSelect = finder.querySelector("select");
@@ -1803,7 +2253,7 @@ require([
     rail.append(dot);
   });
   addEventListener("keydown", e => {
-    if (!story.on || compare.open || people.open || e.altKey || e.ctrlKey || e.metaKey || !["ArrowRight", "ArrowLeft"].includes(e.key) || e.target.matches?.("input, select")) return;
+    if (!story.on || compare.open || people.open || shapes.open || e.altKey || e.ctrlKey || e.metaKey || !["ArrowRight", "ArrowLeft"].includes(e.key) || e.target.matches?.("input, select")) return;
     const i = storySteps.findLastIndex(s => scrollY >= s.from) + (e.key === "ArrowRight" ? 1 : -1);
     if (storySteps[i]) { e.preventDefault(); scrollTo({ top: i ? storySteps[i].from + 1 : 0 }); }
   });
